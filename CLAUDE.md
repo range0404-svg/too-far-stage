@@ -14,7 +14,8 @@
 - 데이터 폴더: `assets/pawns|backdrops|props` (이미지 + `<id>.json`), `projects/` (`_autosave.json` 자동저장), `exports/`
 - 모바일: 폭 768px 미만(또는 가로로 눕힌 폰)이면 `body.is-mobile` + 인스펙터가 하단 시트(`body[data-sheet]` peek/half/full). PC 레이아웃은 바뀌지 않음
 - 폰 주소: https://range0404-svg.github.io/too-far-stage/ (GitHub `range0404-svg/too-far-stage` 공개 저장소, `main`에 푸시하면 1분 안에 반영). `assets/`·`projects/`·`exports/`·`versions/`는 `.gitignore`로 올리지 않음
-- `web_upload/` 다른 정적 호스팅(Netlify 등)용 사본(`index.html`, `style.css`, `js/`만). 쓸 때는 이 세 가지를 다시 복사
+- 홈 화면 앱(PWA): `manifest.json` + `sw.js` + `icons/`. localhost에서는 등록 안 함. 앱 파일을 바꾸면 `sw.js`의 `CACHE` 이름을 올릴 것(안 올려도 네트워크 우선이라 반영은 됨)
+- `web_upload/` 다른 정적 호스팅(Netlify 등)용 사본(`index.html`, `style.css`, `manifest.json`, `sw.js`, `icons/`, `js/`). 쓸 때는 다시 복사
 - 저장 계층: 서버가 있으면 `window.USE_LOCAL_FS = true` → PC 폴더, 없으면(index.html 직접 열기) localStorage 폴백. 메모리 속 보관함 형식(data: URL)은 두 모드 동일
 
 ## 작업 철칙

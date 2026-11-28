@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- full-bleed so it also works as a maskable icon (art stays inside the centre 80 %) -->
+  <rect width="512" height="512" fill="#231f20"/>
+  <polygon points="226,96 286,96 404,404 108,404" fill="#fde047" opacity="0.28"/>
+  <ellipse cx="256" cy="404" rx="160" ry="42" fill="#fde047" opacity="0.6"/>
+  <rect x="216" y="70" width="80" height="34" rx="9" fill="#f59e0b" stroke="#fffdf9" stroke-width="6"/>
+  <ellipse cx="256" cy="398" rx="72" ry="18" fill="#6e4326" stroke="#fffdf9" stroke-width="7"/>
+  <path d="M212 394 L238 262 L274 262 L300 394 Z" fill="#bc8354" stroke="#fffdf9" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="256" cy="222" r="44" fill="#d9a06b" stroke="#fffdf9" stroke-width="7"/>
+</svg>

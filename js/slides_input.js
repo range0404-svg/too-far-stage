@@ -1130,6 +1130,13 @@
       if (!seen) setTimeout(() => showToast('빈 무대를 끌면 시점이 돌아가요 · 두 손가락으로 확대·이동'), 800);
     }
 
+    // Installed-app (PWA) shell cache — only off localhost: the PC local server keeps working without it
+    function registerAppServiceWorker() {
+      if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+      if (['localhost', '127.0.0.1'].includes(location.hostname)) return;
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
     // Ctrl+D: the current slide (deep copy) becomes the next cut
     function duplicateSlideAsNextCut() {
       if (typeof syncCurrentSlideState === 'function') syncCurrentSlideState();
@@ -1595,6 +1602,7 @@
       if (typeof ensureNavHud === 'function') ensureNavHud();
       loadFooterMinimizedPref();
       initMobileLayout();
+      registerAppServiceWorker();
       // Local folder backend (server/local_server.ps1). Any failure → the browser-storage app as before.
       try { if (typeof initLocalFsBackend === 'function') await initLocalFsBackend(); } catch (e) { window.USE_LOCAL_FS = false; }
       try { await initBigStore(); } catch (e) {}

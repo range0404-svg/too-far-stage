@@ -1,0 +1,19 @@
+{
+  "name": "너무도 먼 연출 — 2.5D 나무말 무대 & 조명 스튜디오",
+  "short_name": "너무도 먼 연출",
+  "description": "나무말 인물과 조명으로 무대 장면을 짜 보는 2.5D 연출 스튜디오",
+  "id": "./",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f0e6",
+  "theme_color": "#f5f0e6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
