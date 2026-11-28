@@ -16,7 +16,7 @@
 - 폰 주소: https://range0404-svg.github.io/too-far-stage/ (GitHub `range0404-svg/too-far-stage` 공개 저장소, `main`에 푸시하면 1분 안에 반영). `assets/`·`projects/`·`exports/`·`versions/`는 `.gitignore`로 올리지 않음
 - 홈 화면 앱(PWA): `manifest.json` + `sw.js` + `icons/`. localhost에서는 등록 안 함. 앱 파일을 바꾸면 `sw.js`의 `CACHE` 이름을 올릴 것(안 올려도 네트워크 우선이라 반영은 됨)
 - `web_upload/` 다른 정적 호스팅(Netlify 등)용 사본(`index.html`, `style.css`, `manifest.json`, `sw.js`, `icons/`, `js/`). 쓸 때는 다시 복사
-- 저장 계층: 서버가 있으면 `window.USE_LOCAL_FS = true` → PC 폴더, 없으면(index.html 직접 열기) localStorage 폴백. 메모리 속 보관함 형식(data: URL)은 두 모드 동일
+- 저장 계층: 서버가 있으면 `window.USE_LOCAL_FS = true` → PC 폴더, 없으면(폰·정적 호스팅) 장표·나무말·소품 보관함은 IndexedDB(`initBigStore`, 열리지 않으면 localStorage). 메모리 속 보관함 형식(data: URL)은 두 모드 동일
 
 ## 작업 철칙
 - 지시받은 기능과 직접 관련된 1~2개 파일만 읽고 수정하라.

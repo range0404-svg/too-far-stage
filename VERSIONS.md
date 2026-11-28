@@ -18,6 +18,8 @@ Copy-Item "versions\v1_정리완료_2026-11-23\*" -Destination . -Recurse -Force
 - 폰·정적 호스팅에서는 로컬 서버 확인을 건너뛰고 브라우저 저장소에 저장 · 올릴 파일은 `web_upload/`
 - 로컬 서버: 다른 사이트에서 보낸 저장·삭제 요청 차단(403), 64MB 넘는 요청 거부(413), 프로젝트 저장을 한 번에 교체(중간에 꺼져도 파일 유지)
 - 폰 저장소를 IndexedDB로 (약 5MB 한도 → 기기 여유 공간만큼, 기존 저장 내용은 자동 이관). PC 로컬 서버 모드는 그대로
+- 홈 화면 앱(PWA): `manifest.json`·`sw.js`·`icons/` — 크롬 "앱 설치" / Safari "홈 화면에 추가"로 전체화면 실행, 한 번 연 뒤엔 오프라인 캐시
+- 폰 주소: https://range0404-svg.github.io/too-far-stage/ (GitHub 공개 저장소 range0404-svg/too-far-stage)
 - 수정 파일: `server/local_server.ps1`, `js/slides_input.js`, `js/state_rigging.js`, `style.css`, `index.html`(메타·버튼 2개), `CLAUDE.md`
 
 ## v12 — 조명·인물 복사/붙여넣기 · 2026-11-26 · `versions/v12_조명인물복붙_2026-11-26`
