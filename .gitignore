@@ -1,0 +1,15 @@
+# personal data (stays on this PC)
+assets/
+projects/
+exports/
+# local copies / old builds
+versions/
+backup/
+web_upload/
+skip
+# machine-specific editor settings
+.claude/
+# secrets, if any are ever added
+.env
+.env.*
+would

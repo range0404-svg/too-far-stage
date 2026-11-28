@@ -1,0 +1,21 @@
+# 프로젝트 너무도 먼 연출 — 2.5D 무대 & 조명 스튜디오
+
+## 파일 구조 및 역할 (수정 시 반드시 해당 파일만 열 것)
+- `index.html` 전체 레이아웃, 4탭 인스펙터 HTML 구조
+- `style.css` 종이 질감 카드, 버튼, 인쇄 스타일, 모바일 레이아웃(`body.is-mobile` 아래 규칙만)
+- `js/state_rigging.js` 3D 좌표 투영(`project3D`), `stageState` 저장소, UndoRedo, 에어리어배관 좌표 계산, 로컬 서버 연동(`initLocalFsBackend`)
+- `js/optics_physics.js` 애니메이션 루프, 그룹 체이스, 3D 그림자 투영, 나무말 광원 음영 계산 (무거운 연산 구역 — 조명 물리 수정 외에는 열지 말 것)
+- `js/stage_renderer.js` 나무말·소품·실물조명 그리기, 2D 플롯, 조도(Lux) 히트맵, 매직시트, 스테이지미니맵 렌더링
+- `js/console_ui.js` 서브마스터, 채널그룹 콘솔, 일괄편집, 배관 빌더 UI 및 `syncUIFromState`, 인물 이미지 처리(배경 제거·얼굴 마스크), PNG 촬영 출력, 시점 조종판(`#ui-nav-hud`)
+- `js/slides_input.js` 포인터(마우스·터치) 드래그, 360° 시점 회전줌, 두 손가락 확대·이동, 모바일 하단 시트, 10장 기본 슬라이드, 페이드 큐, JSON 입출력, 단축키, 프로젝트 폴더 저장/열기
+- `js/vendor/three.min.js` three.js r160 (3D 대도구 렌더용, 수정 금지)
+- `server/local_server.ps1` 로컬 서버 (Windows PowerShell, 설치 불필요, 포트 8765) — 정적 파일 + `/api/*` (assets·projects·exports 폴더 입출력)
+- `너먼연_실행.bat` 원클릭 실행기 (서버가 꺼져 있으면 켜고 Chrome/Edge `--app` 창으로 열기)
+- 데이터 폴더: `assets/pawns|backdrops|props` (이미지 + `<id>.json`), `projects/` (`_autosave.json` 자동저장), `exports/`
+- 모바일: 폭 768px 미만(또는 가로로 눕힌 폰)이면 `body.is-mobile` + 인스펙터가 하단 시트(`body[data-sheet]` peek/half/full). PC 레이아웃은 바뀌지 않음
+- `web_upload/` 폰·정적 호스팅용 사본(`index.html`, `style.css`, `js/`만). 코드를 고친 뒤 올릴 때는 이 세 가지를 다시 복사
+- 저장 계층: 서버가 있으면 `window.USE_LOCAL_FS = true` → PC 폴더, 없으면(index.html 직접 열기) localStorage 폴백. 메모리 속 보관함 형식(data: URL)은 두 모드 동일
+
+## 작업 철칙
+- 지시받은 기능과 직접 관련된 1~2개 파일만 읽고 수정하라.
+- 기존 전역 함수명과 `stageState` 데이터 구조를 임의로 변경하지 마라.
