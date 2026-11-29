@@ -1,7 +1,14 @@
     :root {
+      /* design tokens — new UI uses only these */
       --paper-bg: #f5f0e6;
       --card-bg: #fffdf9;
       --ink-border: #231f20;
+      --ink: #231f20;
+      --ink-2: #57534e;          /* secondary text */
+      --accent: #f59e0b;         /* primary action / focus */
+      --accent-soft: #fde047;    /* selected */
+      --danger: #e11d48;
+      --guide-dim: rgba(20, 16, 12, 0.55);
     }
     * {
       box-sizing: border-box;
@@ -53,6 +60,51 @@
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0px var(--ink-border);
     }
+    .paper-btn:focus-visible,
+    button:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .paper-btn:disabled,
+    .paper-btn[aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 2px 2px 0px var(--ink-border);
+    }
+    /* one primary action per area */
+    .paper-btn.btn-primary {
+      background: var(--accent);
+      color: var(--ink);
+    }
+    .paper-btn.btn-primary:hover { background: var(--accent-soft); }
+
+    /* top bar groups: 보기 · 편집 · 촬영 (caption only where there is room) */
+    .tb-cap {
+      display: none;
+      padding: 0 4px 0 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    @media (min-width: 1360px) {
+      .tb-cap { display: inline; }
+    }
+
+    /* folded "자세히" panels (data-fold; state kept by guide_helper.js) */
+    [data-fold-head] { cursor: pointer; }
+    [data-fold-head]::after {
+      content: '접기 ▴';
+      margin-left: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    [data-fold].is-folded > [data-fold-head]::after { content: '자세히 ▾'; }
+    [data-fold].is-folded > :not([data-fold-head]) { display: none !important; }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -270,3 +322,142 @@
     }
     body.is-mobile[data-sheet="full"] #ui-bottom-footer { display: none; }
     body.is-mobile #ui-bottom-footer .paper-btn { min-height: 40px; }
+
+    /* ---- Guide: helper panel, highlight ring, follow-along tour (js/guide_helper.js) ---- */
+    #guide-backdrop[hidden], #guide-panel[hidden] { display: none; }
+    #guide-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(35, 31, 32, 0.25);
+    }
+    #guide-panel {
+      position: fixed;
+      z-index: 81;
+      left: 12px;
+      top: 64px;
+      bottom: 12px;
+      width: 360px;
+      max-width: calc(100vw - 24px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      color: var(--ink);
+    }
+    body.is-mobile #guide-panel {
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: auto;
+      max-width: none;
+      border-radius: 0;
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    }
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #efe9dc;
+      border-bottom: 2px solid var(--ink);
+    }
+    .guide-title { font-family: 'Gaegu', cursive; font-size: 22px; line-height: 1; }
+    .guide-search {
+      width: 100%;
+      padding: 8px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .guide-search:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+    .guide-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .guide-tab {
+      padding: 6px 0;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .guide-tab[aria-selected="true"] { background: var(--accent-soft); }
+    .guide-body { flex: 1; overflow-y: auto; padding: 10px 12px 14px; }
+    .guide-group { margin-top: 12px; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+    .guide-group:first-child { margin-top: 0; }
+    .guide-item {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .guide-item:hover { background: #fef9c3; border-color: var(--ink); }
+    .guide-item small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+    .guide-term { padding: 8px 2px; border-bottom: 1px dashed #d6cbb9; font-size: 13px; line-height: 1.5; }
+    .guide-term b { display: block; font-size: 14px; }
+    .guide-keys { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .guide-keys td { padding: 5px 2px; border-bottom: 1px dashed #d6cbb9; vertical-align: top; }
+    .guide-keys td:first-child { width: 42%; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; white-space: nowrap; }
+    .guide-empty { padding: 18px 4px; font-size: 13px; color: var(--ink-2); }
+    .guide-foot { padding: 10px 12px; border-top: 2px solid var(--ink); background: #efe9dc; }
+
+    /* highlight around the thing to press (pointer-events: none — the app stays usable) */
+    #guide-spot {
+      position: fixed;
+      z-index: 82;
+      pointer-events: none;
+      border-radius: 12px;
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      transition: left 0.2s ease, top 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+    #guide-spot.dim { box-shadow: 0 0 0 9999px var(--guide-dim); }
+    #guide-spot.pulse { animation: guide-pulse 1.2s ease-in-out infinite; }
+    @keyframes guide-pulse {
+      0%, 100% { outline-color: var(--accent); }
+      50% { outline-color: var(--accent-soft); }
+    }
+    #guide-bubble {
+      position: fixed;
+      z-index: 83;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: var(--ink);
+    }
+    body.is-mobile #guide-bubble {
+      left: 12px !important;
+      right: 12px;
+      top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+      width: auto;
+    }
+    .guide-step { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+    .guide-bubble-title { margin-top: 2px; font-size: 16px; font-weight: 900; }
+    .guide-bubble-text { margin-top: 4px; font-size: 13px; line-height: 1.55; }
+    .guide-bubble-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .guide-done { font-size: 13px; font-weight: 900; color: #15803d; }
+    .guide-wait { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .guide-quiet {
+      padding: 4px 2px;
+      border: 0;
+      background: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-decoration: underline;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #guide-spot { transition: none; }
+      #guide-spot.pulse { animation: none; }
+    }

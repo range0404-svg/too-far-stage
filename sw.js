@@ -3,10 +3,10 @@
 //   Tailwind CDN / Google Fonts: cache first, refreshed in the background
 //   /api/* and anything else: browser default (never cached)
 //   Saved decks / pawns live in IndexedDB, not in this cache — bumping CACHE never deletes them.
-const CACHE = 'toofar-v13.1';
+const CACHE = 'toofar-v14';
 const SHELL = [
   './', './index.html', './style.css', './manifest.json',
-  './js/state_rigging.js', './js/optics_physics.js', './js/stage_renderer.js', './js/console_ui.js', './js/slides_input.js',
+  './js/state_rigging.js', './js/optics_physics.js', './js/stage_renderer.js', './js/console_ui.js', './js/slides_input.js', './js/guide_helper.js',
   './js/vendor/three.min.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
 ];

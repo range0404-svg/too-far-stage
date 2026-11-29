@@ -57,54 +57,36 @@
   <header id="ui-top-bar" class="fixed top-2.5 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
     <div class="paper-card rounded-2xl px-3 py-1.5 flex items-center gap-2 pointer-events-auto shrink-0">
       <span class="px-2 py-0.5 rounded-md bg-amber-300 border-2 border-stone-900 text-[11px] font-black text-stone-900">사파과제.pptx</span>
-      <span class="text-xs font-black tracking-tight text-stone-900 hidden xl:inline">너무도 먼 연출</span>
+      <span class="text-xs font-black tracking-tight text-stone-900 hidden 2xl:inline">너무도 먼 연출</span>
       <span id="telemetry-slide-badge" class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-300 text-[11px] font-bold text-stone-800 hidden lg:inline">#1</span>
       <span id="telemetry-stage-size" class="px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-400 text-[11px] font-mono-tech font-bold text-emerald-950 hidden md:inline">10.8×6.6m</span>
-      <span id="telemetry-mode-badge" class="px-2 py-0.5 rounded-md bg-white border border-stone-400 text-[11px] font-bold text-stone-900 hidden sm:inline">☀️ 흰색 바탕</span>
-      <span id="tel-dist" class="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900 hidden lg:inline">간격 2.4m</span>
+      <span id="telemetry-mode-badge" class="px-2 py-0.5 rounded-md bg-white border border-stone-400 text-[11px] font-bold text-stone-900 hidden 2xl:inline">☀️ 흰색 바탕</span>
+      <span id="tel-dist" class="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900 hidden 2xl:inline">간격 2.4m</span>
       <button type="button" onclick="document.body.classList.toggle('m-minimap')" class="mobile-only paper-btn px-2 rounded-xl text-[11px] font-extrabold items-center">평면도</button>
     </div>
 
-    <!-- Center: 360° 3D Camera Orbit & Framing Buttons -->
-    <div class="paper-card rounded-2xl p-1 flex items-center gap-1 pointer-events-auto shrink-0">
-      <button onclick="setCameraFrame('full')" id="cam-btn-full" class="cam-btn active paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold">
-        👁️ 정면 [V]
-      </button>
-      <button onclick="setCameraFrame('backstage')" id="cam-btn-backstage" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold bg-amber-50">
-        🔄 뒷무대 [R]
-      </button>
-      <button onclick="setCameraFrame('side')" id="cam-btn-side" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold">
-        📐 측면 [T]
-      </button>
-      <button onclick="setCameraFrame('zoomA')" id="cam-btn-zoomA" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold">
-        🔍 말A [Q]
-      </button>
-      <button onclick="setCameraFrame('zoomB')" id="cam-btn-zoomB" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold">
-        🔍 말B [E]
-      </button>
+    <!-- Center: camera framing (보기) -->
+    <div class="tb-group paper-card rounded-2xl p-1 flex items-center gap-1 pointer-events-auto shrink-0" data-guide="view-group">
+      <span class="tb-cap">보기</span>
+      <button onclick="setCameraFrame('full')" id="cam-btn-full" class="cam-btn active paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold" title="객석 정면에서 보기 (V)">정면</button>
+      <button onclick="setCameraFrame('backstage')" id="cam-btn-backstage" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold" title="무대 뒤에서 객석 쪽으로 보기 (R)">뒷무대</button>
+      <button onclick="setCameraFrame('side')" id="cam-btn-side" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold" title="옆에서 보기 (T)">측면</button>
+      <button onclick="setCameraFrame('zoomA')" id="cam-btn-zoomA" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold" title="말 A를 가까이 보기 (Q)">말A</button>
+      <button onclick="setCameraFrame('zoomB')" id="cam-btn-zoomB" class="cam-btn paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold" title="말 B를 가까이 보기 (E)">말B</button>
     </div>
 
-    <!-- Right: Undo/Redo, Quick Stage Mode Switch & Drawer -->
+    <!-- Right: 편집 · 촬영(console_ui.js inserts #ui-capture-toolbar before the help button) · 도우미 · 도구 -->
     <div class="pointer-events-auto flex items-center gap-1.5 shrink-0">
-      <div class="flex items-center gap-0.5">
-        <button onclick="performUndo()" id="btn-top-undo" class="paper-btn px-2 py-1.5 rounded-xl text-[11px] font-black bg-white opacity-45" title="실행 취소 (Ctrl+Z)">
-          ↩️
-        </button>
-        <button onclick="performRedo()" id="btn-top-redo" class="paper-btn px-2 py-1.5 rounded-xl text-[11px] font-black bg-white opacity-45" title="다시 실행 (Ctrl+Y)">
-          ↪️
-        </button>
+      <div class="tb-group paper-card rounded-2xl p-1 flex items-center gap-1" data-guide="edit-group">
+        <span class="tb-cap">편집</span>
+        <button onclick="performUndo()" id="btn-top-undo" class="paper-btn px-2 py-1 rounded-xl text-[12px] font-black bg-white opacity-45" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">↶</button>
+        <button onclick="performRedo()" id="btn-top-redo" class="paper-btn px-2 py-1 rounded-xl text-[12px] font-black bg-white opacity-45" title="다시 하기 (Ctrl+Y)" aria-label="다시 하기">↷</button>
+        <button onclick="toggleWhiteVsBlackoutMode()" id="btn-blackout-top" class="paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold bg-white text-stone-900" title="무대를 어둡게 해서 조명만 보기 (B)">암전</button>
+        <button onclick="toggleStageClimaxInvert()" id="btn-stage-invert-top" class="paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold bg-white text-stone-900" title="화면 색을 뒤집는 클라이맥스 효과 (I)">반전</button>
       </div>
-      <button onclick="toggleWhiteVsBlackoutMode()" id="btn-blackout-top" class="paper-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white hover:bg-amber-100 text-stone-900">
-        ☀️/🌙 암전 [B]
-      </button>
-      <button onclick="toggleStageClimaxInvert()" id="btn-stage-invert-top" class="paper-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-purple-100 hover:bg-purple-200 text-purple-950">
-        ⚡ 반전 [I]
-      </button>
-      <button onclick="toggleCleanMode()" class="paper-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 hidden md:flex">
-        🎬 발표만 [H]
-      </button>
-      <button onclick="toggleRightDrawer()" id="btn-toggle-drawer" class="paper-btn px-3 py-1.5 rounded-xl text-[11px] font-black bg-amber-300 hover:bg-amber-200 text-stone-900">
-        <span id="drawer-toggle-label">✏️ 도구접기</span>
+      <button type="button" onclick="openGuideHelper()" id="btn-help-top" class="paper-btn px-2.5 py-1 rounded-xl text-[11px] font-black bg-white text-stone-900" title="하고 싶은 일·용어·단축키 찾기 (? 또는 F1)" data-guide="help">? 도우미</button>
+      <button onclick="toggleRightDrawer()" id="btn-toggle-drawer" class="paper-btn px-2.5 py-1 rounded-xl text-[11px] font-black bg-white text-stone-900" title="오른쪽 도구 패널 접기·펼치기">
+        <span id="drawer-toggle-label">도구 접기</span>
       </button>
     </div>
   </header>
@@ -327,17 +309,17 @@
   <aside id="ui-right-deck" class="fixed right-3 top-14 bottom-32 z-30 w-80 sm:w-[415px] max-w-[95vw] paper-card rounded-2xl flex flex-col overflow-hidden transition-all duration-300">
     <button type="button" id="m-sheet-handle" class="mobile-only" aria-label="도구 시트 올리기"><span></span></button>
     <div class="grid grid-cols-4 border-b-2 border-stone-900 bg-[#efe9dc] text-xs font-black shrink-0">
-      <button onclick="switchTab('lights')" id="tab-btn-lights" class="py-2.5 px-1 bg-[#fffdf9] text-stone-900 border-b-4 border-amber-500 transition">
-        💡 1. 조명·각도
+      <button onclick="switchTab('lights')" id="tab-btn-lights" class="py-2.5 px-1 bg-[#fffdf9] text-stone-900 border-b-4 border-amber-500 transition" title="조명 켜기·끄기, 색·밝기·위치">
+        💡 조명
       </button>
-      <button onclick="switchTab('pawns')" id="tab-btn-pawns" class="py-2.5 px-1 text-stone-500 hover:text-stone-900 transition">
-        ♟️ 2. 나무말
+      <button onclick="switchTab('pawns')" id="tab-btn-pawns" class="py-2.5 px-1 text-stone-500 hover:text-stone-900 transition" title="나무말 인물: 그림·표정·몸 방향">
+        ♟️ 인물
       </button>
-      <button onclick="switchTab('props')" id="tab-btn-props" class="py-2.5 px-1 text-stone-500 hover:text-stone-900 transition">
-        🏛️ 3. 무대·소품
+      <button onclick="switchTab('props')" id="tab-btn-props" class="py-2.5 px-1 text-stone-500 hover:text-stone-900 transition" title="무대 크기·배경막·소품·실물 조명">
+        🏛️ 무대
       </button>
-      <button onclick="switchTab('slides')" id="tab-btn-slides" class="py-2.5 px-1 text-stone-500 hover:text-stone-900 transition">
-        📝 4. 대본·장표
+      <button onclick="switchTab('slides')" id="tab-btn-slides" class="py-2.5 px-1 text-stone-500 hover:text-stone-900 transition" title="장표 추가·대사·저장·불러오기">
+        📝 장표
       </button>
     </div>
 
@@ -349,14 +331,14 @@
       <div class="px-3 pt-2.5 pb-2 bg-[#f5efe2] border-b-2 border-stone-800 shrink-0 space-y-2">
         <div class="grid grid-cols-3 gap-1">
           <button onclick="switchLightSubTab('manager')" id="subtab-btn-manager" class="subtab-btn active paper-btn py-1.5 px-1 rounded-xl font-black text-[10.5px] flex items-center justify-center gap-1">
-            <span>🎛️ 채널·그룹</span>
+            <span>조명 목록</span>
             <span id="badge-total-channels" class="px-1 py-0.2 rounded bg-stone-900 text-white font-mono-tech text-[9px]">1ch</span>
           </button>
           <button onclick="switchLightSubTab('inspector')" id="subtab-btn-inspector" class="subtab-btn paper-btn py-1.5 px-1 rounded-xl font-black text-[10.5px] flex items-center justify-center gap-1 bg-white">
-            <span>🔧 조명기 상세</span>
+            <span>선택한 조명</span>
           </button>
           <button onclick="switchLightSubTab('advanced')" id="subtab-btn-advanced" class="subtab-btn paper-btn py-1.5 px-1 rounded-xl font-black text-[10.5px] flex items-center justify-center gap-1 bg-white text-indigo-950">
-            <span>🚀 조명 심화</span>
+            <span>고급</span>
           </button>
         </div>
       </div>
@@ -705,17 +687,17 @@
           </div>
 
           <!-- PAR Can Oval Rotation Panel -->
-          <div id="par-rotation-panel" class="hidden p-2.5 rounded-xl bg-amber-100/80 border-2 border-stone-900 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-black text-stone-900">🔆 파캔(PAR) 타원 램프 회전각</span>
+          <div id="par-rotation-panel" data-fold="par" class="hidden p-2.5 rounded-xl bg-amber-100/80 border-2 border-stone-900 space-y-1.5">
+            <div data-fold-head class="flex items-center justify-between">
+              <span class="text-[11px] font-black text-stone-900">🔆 파캔 빛 모양 돌리기</span>
               <span id="val-par-rot" class="font-mono-tech font-black text-[10.5px]">0° (가로타원)</span>
             </div>
             <input id="slider-par-rot" type="range" min="-90" max="90" step="15" value="0" oninput="updateSelectedFixtureFromUI()" />
           </div>
 
           <!-- 4-Blade Framing Shutter & Fresnel/PAR Barn Doors Panel -->
-          <div id="ellipsoidal-shutter-panel" class="hidden p-2.5 rounded-xl bg-amber-100/80 border-2 border-stone-900 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="ellipsoidal-shutter-panel" data-fold="shutter" class="hidden p-2.5 rounded-xl bg-amber-100/80 border-2 border-stone-900 space-y-2">
+            <div data-fold-head class="flex items-center justify-between">
               <span id="lbl-shutter-panel-title" class="text-[11px] font-black text-stone-900">✂️ 4날 프레이밍 셔터 커팅</span>
               <div class="flex items-center gap-1">
                 <button onclick="applyShutterPreset('corridor')" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-white">복도컷</button>
@@ -749,8 +731,8 @@
           </div>
 
           <!-- Gobo, Focus & Prism Panel -->
-          <div id="moving-optics-panel" class="hidden p-2.5 rounded-xl bg-purple-100/80 border-2 border-stone-900 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="moving-optics-panel" data-fold="optics" class="hidden p-2.5 rounded-xl bg-purple-100/80 border-2 border-stone-900 space-y-2">
+            <div data-fold-head class="flex items-center justify-between">
               <span id="lbl-optics-panel-title" class="text-[11px] font-black text-purple-950">🔮 고보(Gobo) · 포커스 · 프리즘</span>
               <span class="text-[9.5px] font-bold text-purple-800">빛 원 내부 투사</span>
             </div>
@@ -796,7 +778,7 @@
             <!-- Extensible Rigging Builder Drawer -->
             <div id="rigging-builder-panel" class="hidden p-2.5 rounded-xl bg-white border-2 border-stone-900 space-y-2.5 text-[10px]">
               <div class="flex items-center justify-between border-b border-stone-200 pb-1">
-                <span class="font-black text-emerald-950">🏗️ 상부 바텐 · 가로 좌표 · 사이드 날개 추가</span>
+                <span class="font-black text-emerald-950">🏗️ 조명 걸 자리 추가 (고급)</span>
                 <button onclick="resetCustomRigging()" class="text-rose-700 font-black hover:underline">기본배관 초기화</button>
               </div>
 
@@ -913,9 +895,9 @@
           </div>
 
           <!-- Step D: Live Animation FX -->
-          <div class="p-2.5 rounded-xl bg-rose-50/90 border-2 border-stone-900 space-y-2">
-            <div class="flex items-center justify-between">
-              <span id="lbl-fx-header" class="text-[11px] font-black text-rose-950">💓 실시간 애니메이션 FX</span>
+          <div data-fold="fx" class="p-2.5 rounded-xl bg-rose-50/90 border-2 border-stone-900 space-y-2">
+            <div data-fold-head class="flex items-center justify-between">
+              <span id="lbl-fx-header" class="text-[11px] font-black text-rose-950">💓 움직이는 효과 (FX)</span>
               <span id="lbl-fx-status" class="px-1.5 py-0.5 rounded bg-rose-200 border border-stone-800 text-[9.5px] font-black text-stone-900">고정 (정지)</span>
             </div>
 
@@ -1561,6 +1543,7 @@
   <script src="js/stage_renderer.js"></script>
   <script src="js/console_ui.js"></script>
   <script src="js/slides_input.js"></script>
+  <script src="js/guide_helper.js"></script>
 </body>
 </html>
 

@@ -8,6 +8,7 @@
 - `js/stage_renderer.js` 나무말·소품·실물조명 그리기, 2D 플롯, 조도(Lux) 히트맵, 매직시트, 스테이지미니맵 렌더링
 - `js/console_ui.js` 서브마스터, 채널그룹 콘솔, 일괄편집, 배관 빌더 UI 및 `syncUIFromState`, 인물 이미지 처리(배경 제거·얼굴 마스크), PNG 촬영 출력, 시점 조종판(`#ui-nav-hud`)
 - `js/slides_input.js` 포인터(마우스·터치) 드래그, 360° 시점 회전줌, 두 손가락 확대·이동, 모바일 하단 시트, 10장 기본 슬라이드, 페이드 큐, JSON 입출력, 단축키, 프로젝트 폴더 저장/열기
+- `js/guide_helper.js` 도우미 패널(하고 싶은 일·용어·단축키·검색), 버튼 짚어 주기, 따라 하기 투어(6단계), 접는 "자세히" 칸(`data-fold`). 앱 상태는 읽기만 함. 안내 항목은 `TASKS`/`TERMS`/`KEYS` 배열 — 버튼 위치가 바뀌면 여기 `target`도 고칠 것. 맨 마지막에 로드되는 유일한 추가 JS 파일
 - `js/vendor/three.min.js` three.js r160 (3D 대도구 렌더용, 수정 금지)
 - `server/local_server.ps1` 로컬 서버 (Windows PowerShell, 설치 불필요, 포트 8765) — 정적 파일 + `/api/*` (assets·projects·exports 폴더 입출력)
 - `너먼연_실행.bat` 원클릭 실행기 (서버가 꺼져 있으면 켜고 Chrome/Edge `--app` 창으로 열기)
@@ -21,3 +22,5 @@
 ## 작업 철칙
 - 지시받은 기능과 직접 관련된 1~2개 파일만 읽고 수정하라.
 - 기존 전역 함수명과 `stageState` 데이터 구조를 임의로 변경하지 마라.
+- 새 UI 색은 `style.css`의 `:root` 토큰(`--ink`, `--ink-2`, `--accent`, `--accent-soft`, `--danger`)만 쓴다. 영역마다 주 버튼(`btn-primary`)은 1개.
+- 사용자/불러온 텍스트를 innerHTML·SVG에 넣을 때는 `escHtml()`(인물 이름은 `escapePawnLabelText()`).

@@ -4895,19 +4895,21 @@
       if (document.getElementById('ui-capture-toolbar')) return;
       const right = document.querySelector('#ui-top-bar > div:last-child');
       if (!right) return;
-      const btn = (id, onclick, icon, label, title) =>
-        `<button type="button" tabindex="-1" id="${id}" onclick="${onclick}" title="${title}" class="paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold whitespace-nowrap">${icon}<span class="hidden 2xl:inline"> ${label}</span></button>`;
+      const btn = (id, onclick, label, title, extra = '') =>
+        `<button type="button" tabindex="-1" id="${id}" onclick="${onclick}" title="${title}" class="paper-btn px-2 py-1 rounded-xl text-[11px] font-extrabold whitespace-nowrap ${extra}">${label}</button>`;
       const bar = document.createElement('div');
       bar.id = 'ui-capture-toolbar';
-      bar.className = 'paper-card rounded-2xl p-1 flex items-center gap-1';
+      bar.className = 'tb-group paper-card rounded-2xl p-1 flex items-center gap-1';
+      bar.setAttribute('data-guide', 'capture');
       bar.innerHTML = `
-        ${btn('cap-btn-guide', 'toggleCaptureGuide()', '📐', '16:9', '16:9 유튜브 프레임 가이드 켜기/끄기')}
-        ${btn('cap-btn-names', 'toggleCaptureNameplates()', '🏷️', '이름표', '클린 뷰·PNG 촬영에 캐릭터 이름표 포함')}
-        ${btn('cap-btn-clean', 'toggleCleanMode()', '🎬', '클린뷰 [H]', '촬영용 클린 뷰 [H]')}
-        ${btn('cap-btn-shot', 'exportCurrentCutPNG()', '📸', '컷 촬영 [P]', '현재 컷을 1920×1080 PNG로 저장 [P]')}
-        ${btn('cap-btn-all', 'exportAllSlidesPNG()', '🎞️', '전체 출력', '전체 장표를 순서대로 PNG로 저장')}
+        <span class="tb-cap">촬영</span>
+        ${btn('cap-btn-shot', 'exportCurrentCutPNG()', '컷 찍기', '지금 화면을 1920×1080 PNG로 저장 (P)', 'btn-primary')}
+        ${btn('cap-btn-all', 'exportAllSlidesPNG()', '전체', '모든 장표를 순서대로 PNG로 저장 (Shift+P)')}
+        ${btn('cap-btn-guide', 'toggleCaptureGuide()', '16:9', '찍히는 영역(16:9) 테두리 보이기')}
+        ${btn('cap-btn-names', 'toggleCaptureNameplates()', '이름표', '촬영할 때 인물 이름표도 넣기')}
+        ${btn('cap-btn-clean', 'toggleCleanMode()', '클린뷰', '편집 도구를 숨기고 무대만 보기 (H)')}
       `;
-      right.prepend(bar);
+      right.insertBefore(bar, document.getElementById('btn-help-top'));
       // the old 🎬 발표만 [H] button is the same toggle — keep one
       right.querySelectorAll('button[onclick="toggleCleanMode()"]').forEach(b => { if (!bar.contains(b)) b.style.display = 'none'; });
       // clean view keeps only a small, faint way back
@@ -4932,7 +4934,7 @@
     function setCaptureProgress(text) {
       const b = document.getElementById('cap-btn-all');
       if (!b) return;
-      b.innerHTML = text ? `🎞️ <span class="font-mono-tech">${text}</span>` : `🎞️<span class="hidden 2xl:inline"> 전체 출력</span>`;
+      b.innerHTML = text ? `<span class="font-mono-tech">${text}</span>` : '전체';
       b.classList.toggle('bg-amber-300', !!text);
     }
 

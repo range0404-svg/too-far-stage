@@ -1049,7 +1049,7 @@
       isDrawerOpen = !isDrawerOpen;
       const deck = document.getElementById('ui-right-deck');
       deck.classList.toggle('translate-x-[110%]', !isDrawerOpen);
-      document.getElementById('drawer-toggle-label').textContent = isDrawerOpen ? '✏️ 도구접기' : '✏️ 도구열기';
+      document.getElementById('drawer-toggle-label').textContent = isDrawerOpen ? '도구 접기' : '도구 열기';
     }
 
     // [H] shooting clean view: panels hidden + every editor helper graphic off the stage
@@ -1072,7 +1072,6 @@
     // ---- Phone layout: body.is-mobile + inspector as a bottom sheet (body[data-sheet] peek / half / full) ----
     const MOBILE_MQ = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
     const MOBILE_SHEET_STEPS = ['peek', 'half', 'full'];
-    const MOBILE_HINT_KEY = 'tooFarStage_mobileHint_v1';
     const isMobileLayout = () => document.body.classList.contains('is-mobile');
 
     function setMobileSheet(step) {
@@ -1126,11 +1125,7 @@
       document.getElementById('diorama-viewport')?.addEventListener('pointerdown', () => {
         if (isMobileLayout() && document.body.dataset.sheet === 'full') setMobileSheet('half');
       });
-
-      if (!isMobileLayout()) return;
-      let seen = false;
-      try { seen = localStorage.getItem(MOBILE_HINT_KEY) === '1'; localStorage.setItem(MOBILE_HINT_KEY, '1'); } catch (e) {}
-      if (!seen) setTimeout(() => showToast('빈 무대를 끌면 시점이 돌아가요 · 두 손가락으로 확대·이동'), 800);
+      // first-run hints: the follow-along tour (js/guide_helper.js)
     }
 
     // Installed-app (PWA) shell cache — only off localhost: the PC local server keeps working without it
