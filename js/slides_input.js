@@ -25,7 +25,7 @@
       if (next) lastEditFocus = 'actor';   // Ctrl+C / X now follow the stage actor
       if (editorState.selectedActorId === next) return;
       editorState.selectedActorId = next;
-      if (announce && next) showToast(`♟️ [${getSelectableActorLabel(stageState, next)}] 선택 · 방향키로 정밀 이동, Esc로 해제`);
+      if (announce && next) showToast(`[${getSelectableActorLabel(stageState, next)}] 선택 · 방향키로 정밀 이동, Esc로 해제`);
       renderDioramaStage();
       if (typeof refreshNavHud === 'function') refreshNavHud();
     }
@@ -118,7 +118,7 @@
       playTriggerSound('click');
       renderDioramaStage();
       if (typeof refreshNavHud === 'function') refreshNavHud();
-      showToast(editorState.gridSnap ? '🧲 0.25m 격자 자석 스냅 ON (방향키·드래그)' : '🧲 격자 스냅 OFF');
+      showToast(editorState.gridSnap ? '0.25m 격자 자석 스냅 ON (방향키·드래그)' : '격자 스냅 OFF');
     }
 
     function toggleGhostTrail() {
@@ -127,8 +127,8 @@
       renderDioramaStage();
       if (typeof refreshNavHud === 'function') refreshNavHud();
       showToast(editorState.showGhostTrail
-        ? (currentSlideIdx >= 1 ? `👻 직전 장표(#${currentSlideIdx}) 동선 잔상 표시` : '👻 동선 잔상 ON · 첫 장표에는 직전 장표가 없습니다')
-        : '👻 동선 잔상 OFF');
+        ? (currentSlideIdx >= 1 ? `직전 장표(#${currentSlideIdx}) 동선 잔상 표시` : '동선 잔상 ON · 첫 장표에는 직전 장표가 없습니다')
+        : '동선 잔상 OFF');
     }
 
     // Tab: A → B → extra pawns → (none)
@@ -137,8 +137,8 @@
       const cur = list.indexOf(editorState.selectedActorId);
       const next = cur === -1 ? list[0] : (cur + 1 < list.length ? list[cur + 1] : null);
       setSelectedActor(next);
-      if (!next) showToast('🎥 선택 해제 · 방향키 = 카메라 시점 조종');
-      else showToast(`♟️ [${getSelectableActorLabel(stageState, next)}] 선택 · 방향키로 이동`);
+      if (!next) showToast('선택 해제 · 방향키 = 카메라 시점 조종');
+      else showToast(`[${getSelectableActorLabel(stageState, next)}] 선택 · 방향키로 이동`);
     }
 
     function clientToSvgCoords(clientX, clientY) {
@@ -809,7 +809,7 @@
       if (document.getElementById('select-slide-fade')) document.getElementById('select-slide-fade').value = String(next);
       updateBottomBarUI();
       saveDeck();
-      showToast(`⏱️ 현재 장표 전환 페이드 시간: ${next.toFixed(1)}초`);
+      showToast(`현재 장표 전환 페이드 시간: ${next.toFixed(1)}초`);
     }
 
     function updateBottomBarUI() {
@@ -922,7 +922,7 @@
       a.download = `stage_lighting_cuesheet_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('💾 큐시트 JSON 파일이 저장되었습니다.');
+      showToast('큐시트 JSON 파일이 저장되었습니다.');
     }
 
     function importCueSheetJSON(e) {
@@ -938,7 +938,7 @@
             if (mergeIntoPropLibrary(parsed.globalPropLibrary) > 0) savePropLibraryNow();
             slides = parsed.slides;
             goToSlide(0, true);
-            showToast('📂 큐시트 JSON 파일을 불러왔습니다.');
+            showToast('큐시트 JSON 파일을 불러왔습니다.');
           }
         } catch (err) {
           showToast('올바른 큐시트 JSON 파일이 아닙니다.');
@@ -959,13 +959,13 @@
       if (mergeIntoPropLibrary(parsed.globalPropLibrary) > 0) savePropLibraryNow();
       slides = parsed.slides;
       goToSlide(Math.max(0, Math.min(parsed.currentSlideIdx || 0, slides.length - 1)), true);
-      showToast(`📂 ${label} 프로젝트를 불러왔습니다.`);
+      showToast(`${label} 프로젝트를 불러왔습니다.`);
       return true;
     }
 
     async function saveProjectToFolder() {
       if (!window.USE_LOCAL_FS) {
-        showToast('🔌 로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더에 저장됩니다. (지금은 장표 탭의 [파일로 저장]을 써 주세요)');
+        showToast('로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더에 저장됩니다. (지금은 장표 탭의 [파일로 저장]을 써 주세요)');
         return;
       }
       const raw = prompt('projects/ 폴더에 저장할 프로젝트 이름', LOCAL_FS.projectName || '내 프로젝트');
@@ -975,7 +975,7 @@
       const r = await saveProjectFileToDisk(name, deckPayload());
       if (r && r.ok) {
         LOCAL_FS.projectName = name;
-        showToast(`💾 projects/${name}.json 에 저장했습니다.`);
+        showToast(`projects/${name}.json 에 저장했습니다.`);
       } else {
         showToast('⚠️ 저장하지 못했습니다. 이름에 한글·영문·숫자·공백·-·_ 만 써 주세요.');
       }
@@ -987,7 +987,7 @@
 
     async function openProjectFromFolder() {
       if (!window.USE_LOCAL_FS) {
-        showToast('🔌 로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더를 바로 열 수 있습니다. (지금은 장표 탭의 [파일 열기]를 써 주세요)');
+        showToast('로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더를 바로 열 수 있습니다. (지금은 장표 탭의 [파일 열기]를 써 주세요)');
         return;
       }
       const list = await fsFetchJson('/api/projects', {}, 10000);
@@ -1132,7 +1132,37 @@
     function registerAppServiceWorker() {
       if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
       if (['localhost', '127.0.0.1'].includes(location.hostname)) return;
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const hadWorker = !!navigator.serviceWorker.controller;   // first install ever → nothing to "update"
+      navigator.serviceWorker.register('./sw.js').then(reg => {
+        reg.addEventListener('updatefound', () => {
+          const w = reg.installing;
+          w?.addEventListener('statechange', () => {
+            // app files are fetched network-first, so a page opened in the last few seconds already runs the
+            // new code; only a page that has been open a while (installed app left in the background) is stale
+            if (w.state === 'activated' && hadWorker && performance.now() > 15000) showAppUpdateBanner();
+          });
+        });
+        // an installed app can stay open for days: look for a new version whenever it comes back to the front
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      }).catch(() => {});
+    }
+
+    function showAppUpdateBanner() {
+      if (document.getElementById('app-update-banner')) return;
+      const bar = document.createElement('div');
+      bar.id = 'app-update-banner';
+      bar.setAttribute('role', 'status');
+      bar.className = 'paper-card fixed left-1/2 -translate-x-1/2 z-[70] rounded-2xl px-3 py-2 flex items-center gap-2 text-[13px] font-bold text-stone-900';
+      bar.style.top = 'calc(env(safe-area-inset-top, 0px) + 64px)';
+      bar.innerHTML = '<span>새 버전이 올라왔어요.</span>'
+        + '<button type="button" class="paper-btn btn-primary px-3 py-1 rounded-xl text-[12px] font-black">지금 적용</button>'
+        + '<button type="button" class="guide-quiet" aria-label="나중에">나중에</button>';
+      const [apply, later] = bar.querySelectorAll('button');
+      apply.addEventListener('click', () => location.reload());   // work is already autosaved
+      later.addEventListener('click', () => bar.remove());
+      document.body.appendChild(bar);
     }
 
     // Ctrl+D: the current slide (deep copy) becomes the next cut
@@ -1142,7 +1172,7 @@
       copy.id = 'slide-' + Date.now();
       slides.splice(currentSlideIdx + 1, 0, copy);
       goToSlide(currentSlideIdx + 1, false);
-      showToast('📋 현재 장표를 다음 컷으로 복제했습니다.');
+      showToast('현재 장표를 다음 컷으로 복제했습니다.');
     }
 
     // ---- Basic editing shortcuts: copy / cut / paste / delete / save / open ----------------
@@ -1174,9 +1204,9 @@
     function copySelectedLightToClipboard(silent = false) {
       ensureLightsArray(stageState);
       const fix = stageState.lights[selectedLightIdx];
-      if (!fix) { if (!silent) showToast('💡 복사할 조명 채널이 없습니다.'); return false; }
+      if (!fix) { if (!silent) showToast('복사할 조명 채널이 없습니다.'); return false; }
       stageClipboard = { kind: 'light', data: JSON.parse(JSON.stringify(fix)), pasteCount: 0 };
-      if (!silent) showToast(`📋 조명 [${fix.name || `Ch.${selectedLightIdx + 1}`}] 복사 · Ctrl+V로 새 채널 붙여넣기 (다른 장표에도 가능)`);
+      if (!silent) showToast(`조명 [${fix.name || `Ch.${selectedLightIdx + 1}`}] 복사 · Ctrl+V로 새 채널 붙여넣기 (다른 장표에도 가능)`);
       return true;
     }
 
@@ -1184,47 +1214,47 @@
       if (lastEditFocus === 'light') return copySelectedLightToClipboard(silent);
       const sel = getSelectedCopyableItem();
       if (sel && sel.kind === 'fixed') {
-        showToast(`📋 [${sel.label}]은(는) 복사할 수 없습니다. (인물·올린 소품·조명만 복사)`);
+        showToast(`[${sel.label}]은(는) 복사할 수 없습니다. (인물·올린 소품·조명만 복사)`);
         return false;
       }
       if (sel && sel.item) {
         stageClipboard = { kind: sel.kind, data: JSON.parse(JSON.stringify(sel.item)), pasteCount: 0 };
-        if (!silent) showToast(`📋 [${sel.item.name || '항목'}] 복사 · Ctrl+V로 붙여넣기 (다른 장표에도 가능)`);
+        if (!silent) showToast(`[${sel.item.name || '항목'}] 복사 · Ctrl+V로 붙여넣기 (다른 장표에도 가능)`);
         return true;
       }
       // nothing selected → the whole current cut
       if (typeof syncCurrentSlideState === 'function') syncCurrentSlideState();
       stageClipboard = { kind: 'slide', data: JSON.parse(JSON.stringify(slides[currentSlideIdx])), pasteCount: 0 };
-      if (!silent) showToast(`📋 현재 장표 #${currentSlideIdx + 1} 전체 복사 · Ctrl+V로 다음 칸에 붙여넣기`);
+      if (!silent) showToast(`현재 장표 #${currentSlideIdx + 1} 전체 복사 · Ctrl+V로 다음 칸에 붙여넣기`);
       return true;
     }
 
     function cutSelectionToClipboard() {
       if (lastEditFocus === 'light') {
         ensureLightsArray(stageState);
-        if (stageState.lights.length <= 1) { showToast('✂️ 조명 채널은 최소 1개가 남아야 해서 잘라낼 수 없습니다. (Ctrl+C로 복사)'); return; }
+        if (stageState.lights.length <= 1) { showToast('조명 채널은 최소 1개가 남아야 해서 잘라낼 수 없습니다. (Ctrl+C로 복사)'); return; }
         if (!copySelectedLightToClipboard(true)) return;
         removeFixture(selectedLightIdx);
-        showToast(`✂️ 조명 [${stageClipboard.data.name || '조명'}] 잘라내기 · Ctrl+V로 붙여넣기`);
+        showToast(`조명 [${stageClipboard.data.name || '조명'}] 잘라내기 · Ctrl+V로 붙여넣기`);
         return;
       }
       const sel = getSelectedCopyableItem();
-      if (!sel) { showToast('✂️ 잘라낼 인물·소품·조명을 먼저 선택하세요. (Tab · 클릭 · J/K)'); return; }
-      if (sel.main) { showToast('✂️ 말A·말B는 잘라낼 수 없습니다. Ctrl+C로 복사하면 같은 모습의 새 인물로 붙여넣을 수 있어요.'); return; }
+      if (!sel) { showToast('잘라낼 인물·소품·조명을 먼저 선택하세요. (Tab · 클릭 · J/K)'); return; }
+      if (sel.main) { showToast('말A·말B는 잘라낼 수 없습니다. Ctrl+C로 복사하면 같은 모습의 새 인물로 붙여넣을 수 있어요.'); return; }
       if (!copySelectionToClipboard(true)) return;
       deleteSelectedStageItem(true);
-      showToast(`✂️ [${stageClipboard.data.name || '항목'}] 잘라내기 · Ctrl+V로 붙여넣기`);
+      showToast(`[${stageClipboard.data.name || '항목'}] 잘라내기 · Ctrl+V로 붙여넣기`);
     }
 
     function pasteFromClipboard() {
-      if (!stageClipboard) { showToast('📋 붙여넣을 내용이 없습니다. 먼저 Ctrl+C로 복사하세요.'); return; }
+      if (!stageClipboard) { showToast('붙여넣을 내용이 없습니다. 먼저 Ctrl+C로 복사하세요.'); return; }
       const cb = stageClipboard;
       if (cb.kind === 'slide') {
         const copy = JSON.parse(JSON.stringify(cb.data));
         copy.id = 'slide-' + Date.now();
         slides.splice(currentSlideIdx + 1, 0, copy);
         goToSlide(currentSlideIdx + 1, false);
-        showToast(`📋 복사한 장표를 #${currentSlideIdx + 1} 에 붙여넣었습니다.`);
+        showToast(`복사한 장표를 #${currentSlideIdx + 1} 에 붙여넣었습니다.`);
         return;
       }
       if (cb.kind === 'light') {
@@ -1242,7 +1272,7 @@
         if ((stageState.ambient ?? 100) >= 80 && clone.on) stageState.ambient = 14;
         playTriggerSound('click');
         commitStageChanges();
-        showToast(`📋 조명 [${clone.name}] 붙여넣기 · 같은 위치·색·효과 (Ctrl+Z 되돌리기)`);
+        showToast(`조명 [${clone.name}] 붙여넣기 · 같은 위치·색·효과 (Ctrl+Z 되돌리기)`);
         return;
       }
       const s = stageState;
@@ -1266,13 +1296,13 @@
       playTriggerSound('click');
       commitStageChanges();
       if (typeof refreshNavHud === 'function') refreshNavHud();
-      showToast(`📋 [${pasted.name || '항목'}] 붙여넣기 · 방향키로 위치 조정 (Ctrl+Z 되돌리기)`);
+      showToast(`[${pasted.name || '항목'}] 붙여넣기 · 방향키로 위치 조정 (Ctrl+Z 되돌리기)`);
     }
 
     function deleteSelectedStageItem(silent = false) {
       const sel = getSelectedCopyableItem();
-      if (!sel) { if (!silent) showToast('🗑️ 지울 추가 인물·소품을 먼저 선택하세요.'); return; }
-      if (sel.kind === 'fixed' || sel.main) { if (!silent) showToast(`🗑️ [${sel.label || pawnDisplayName(editorState.selectedActorId === 'pawnA' ? 'A' : 'B')}]은(는) 기본 배우라 지울 수 없습니다.`); return; }
+      if (!sel) { if (!silent) showToast('지울 추가 인물·소품을 먼저 선택하세요.'); return; }
+      if (sel.kind === 'fixed' || sel.main) { if (!silent) showToast(`[${sel.label || pawnDisplayName(editorState.selectedActorId === 'pawnA' ? 'A' : 'B')}]은(는) 기본 배우라 지울 수 없습니다.`); return; }
       const id = sel.item.id;
       editorState.selectedActorId = null;
       if (sel.kind === 'prop') {
@@ -1289,13 +1319,13 @@
     async function quickSaveProject() {
       if (!window.USE_LOCAL_FS) {
         saveDeck();
-        showToast('💾 브라우저에 저장했습니다. (PC 폴더 저장은 너먼연_실행.bat으로 열었을 때)');
+        showToast('브라우저에 저장했습니다. (PC 폴더 저장은 너먼연_실행.bat으로 열었을 때)');
         return;
       }
       if (!LOCAL_FS.projectName) { saveProjectToFolder(); return; }
       if (typeof syncCurrentSlideState === 'function') syncCurrentSlideState();
       const r = await saveProjectFileToDisk(LOCAL_FS.projectName, deckPayload());
-      showToast(r && r.ok ? `💾 projects/${LOCAL_FS.projectName}.json 저장 완료` : '⚠️ 저장하지 못했습니다. Ctrl+Shift+S로 다른 이름 저장을 해 보세요.');
+      showToast(r && r.ok ? `projects/${LOCAL_FS.projectName}.json 저장 완료` : '⚠️ 저장하지 못했습니다. Ctrl+Shift+S로 다른 이름 저장을 해 보세요.');
     }
 
     // ---- Lighting shortcuts: always act on the selected channel (selectedLightIdx) ----------
@@ -1305,7 +1335,7 @@
     function getSelectedLightForKey() {
       ensureLightsArray(stageState);
       const fix = stageState.lights[selectedLightIdx];
-      if (!fix) showToast('💡 조명 채널이 없습니다. N 키로 새 조명을 추가하세요.');
+      if (!fix) showToast('조명 채널이 없습니다. N 키로 새 조명을 추가하세요.');
       else lastEditFocus = 'light';
       return fix || null;
     }
@@ -1319,7 +1349,7 @@
       if (!stageState.lights.length) { getSelectedLightForKey(); return; }
       stepSelectedFixture(delta);
       const fix = stageState.lights[selectedLightIdx];
-      showToast(`💡 [${lightTag(fix)}] 선택 (${selectedLightIdx + 1}/${stageState.lights.length}) · ${fix.on ? `켜짐 ${fix.intensity ?? 90}%` : '꺼짐'}`);
+      showToast(`[${lightTag(fix)}] 선택 (${selectedLightIdx + 1}/${stageState.lights.length}) · ${fix.on ? `켜짐 ${fix.intensity ?? 90}%` : '꺼짐'}`);
     }
 
     function keyToggleLightOn() {
@@ -1329,7 +1359,7 @@
       if (fix.on && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       playTriggerSound('click');
       commitStageChanges();
-      showToast(`💡 [${lightTag(fix)}] ${fix.on ? '켜기' : '끄기'}`);
+      showToast(`[${lightTag(fix)}] ${fix.on ? '켜기' : '끄기'}`);
     }
 
     function keyNudgeLightIntensity(delta) {
@@ -1338,7 +1368,7 @@
       fix.intensity = Math.max(0, Math.min(100, Math.round((fix.intensity ?? 90) + delta)));
       if (fix.intensity > 0 && !fix.on) fix.on = true;
       commitStageChanges();
-      showToast(`🔆 [${lightTag(fix)}] 밝기 ${fix.intensity}%`);
+      showToast(`[${lightTag(fix)}] 밝기 ${fix.intensity}%`);
     }
 
     function keyNudgeLightSpread(delta) {
@@ -1347,27 +1377,27 @@
       if (fix.type === 'follow_spot') {
         fix.iris = Math.max(20, Math.min(100, Math.round((Number(fix.iris) || 65) + delta * 40)));
         commitStageChanges();
-        showToast(`⭕ [${lightTag(fix)}] 아이리스 ${fix.iris}%`);
+        showToast(`[${lightTag(fix)}] 아이리스 ${fix.iris}%`);
         return;
       }
       const base = Number(fix.spread) || (fix.type === 'moving_beam' ? 0.95 : 2.35);
       fix.spread = Number(Math.max(0.4, Math.min(6, base + delta)).toFixed(2));
       commitStageChanges();
-      showToast(`⭕ [${lightTag(fix)}] 빔 지름 ${fix.spread.toFixed(2)}m`);
+      showToast(`[${lightTag(fix)}] 빔 지름 ${fix.spread.toFixed(2)}m`);
     }
 
     function keyToggleLightSolo() {
       const fix = getSelectedLightForKey();
       if (!fix) return;
       toggleFixtureSolo(fix.id);
-      showToast(soloLightId ? `🎯 [${lightTag(fix)}] 솔로 (나머지 조명 잠시 끔)` : '🎯 솔로 해제');
+      showToast(soloLightId ? `[${lightTag(fix)}] 솔로 (나머지 조명 잠시 끔)` : '솔로 해제');
     }
 
     function keyToggleLightMute() {
       const fix = getSelectedLightForKey();
       if (!fix) return;
       toggleFixtureMute(selectedLightIdx);
-      showToast(`🔇 [${lightTag(fix)}] ${fix.muted ? '뮤트' : '뮤트 해제'}`);
+      showToast(`[${lightTag(fix)}] ${fix.muted ? '뮤트' : '뮤트 해제'}`);
     }
 
     function keyCycleLightFx() {
@@ -1377,7 +1407,7 @@
       const list = LIGHT_FX_CYCLE.filter(fx => moving || !['spin', 'sweep', 'wave'].includes(fx));
       const next = list[(list.indexOf(fix.fxType || 'none') + 1) % list.length];
       setFixtureFx(next);
-      showToast(`✨ [${lightTag(fix)}] 효과: ${LIGHT_FX_LABELS[next]}${moving ? '' : ' (스핀·스윕·웨이브는 무빙 조명만)'}`);
+      showToast(`[${lightTag(fix)}] 효과: ${LIGHT_FX_LABELS[next]}${moving ? '' : ' (스핀·스윕·웨이브는 무빙 조명만)'}`);
     }
 
     function keyDeleteSelectedLight() {
@@ -1386,13 +1416,13 @@
       const name = lightTag(fix);
       const before = stageState.lights.length;
       removeFixture(selectedLightIdx);
-      if (stageState.lights.length < before) showToast(`🗑️ [${name}] 조명 삭제 (Ctrl+Z로 되돌리기)`);
+      if (stageState.lights.length < before) showToast(`[${name}] 조명 삭제 (Ctrl+Z로 되돌리기)`);
     }
 
     // ---- Character shortcuts: act on the selected pawn (A · B · extra pawn) ----------------
     function getSelectedPawnWhoForKey(what) {
       const who = selectedActorToWho(editorState.selectedActorId);
-      if (!who) showToast(`♟️ ${what}: 인물을 먼저 선택하세요 (Tab 또는 클릭).`);
+      if (!who) showToast(`${what}: 인물을 먼저 선택하세요 (Tab 또는 클릭).`);
       return who || null;
     }
 
@@ -1418,14 +1448,14 @@
       if (!who) return;
       togglePawnSit(who);
       const sitting = who === 'A' ? stageState.aSit : who === 'B' ? stageState.bSit : !!findExtraPawn(stageState, who)?.sit;
-      showToast(`🪑 ${pawnDisplayName(who)} ${sitting ? '앉기' : '서기'}`);
+      showToast(`${pawnDisplayName(who)} ${sitting ? '앉기' : '서기'}`);
     }
 
     function keyFacePawnFront() {
       const who = getSelectedPawnWhoForKey('정면 보기');
       if (!who) return;
       setPawnBodyFacing(who, 0);
-      showToast(`🧭 ${pawnDisplayName(who)} 몸 방향 정면 (0°)`);
+      showToast(`${pawnDisplayName(who)} 몸 방향 정면 (0°)`);
     }
 
     // Shift+Tab: the Tab cycle backwards
@@ -1434,7 +1464,7 @@
       const cur = list.indexOf(editorState.selectedActorId);
       const prev = cur === -1 ? list[list.length - 1] : (cur > 0 ? list[cur - 1] : null);
       setSelectedActor(prev);
-      showToast(prev ? `♟️ [${getSelectableActorLabel(stageState, prev)}] 선택 · 방향키로 이동` : '🎥 선택 해제 · 방향키 = 카메라 시점 조종');
+      showToast(prev ? `[${getSelectableActorLabel(stageState, prev)}] 선택 · 방향키로 이동` : '선택 해제 · 방향키 = 카메라 시점 조종');
     }
 
     function toggleAppFullscreen() {

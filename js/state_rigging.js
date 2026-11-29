@@ -1155,14 +1155,14 @@
         LOCAL_FS.bootDeck = lsDeck;
       }
 
-      if (migratedAssets || migratedDeck) showToast('✅ 기존 캐릭터·장표를 내 PC 폴더(assets/, projects/)로 안전하게 이관했습니다.');
+      if (migratedAssets || migratedDeck) showToast('기존 캐릭터·장표를 내 PC 폴더(assets/, projects/)로 안전하게 이관했습니다.');
       return true;
     }
 
     // [🔄 폴더 새로고침] — pick up images dropped into assets/ with the file explorer (and removals)
     async function refreshAssetFoldersFromDisk() {
       if (!window.USE_LOCAL_FS) {
-        showToast('🔌 로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 assets/ 폴더와 바로 연결됩니다.');
+        showToast('로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 assets/ 폴더와 바로 연결됩니다.');
         return;
       }
       clearTimeout(LOCAL_FS.syncTimer);
@@ -1177,7 +1177,7 @@
       renderDioramaStage();
       const dp = Object.keys(globalPawnLibrary).length - beforeP, dq = Object.keys(globalPropLibrary).length - beforeQ;
       const fmt = (n) => (n > 0 ? `+${n}` : `${n}`);
-      showToast(`🔄 폴더 새로고침 완료 · 캐릭터 ${Object.keys(globalPawnLibrary).length}명(${fmt(dp)}) · 소품·배경 ${Object.keys(globalPropLibrary).length}개(${fmt(dq)})`);
+      showToast(`폴더 새로고침 완료 · 캐릭터 ${Object.keys(globalPawnLibrary).length}명(${fmt(dp)}) · 소품·배경 ${Object.keys(globalPropLibrary).length}개(${fmt(dq)})`);
     }
 
     function getDefaultPawnAssetProps() {
@@ -1524,7 +1524,7 @@
       customLooks.push(lookObj);
       saveCustomQuickLooks(customLooks);
       renderQuickLooksStrip();
-      showToast(`⭐ 현재 조명 세팅이 [${lookObj.name}]에 저장되었습니다.`);
+      showToast(`현재 조명 세팅이 [${lookObj.name}]에 저장되었습니다.`);
     }
 
     function deleteCustomQuickLook(id) {
@@ -1552,7 +1552,7 @@
       soloLightId = null;
       soloAreaCode = null;
       commitStageChanges();
-      showToast(`🎨 [${lk.name}] 조명 룩을 적용했습니다.`);
+      showToast(`[${lk.name}] 조명 룩을 적용했습니다.`);
     }
 
     function resetUndoHistory() {
@@ -1584,7 +1584,7 @@
       renderDioramaStage();
       syncCurrentSlideState();
       updateUndoRedoButtons();
-      showToast('↩️ 실행 취소 (Undo)');
+      showToast('실행 취소 (Undo)');
     }
 
     function performRedo() {
@@ -1602,19 +1602,19 @@
       renderDioramaStage();
       syncCurrentSlideState();
       updateUndoRedoButtons();
-      showToast('↪️ 다시 실행 (Redo)');
+      showToast('다시 실행 (Redo)');
     }
 
     function toggleAutoCuePlay() {
       playTriggerSound('click');
       if (isAutoCuePlaying) {
         stopAutoCuePlay();
-        showToast('⏸ 큐 자동 재생을 일시정지했습니다.');
+        showToast('큐 자동 재생을 일시정지했습니다.');
         return;
       }
       isAutoCuePlaying = true;
       updateAutoCueButtonUI();
-      showToast('▶ 발표용 스톱모션 큐 자동 재생 시작');
+      showToast('발표용 스톱모션 큐 자동 재생 시작');
       scheduleNextAutoCue();
     }
 

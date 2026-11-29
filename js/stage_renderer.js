@@ -1084,6 +1084,18 @@
       defs.appendChild(grp);
     }
 
+    // A lit practical (lantern, lamp) standing inside a prop's footprint lights the floor there:
+    // the prop's soft contact shadow must not cover the light source (e.g. a lantern under the table)
+    function isPracticalLitUnder(wx, wz, halfX, halfZ) {
+      const s = stageState;
+      if (!s || (s.ambient ?? 100) >= 80) return false;
+      const { halfD } = getStageHalfDims();
+      const pts = [];
+      if (s.practicalLanternOn) pts.push([s.lanternX ?? (s.ax + 0.35), s.lanternZ ?? (s.az + 0.05)]);
+      if (s.practicalLampOn) pts.push([s.lampX ?? -2.2, s.lampZ ?? -0.15]);
+      return pts.some(([x, z]) => Math.abs(x - wx) <= halfX && Math.abs(z * halfD - wz) <= halfZ);
+    }
+
     function buildStackedPropSVG(prop, key, brightnessStyle) {
       const m = getStackModel(key);
       ensureStackDefs(key, m);
@@ -1119,9 +1131,10 @@
       const fx = P3((fp.xmax - fp.xmin) / 2, 0, 0), fz = P3(0, 0, (fp.zmax - fp.zmin) / 2);
       const rx = Math.max(Math.abs(fx.screenX - f.screenX), Math.abs(fz.screenX - f.screenX)) + 6;
       const ry = Math.max(4, Math.max(Math.abs(fz.screenY - f.screenY), Math.abs(fx.screenY - f.screenY)) + 3);
+      const litUnder = isPracticalLitUnder(ox, oz, (fp.xmax - fp.xmin) / 2, (fp.zmax - fp.zmin) / 2);
       return `
         <g class="draggable-actor" data-actor="${prop.type}">
-          <ellipse cx="${f.screenX.toFixed(1)}" cy="${f.screenY.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="rgba(0,0,0,0.22)" filter="url(#shadow-contact-umbra)" />
+          ${litUnder ? '' : `<ellipse cx="${f.screenX.toFixed(1)}" cy="${f.screenY.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="rgba(0,0,0,0.22)" filter="url(#shadow-contact-umbra)" />`}
           <g ${brightnessStyle}>${html}</g>
         </g>
       `;
@@ -1332,9 +1345,10 @@
       const fx = project3D(wx + (bb.max.x - bb.min.x) / 2, 0, wz), fz = project3D(wx, 0, wz + (bb.max.z - bb.min.z) / 2);
       const rx = Math.max(Math.abs(fx.screenX - fc.screenX), Math.abs(fz.screenX - fc.screenX)) + 6;
       const ry = Math.max(4, Math.max(Math.abs(fz.screenY - fc.screenY), Math.abs(fx.screenY - fc.screenY)) + 3);
+      const litUnder = isPracticalLitUnder(wx, wz, (bb.max.x - bb.min.x) / 2, (bb.max.z - bb.min.z) / 2);
       return `
         <g class="draggable-actor" data-actor="${prop.type}">
-          <ellipse cx="${fc.screenX.toFixed(1)}" cy="${fc.screenY.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="rgba(0,0,0,0.22)" filter="url(#shadow-contact-umbra)" />
+          ${litUnder ? '' : `<ellipse cx="${fc.screenX.toFixed(1)}" cy="${fc.screenY.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="rgba(0,0,0,0.22)" filter="url(#shadow-contact-umbra)" />`}
           <g ${brightnessStyle}><image href="${url}" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" /></g>
         </g>
       `;

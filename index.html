@@ -1294,7 +1294,28 @@
     <!-- TAB 3: 🏛️ 무대 가로폭·깊이 규격 & 실물 조명(Practical) & 대도구 소품      -->
     <!-- ======================================================================= -->
     <div id="tab-props" class="p-3.5 overflow-y-auto flex-1 space-y-3 text-xs hidden">
-      <!-- Stage Props -->
+      <!-- Backdrop Presets -->
+      <div class="p-3 rounded-2xl bg-amber-50/70 border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]">
+        <div class="font-black text-stone-900 text-xs flex justify-between items-center">
+          <span title="보관함에서 배경막을 고르면 그 그림이 이 위에 보여요">🎨 기본 배경 그림</span>
+          <button onclick="document.getElementById('file-bg-upload').click()" class="paper-btn px-2.5 py-1 rounded-lg bg-amber-300 font-black text-[10.5px]">
+            내 그림 넣기
+          </button>
+          <input id="file-bg-upload" type="file" accept="image/*" class="hidden" onchange="handleBackdropUpload(event)" />
+        </div>
+        <button onclick="setBackdropPreset('whiteCanvas')" id="bg-btn-whiteCanvas" class="bg-preset-btn active paper-btn w-full py-1.5 px-3 rounded-xl text-left font-black flex items-center justify-between text-[11px]">
+          <span>📄 흰색 기본 도화지 바탕</span>
+          <span class="px-1.5 py-0.5 rounded bg-stone-900 text-white text-[9.5px]">추천</span>
+        </button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="setBackdropPreset('trumanSky')" id="bg-btn-trumanSky" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">☁️ 트루먼 바다·계단</button>
+          <button onclick="setBackdropPreset('noirAlley')" id="bg-btn-noirAlley" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🏙️ 밤골목 수채화</button>
+          <button onclick="setBackdropPreset('crimsonCurtain')" id="bg-btn-crimsonCurtain" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🕯️ 붉은 극장 커튼</button>
+          <button onclick="setBackdropPreset('mistForest')" id="bg-btn-mistForest" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🌲 안개 낀 자작나무</button>
+        </div>
+      </div>
+
+        <!-- Stage Props -->
       <div class="p-3 rounded-2xl bg-[#f7f3e8] border-2 border-stone-800 space-y-2">
         <div class="font-black text-stone-900 text-xs">🪑 기본 소품 놓기 (끌어서 이동)</div>
         <div class="grid grid-cols-2 gap-1.5">
@@ -1359,27 +1380,6 @@
             </label>
             <input id="color-prac-neon" type="color" value="#f43f5e" onchange="updatePracticalLightsFromUI()" class="w-6 h-6 rounded border border-stone-900 cursor-pointer bg-white" title="네온 색상" />
           </div>
-        </div>
-      </div>
-
-        <!-- Backdrop Presets -->
-      <div class="p-3 rounded-2xl bg-amber-50/70 border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]">
-        <div class="font-black text-stone-900 text-xs flex justify-between items-center">
-          <span>🎨 뒷배경 막</span>
-          <button onclick="document.getElementById('file-bg-upload').click()" class="paper-btn px-2.5 py-1 rounded-lg bg-amber-300 font-black text-[10.5px]">
-            내 그림 넣기
-          </button>
-          <input id="file-bg-upload" type="file" accept="image/*" class="hidden" onchange="handleBackdropUpload(event)" />
-        </div>
-        <button onclick="setBackdropPreset('whiteCanvas')" id="bg-btn-whiteCanvas" class="bg-preset-btn active paper-btn w-full py-1.5 px-3 rounded-xl text-left font-black flex items-center justify-between text-[11px]">
-          <span>📄 흰색 기본 도화지 바탕</span>
-          <span class="px-1.5 py-0.5 rounded bg-stone-900 text-white text-[9.5px]">추천</span>
-        </button>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="setBackdropPreset('trumanSky')" id="bg-btn-trumanSky" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">☁️ 트루먼 바다·계단</button>
-          <button onclick="setBackdropPreset('noirAlley')" id="bg-btn-noirAlley" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🏙️ 밤골목 수채화</button>
-          <button onclick="setBackdropPreset('crimsonCurtain')" id="bg-btn-crimsonCurtain" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🕯️ 붉은 극장 커튼</button>
-          <button onclick="setBackdropPreset('mistForest')" id="bg-btn-mistForest" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🌲 안개 낀 자작나무</button>
         </div>
       </div>
 

@@ -39,7 +39,7 @@
       sub.level = 100;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`💾 [${sub.name}]에 활성 ${Object.keys(map).length}채널 룩을 기억시켰습니다.`);
+      showToast(`[${sub.name}]에 활성 ${Object.keys(map).length}채널 룩을 기억시켰습니다.`);
     }
 
     function onSubmasterFaderChange(sIdx, val) {
@@ -68,7 +68,7 @@
       grp.chaseMode = mode;
       if (mode !== 'none' && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`🎹 [${grp.name}] 시퀀서: ${CHASE_LABELS[mode] || mode}`);
+      showToast(`[${grp.name}] 시퀀서: ${CHASE_LABELS[mode] || mode}`);
     }
 
     function setGroupChaseSpeed(gid, val) {
@@ -211,7 +211,7 @@
       const recreated = ensureAtLeastOneFixture();
       document.getElementById('smart-cleanup-menu')?.classList.add('hidden');
       commitStageChanges();
-      showToast(`🧹 에어리어 조명 ${deletedCount}채널 일괄 삭제 완료!${recreated ? ' (기본 1채널 자동 유지)' : ''}`);
+      showToast(`에어리어 조명 ${deletedCount}채널 일괄 삭제 완료!${recreated ? ' (기본 1채널 자동 유지)' : ''}`);
     }
 
     function deleteAllOffFixtures() {
@@ -229,7 +229,7 @@
       const recreated = ensureAtLeastOneFixture();
       document.getElementById('smart-cleanup-menu')?.classList.add('hidden');
       commitStageChanges();
-      showToast(`🧹 소등된 채널 ${deletedCount}개 일괄 삭제 완료!${recreated ? ' (기본 1채널 자동 유지)' : ''}`);
+      showToast(`소등된 채널 ${deletedCount}개 일괄 삭제 완료!${recreated ? ' (기본 1채널 자동 유지)' : ''}`);
     }
 
     function resetAllFixturesToOne() {
@@ -241,7 +241,7 @@
       selectedFixtureIds.clear();
       document.getElementById('smart-cleanup-menu')?.classList.add('hidden');
       commitStageChanges();
-      showToast('🗑️ 모든 채널이 초기화되고 [Ch.1 주조명] 1대만 남겼습니다.');
+      showToast('모든 채널이 초기화되고 [Ch.1 주조명] 1대만 남겼습니다.');
     }
 
     function setChannelViewMode(mode) {
@@ -369,7 +369,7 @@
       lastCheckedFixIdx = null;
       const recreated = ensureAtLeastOneFixture();
       commitStageChanges();
-      showToast(`🗑️ 선택한 조명 ${delCount}채널 일괄 삭제 완료!${recreated ? ' (기본 1채널 유지)' : ''}`);
+      showToast(`선택한 조명 ${delCount}채널 일괄 삭제 완료!${recreated ? ' (기본 1채널 유지)' : ''}`);
     }
 
     function batchSetPowerSelected(turnOn) {
@@ -385,7 +385,7 @@
       });
       if (turnOn && cnt > 0 && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`💡 선택된 ${cnt}개 채널 일괄 ${turnOn ? '점등(ON)' : '소등(OFF)'}`);
+      showToast(`선택된 ${cnt}개 채널 일괄 ${turnOn ? '점등(ON)' : '소등(OFF)'}`);
     }
 
     function batchMoveSelectedToGroup(gid) {
@@ -401,7 +401,7 @@
       });
       if (targetGid) collapsedGroupIds[targetGid] = false;
       commitStageChanges();
-      showToast(`📁 선택된 ${cnt}개 채널을 그룹으로 이동했습니다.`);
+      showToast(`선택된 ${cnt}개 채널을 그룹으로 이동했습니다.`);
     }
 
     function batchSetDimmerSelected(val) {
@@ -417,7 +417,7 @@
       });
       if (val > 0 && cnt > 0 && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`🎚️ 선택된 ${cnt}개 채널 밝기를 ${val}%로 맞췄습니다.`);
+      showToast(`선택된 ${cnt}개 채널 밝기를 ${val}%로 맞췄습니다.`);
     }
 
     function batchAdjustSpreadSelected(delta) {
@@ -432,7 +432,7 @@
         }
       });
       commitStageChanges();
-      showToast(`⭕ 선택된 ${cnt}개 채널의 빔 지름을 ${delta > 0 ? `+${delta}m` : `${delta}m`} 조절했습니다.`);
+      showToast(`선택된 ${cnt}개 채널의 빔 지름을 ${delta > 0 ? `+${delta}m` : `${delta}m`} 조절했습니다.`);
     }
 
     function batchSetColorSelected(hex, label = null) {
@@ -447,7 +447,7 @@
         }
       });
       commitStageChanges();
-      showToast(`🎨 선택된 ${cnt}개 채널의 색상을 일괄 변경했습니다.`);
+      showToast(`선택된 ${cnt}개 채널의 색상을 일괄 변경했습니다.`);
     }
 
     function batchSetFxSelected(fx) {
@@ -463,7 +463,7 @@
       });
       if (fx !== 'none' && cnt > 0 && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`💓 선택된 ${cnt}개 채널에 FX [${FX_LABELS[fx] || fx}] 일괄 적용.`);
+      showToast(`선택된 ${cnt}개 채널에 FX [${FX_LABELS[fx] || fx}] 일괄 적용.`);
     }
 
     function mirrorCoordHorizontally(coordStr) {
@@ -501,7 +501,7 @@
       stageState.lights.push(clone);
       selectedLightIdx = stageState.lights.length - 1;
       commitStageChanges();
-      showToast(mirrorLR ? `🪞 좌우 대칭 바텐 [${clone.coord}]에 복제되었습니다.` : `📋 [${clone.name}] 복제 완료.`);
+      showToast(mirrorLR ? `좌우 대칭 바텐 [${clone.coord}]에 복제되었습니다.` : `[${clone.name}] 복제 완료.`);
     }
 
     function copySelectedFixtureLook() {
@@ -525,7 +525,7 @@
         fxPhase: src.fxPhase
       };
       syncUIFromState();
-      showToast(`🎨 [${src.name}]의 룩(색·밝기·고보·FX)이 복사되었습니다.`);
+      showToast(`[${src.name}]의 룩(색·밝기·고보·FX)이 복사되었습니다.`);
     }
 
     function applyCopiedLookToFixture(targetFix) {
@@ -557,7 +557,7 @@
       playTriggerSound('click');
       applyCopiedLookToFixture(dst);
       commitStageChanges();
-      showToast(`📥 [${dst.name}]에 복사한 조명 룩을 적용했습니다.`);
+      showToast(`[${dst.name}]에 복사한 조명 룩을 적용했습니다.`);
     }
 
     function batchPasteLookToSelected() {
@@ -571,7 +571,7 @@
         }
       });
       commitStageChanges();
-      showToast(`🎨 선택된 ${cnt}개 채널에 복사한 조명 룩을 일괄 적용했습니다.`);
+      showToast(`선택된 ${cnt}개 채널에 복사한 조명 룩을 일괄 적용했습니다.`);
     }
 
     function setAreaGridMode(mode) {
@@ -581,7 +581,7 @@
       commitStageChanges();
       const dims = getStageHalfDims(stageState);
       const cols = stageState.areaGridMode === '4x3' ? 4 : 3;
-      showToast(`📐 오토 에어리어 분할 전환: ${stageState.areaGridMode.toUpperCase()} (구역당 ${(dims.width / cols).toFixed(1)}×${(dims.depth / 3).toFixed(1)}m)`);
+      showToast(`오토 에어리어 분할 전환: ${stageState.areaGridMode.toUpperCase()} (구역당 ${(dims.width / cols).toFixed(1)}×${(dims.depth / 3).toFixed(1)}m)`);
     }
 
     function setAreaSizePreset(mult) {
@@ -591,7 +591,7 @@
       const count = recalculateExistingAreasToCurrentRigging(true);
       commitStageChanges();
       const label = mult === 0.75 ? '🎯 타이트(0.75x)' : mult === 1.25 ? '🌊 오버랩(1.25x)' : '📐 표준(1.0x)';
-      showToast(`⭕ 구역 조명 크기: ${label}${count > 0 ? ` · ${count}채널 실시간 적용` : ''}`);
+      showToast(`구역 조명 크기: ${label}${count > 0 ? ` · ${count}채널 실시간 적용` : ''}`);
     }
 
     function onAreaSpreadSliderChange(val) {
@@ -614,7 +614,7 @@
         lightActorAreasOnly();
       } else {
         commitStageChanges();
-        showToast('🔄 배우 이동 자동 추적이 해제되었습니다.');
+        showToast('배우 이동 자동 추적이 해제되었습니다.');
       }
     }
 
@@ -678,7 +678,7 @@
       activeGroupId = newId;
       collapsedGroupIds[newId] = false;
       commitStageChanges();
-      showToast(`🔗 채널 목록에 [G${nextNum}. 새 그룹] 폴더가 생성되었습니다.`);
+      showToast(`채널 목록에 [G${nextNum}. 새 그룹] 폴더가 생성되었습니다.`);
     }
 
     function renameConsoleGroupById(gid, newName) {
@@ -706,7 +706,7 @@
       if (activeGroupId === gid) activeGroupId = groups[0].id;
       playTriggerSound('click');
       commitStageChanges();
-      showToast(`📂 [${removed.name}] 폴더만 해제했습니다. (소속 조명은 미분류로 유지)`);
+      showToast(`[${removed.name}] 폴더만 해제했습니다. (소속 조명은 미분류로 유지)`);
     }
 
     function deleteGroupAndFixturesById(gid) {
@@ -724,7 +724,7 @@
       selectedFixtureIds.clear();
       const recreated = ensureAtLeastOneFixture();
       commitStageChanges();
-      showToast(`🗑️ [${grpName}] 및 소속 조명 ${memberCount}채널이 일괄 삭제되었습니다.${recreated ? ' (기본 1채널 유지)' : ''}`);
+      showToast(`[${grpName}] 및 소속 조명 ${memberCount}채널이 일괄 삭제되었습니다.${recreated ? ' (기본 1채널 유지)' : ''}`);
     }
 
     function onGroupMasterSliderChangeById(gid, val) {
@@ -821,7 +821,7 @@
       });
       if (turnOn && affected > 0 && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(affected > 0 ? `🔗 그룹 소속 ${affected}대 ${turnOn ? '일괄 점등' : '일괄 소등'}` : '먼저 조명기를 이 그룹으로 이동하세요.');
+      showToast(affected > 0 ? `그룹 소속 ${affected}대 ${turnOn ? '일괄 점등' : '일괄 소등'}` : '먼저 조명기를 이 그룹으로 이동하세요.');
     }
 
     function applyGroupGelColorById(gid, hex) {
@@ -970,7 +970,7 @@
       });
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`👤 배우가 위치한 구역(${[...occupied].join(', ')})만 점등했습니다.`);
+      showToast(`배우가 위치한 구역(${[...occupied].join(', ')})만 점등했습니다.`);
     }
 
     function setAllAreaFixturesPower(turnOn) {
@@ -989,7 +989,7 @@
       });
       if (turnOn && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(turnOn ? `💡 패치된 모든 에어리어(${areaLights.length}ch)를 점등했습니다.` : '🌑 모든 에어리어 조명을 소등했습니다.');
+      showToast(turnOn ? `패치된 모든 에어리어(${areaLights.length}ch)를 점등했습니다.` : '모든 에어리어 조명을 소등했습니다.');
     }
 
     function buildThreePointAreaFixtures(zone, startChNum, rig, state = stageState, startOn = true) {
@@ -1091,7 +1091,7 @@
         });
         if (nextState && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
         commitStageChanges();
-        showToast(nextState ? `💡 [${zone.label} · ${zone.code}] 구역 점등 (ON)` : `🌑 [${zone.label} · ${zone.code}] 구역 소등 (OFF)`);
+        showToast(nextState ? `[${zone.label} · ${zone.code}] 구역 점등 (ON)` : `[${zone.label} · ${zone.code}] 구역 소등 (OFF)`);
         return;
       }
 
@@ -1103,7 +1103,7 @@
       soloLightId = null;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`📐 [${zone.label} · ${zone.code}] 구역만 추가 패치 및 점등 완료.`);
+      showToast(`[${zone.label} · ${zone.code}] 구역만 추가 패치 및 점등 완료.`);
     }
 
     function generateAllAreasPlot() {
@@ -1129,7 +1129,7 @@
       commitStageChanges();
       const dims = getStageHalfDims(stageState);
       const modeLabel = getActiveAreaGridMode(stageState).toUpperCase();
-      showToast(`✨ ${dims.width}×${dims.depth}m ${modeLabel}(${zones.length * 3}ch) 패치 완료 · 배우 구역(${[...occupied].join(', ')}) 자동 점등.`);
+      showToast(`${dims.width}×${dims.depth}m ${modeLabel}(${zones.length * 3}ch) 패치 완료 · 배우 구역(${[...occupied].join(', ')}) 자동 점등.`);
     }
 
     function recalculateExistingAreasToCurrentRigging(silent = false) {
@@ -1155,7 +1155,7 @@
 
       if (updatedCount > 0 && !silent) {
         commitStageChanges();
-        showToast(`📐 무대·배관 비율에 맞춰 에어리어 ${updatedCount}채널이 자동 연동되었습니다.`);
+        showToast(`무대·배관 비율에 맞춰 에어리어 ${updatedCount}채널이 자동 연동되었습니다.`);
       }
       return updatedCount;
     }
@@ -1207,7 +1207,7 @@
       const extraMsg = maybeAutoRecalcAreasAfterRigChange();
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`⚖️ 상부 바텐 ${n}줄이 등간격으로 정렬되었습니다.${extraMsg}`);
+      showToast(`상부 바텐 ${n}줄이 등간격으로 정렬되었습니다.${extraMsg}`);
     }
 
     function equalizeBattenColumns() {
@@ -1225,7 +1225,7 @@
       const extraMsg = maybeAutoRecalcAreasAfterRigChange();
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`⚖️ 바텐 가로 좌표 ${n}개가 좌우 등간격으로 정렬되었습니다.${extraMsg}`);
+      showToast(`바텐 가로 좌표 ${n}개가 좌우 등간격으로 정렬되었습니다.${extraMsg}`);
     }
 
     function equalizeSideWings() {
@@ -1242,7 +1242,7 @@
       }
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`⚖️ 좌·우 사이드 붐대 ${n}개 날개가 등간격으로 정렬되었습니다.`);
+      showToast(`좌·우 사이드 붐대 ${n}개 날개가 등간격으로 정렬되었습니다.`);
     }
 
     function addCustomOverheadBatten() {
@@ -1284,7 +1284,7 @@
       playTriggerSound('click');
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`➕ 상부 바텐 [${key}] 추가 완료!${extraMsg}`);
+      showToast(`상부 바텐 [${key}] 추가 완료!${extraMsg}`);
     }
 
     function removeCustomOverheadBatten(key) {
@@ -1294,7 +1294,7 @@
       const extraMsg = maybeAutoRecalcAreasAfterRigChange();
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`🗑️ 상부 바텐 [${key}] 삭제 완료.${extraMsg}`);
+      showToast(`상부 바텐 [${key}] 삭제 완료.${extraMsg}`);
     }
 
     function addCustomBattenCol() {
@@ -1332,7 +1332,7 @@
       playTriggerSound('click');
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`➕ 가로 좌표 [${key}] 추가 완료!${extraMsg}`);
+      showToast(`가로 좌표 [${key}] 추가 완료!${extraMsg}`);
     }
 
     function removeCustomBattenCol(key) {
@@ -1342,7 +1342,7 @@
       const extraMsg = maybeAutoRecalcAreasAfterRigChange();
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`🗑️ 가로 좌표 [${key}] 삭제 완료.${extraMsg}`);
+      showToast(`가로 좌표 [${key}] 삭제 완료.${extraMsg}`);
     }
 
     function addCustomSideWing() {
@@ -1377,7 +1377,7 @@
       playTriggerSound('click');
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`➕ 좌·우 사이드 날개 [SL${key}/SR${key}] 추가 완료.`);
+      showToast(`좌·우 사이드 날개 [SL${key}/SR${key}] 추가 완료.`);
     }
 
     function removeCustomSideWing(key) {
@@ -1481,7 +1481,7 @@
       fix.muted = false;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`🎯 [${targ.label}] 동일선 정측면 아이레벨 [${code}] 설치 완료.`);
+      showToast(`[${targ.label}] 동일선 정측면 아이레벨 [${code}] 설치 완료.`);
     }
 
     function renderBattenCoordinateGrid(fix) {
@@ -2066,7 +2066,7 @@
     function toggleWhiteVsBlackoutMode() {
       const isWhite = (stageState.ambient ?? 100) >= 80;
       setStageLightingMode(isWhite ? 'blackout' : 'white');
-      showToast(isWhite ? '🌙 암전 조명 설계 모드' : '☀️ 흰색 기본 바탕 모드');
+      showToast(isWhite ? '암전 조명 설계 모드' : '흰색 기본 바탕 모드');
     }
 
     function onAmbientSliderChange() {
@@ -2134,7 +2134,7 @@
       stageState.lights.forEach(f => { f.on = false; });
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 12;
       commitStageChanges();
-      showToast('🌑 모든 조명 채널이 일괄 소등(Blackout)되었습니다.');
+      showToast('모든 조명 채널이 일괄 소등(Blackout)되었습니다.');
     }
 
     function addNewFixture() {
@@ -2175,7 +2175,7 @@
       selectedLightIdx = stageState.lights.length - 1;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`➕ [Ch.${nextNum} 일반기] 추가 완료.`);
+      showToast(`[Ch.${nextNum} 일반기] 추가 완료.`);
     }
 
     function removeFixture(idx) {
@@ -3036,7 +3036,7 @@
       syncAllViewFacesToFront(live);
       savePawnLibraryNow();
       renderDioramaStage();
-      if (!silent) showToast(`🎯 원목 얼굴 정중앙으로 자동정렬했습니다 (앞면 X ${flip ? -place.faceX : place.faceX} · Y ${place.faceY} · ${Math.round(place.faceScale * 100)}%${tidyMouth ? ' · 입 간격 0.74' : ''}${sideNote}).`);
+      if (!silent) showToast(`원목 얼굴 정중앙으로 자동정렬했습니다 (앞면 X ${flip ? -place.faceX : place.faceX} · Y ${place.faceY} · ${Math.round(place.faceScale * 100)}%${tidyMouth ? ' · 입 간격 0.74' : ''}${sideNote}).`);
     }
 
     // ---- Side-view anchor v2 (front-rim + safe silhouette mask) --------------------------
@@ -3137,7 +3137,7 @@
         savePawnLibrary();
         renderDioramaStage();
         getAllPawnWhos().forEach(w => { if (pawnGet(stageState, w, 'assetId') === entry.id) updateFaceAimer(w); });
-        if (force) showToast(url ? `🔄 [${live.name}] 원목 얼굴 마스크를 다시 추출했습니다 (감도 ${tol.toFixed(2)}).` : '⚠️ 클릭한 위치에서 원목 얼굴을 찾지 못했습니다. 미리보기에서 나무 머리 중앙을 다시 클릭해 보세요.');
+        if (force) showToast(url ? `[${live.name}] 원목 얼굴 마스크를 다시 추출했습니다 (감도 ${tol.toFixed(2)}).` : '⚠️ 클릭한 위치에서 원목 얼굴을 찾지 못했습니다. 미리보기에서 나무 머리 중앙을 다시 클릭해 보세요.');
       }, delay);
     }
 
@@ -3179,7 +3179,7 @@
         if (forceSheet || img.naturalWidth / Math.max(1, img.naturalHeight) >= TURNAROUND_SHEET_RATIO) {
           if (await ingestTurnaroundSheet(who, img, file.name, forceSheet)) return;
         }
-        showToast('🪄 외형 이미지 처리 중 (배경·바닥 그림자 투명화 + 자동 크롭)...');
+        showToast('외형 이미지 처리 중 (배경·바닥 그림자 투명화 + 자동 크롭)...');
         const { rawDataUrl, dataUrl } = await processPawnImageElement(img);
         const id = 'pawn-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const s = stageState;
@@ -3210,8 +3210,8 @@
         scheduleFaceMaskRefresh(entry, entry.faceX, entry.faceY, 0, entry.toleranceFactor);
         ensureAutoWoodBackplate(entry);     // 1-image pawn: wooden backplate for the back view
         showToast(place
-          ? `📁 [${entry.name}] 외형을 저장하고 원목 얼굴 정중앙(X ${entry.faceX} · Y ${entry.faceY} · ${Math.round(entry.faceScale * 100)}%)에 표정을 자동정렬했습니다.`
-          : `📁 [${entry.name}] 외형을 저장했습니다. 얼굴을 자동으로 찾지 못했으니 미리보기에서 나무 머리를 클릭해 맞춰 주세요.`);
+          ? `[${entry.name}] 외형을 저장하고 원목 얼굴 정중앙(X ${entry.faceX} · Y ${entry.faceY} · ${Math.round(entry.faceScale * 100)}%)에 표정을 자동정렬했습니다.`
+          : `[${entry.name}] 외형을 저장했습니다. 얼굴을 자동으로 찾지 못했으니 미리보기에서 나무 머리를 클릭해 맞춰 주세요.`);
       } catch (err) {
         showToast('이미지를 불러오지 못했습니다.');
       }
@@ -3526,7 +3526,7 @@
 
     // Returns true when the image was handled as a sheet (or failed as one), false → use the 1-image pipeline
     async function ingestTurnaroundSheet(who, img, fileName, forced = false) {
-      showToast('🎞️ 턴어라운드 시트 분석 중 (배경·글자·워터마크 제거 → 1·4·8면 자동 감지)...');
+      showToast('턴어라운드 시트 분석 중 (배경·글자·워터마크 제거 → 1·4·8면 자동 감지)...');
       let parts = await processTurnaroundSheetImage(img, 'auto');
       if (parts?.mode === 1) {
         if (!forced) return false;
@@ -3564,7 +3564,7 @@
       pawnSet(s, who, 'gaze', 'front');     // eyes centred; turn the body with 🧭 몸 방향
       playTriggerSound('click');
       commitStageChanges();
-      showToast(`🎞️ [${entry.name}] 4면 시트를 앞·뒤·좌·우로 나눠 저장했습니다${parts.splitByComponents ? '' : ' (4등분 보정 사용)'}. 🧭 몸 방향 버튼이나 , . 키로 돌려 보세요.`);
+      showToast(`[${entry.name}] 4면 시트를 앞·뒤·좌·우로 나눠 저장했습니다${parts.splitByComponents ? '' : ' (4등분 보정 사용)'}. 🧭 몸 방향 버튼이나 , . 키로 돌려 보세요.`);
       return true;
     }
 
@@ -3603,7 +3603,7 @@
       playTriggerSound('click');
       commitStageChanges();
       const fmt = webpEncodeSupported ? 'WebP' : 'PNG';
-      showToast(`🎞️ [${entry.name}] 8면 시트를 45° 단위로 나눠 저장했습니다 (${fmt}${parts.splitByComponents ? '' : ' · 8등분 보정 사용'} · ${parts.facesLeftFirst ? '왼쪽' : '오른쪽'} 회전 순서). , . 키로 45°씩 돌려 보세요.`);
+      showToast(`[${entry.name}] 8면 시트를 45° 단위로 나눠 저장했습니다 (${fmt}${parts.splitByComponents ? '' : ' · 8등분 보정 사용'} · ${parts.facesLeftFirst ? '왼쪽' : '오른쪽'} 회전 순서). , . 키로 45°씩 돌려 보세요.`);
     }
 
     // ---- Automatic wooden backplate for single-image pawns ----
@@ -3730,13 +3730,13 @@
         cp.yaw = (((cp.yaw || 0) + step) % 360 + 360) % 360;
         if (cp.mode !== 'panel') cp.mode = 'panel';
         commitStageChanges();
-        showToast(`🧱 [${cp.name}] 판넬 각도 ${cp.yaw}°`);
+        showToast(`[${cp.name}] 판넬 각도 ${cp.yaw}°`);
         return;
       }
       const who = selectedActorToWho(editorState.selectedActorId);
       if (!who) { showToast('몸 회전은 무대 인물을 선택했을 때만 동작합니다 (Tab 또는 클릭으로 선택).'); return; }
       rotatePawnBodyFacing(who, delta);
-      showToast(`🧭 ${pawnDisplayName(who)} 몸 방향 ${normalizeBodyFacing(pawnGet(stageState, who, 'bodyFacing'))}°`);
+      showToast(`${pawnDisplayName(who)} 몸 방향 ${normalizeBodyFacing(pawnGet(stageState, who, 'bodyFacing'))}°`);
     }
 
     function togglePawnShowSideFace(who, checked) {
@@ -3756,7 +3756,7 @@
       playTriggerSound('click');
       renderDioramaStage();
       renderPawnViewSlots();
-      showToast(`↔ [${asset.name}] 좌·우 측면 이미지를 맞바꿨습니다.`);
+      showToast(`[${asset.name}] 좌·우 측면 이미지를 맞바꿨습니다.`);
     }
 
     // [↔ 좌·우 회전 반전] — 8-view: frontLeft↔frontRight, left↔right, backLeft↔backRight in one go,
@@ -3782,7 +3782,7 @@
       };
       playTriggerSound('click');
       commitSwap();
-      showToast(`↔ [${asset.name}] 8면 좌·우 회전 순서를 반전했습니다 (반측면·측면·반후면 3쌍 + 얼굴 좌표 재정렬).`);
+      showToast(`[${asset.name}] 8면 좌·우 회전 순서를 반전했습니다 (반측면·측면·반후면 3쌍 + 얼굴 좌표 재정렬).`);
       for (const k of ['frontLeft', 'frontRight', 'left', 'right']) {
         if (v[k]) await realignSideView(asset, k);
       }
@@ -3813,7 +3813,7 @@
       const asset = getPawnAssetFor(stageState, who);
       if (!file || !asset || !/^image\//.test(file.type)) return;
       try {
-        showToast(`🪄 ${PAWN_VIEW_SLOT_NAMES[kind] || kind} 이미지 처리 중...`);
+        showToast(`${PAWN_VIEW_SLOT_NAMES[kind] || kind} 이미지 처리 중...`);
         const processed = await processPawnImageFile(file);
         // 8-view characters stay compact: ≤ 340 px tall WebP per slot
         const is8 = detectPawnTurnaroundMode(asset) === 8 || PAWN_DIAGONAL_VIEW_KINDS.includes(kind);
@@ -4076,7 +4076,7 @@
       slides.forEach(sl => clearIn(sl.state));
       clearIn(stageState);
       commitStageChanges();
-      showToast(`🗑️ [${nm}] 외형을 보관함에서 삭제했습니다.`);
+      showToast(`[${nm}] 외형을 보관함에서 삭제했습니다.`);
     }
 
     function clearPawnAsset(who) {
@@ -4136,8 +4136,8 @@
       syncCurrentSlideState();
       const nm = pawnDisplayName(who);
       showToast(isMainPawnWho(who)
-        ? `📑 ${nm}의 외형·배역명·크기·표정 리깅을 전체 ${applied}장에 적용했습니다.`
-        : `📑 ${nm}이(가) 등장하는 ${applied}장에 외형·표정 리깅을 적용했습니다.`);
+        ? `${nm}의 외형·배역명·크기·표정 리깅을 전체 ${applied}장에 적용했습니다.`
+        : `${nm}이(가) 등장하는 ${applied}장에 외형·표정 리깅을 적용했습니다.`);
     }
 
     // ---- Face position aimer (click-to-align mini preview + X / Y / size) ----
@@ -4357,8 +4357,8 @@
       renderPawnViewSlots();
       updateFaceAimer(who);
       showToast(kind === 'front'
-        ? '🎯 앞면 표정 위치를 조정합니다.'
-        : `🎯 ${kind === 'right' ? '우측면' : '좌측면'} 옆모습 표정 위치를 조정합니다 (가로·세로·크기·자동정렬).`);
+        ? '앞면 표정 위치를 조정합니다.'
+        : `${kind === 'right' ? '우측면' : '좌측면'} 옆모습 표정 위치를 조정합니다 (가로·세로·크기·자동정렬).`);
     }
 
     const sideViewMaskTimers = {};
@@ -4439,7 +4439,7 @@
       s.extraPawns.push(p);
       playTriggerSound('click');
       commitStageChanges();
-      showToast(`➕ [${p.name}]을(를) 무대에 추가했습니다. 무대 위에서 드래그해 위치를 옮길 수 있어요.`);
+      showToast(`[${p.name}]을(를) 무대에 추가했습니다. 무대 위에서 드래그해 위치를 옮길 수 있어요.`);
     }
 
     function deleteExtraPawn(id) {
@@ -4449,7 +4449,7 @@
       s.extraPawns = s.extraPawns.filter(x => x.id !== id);
       playTriggerSound('click');
       commitStageChanges();
-      showToast(`🗑️ [${p.name}]을(를) 무대에서 삭제했습니다. (Ctrl+Z로 되돌리기)`);
+      showToast(`[${p.name}]을(를) 무대에서 삭제했습니다. (Ctrl+Z로 되돌리기)`);
     }
 
     function updateExtraPawnField(id, field, value) {
@@ -4828,7 +4828,7 @@
     }
 
     async function exportCurrentCutPNG(customIndex = null, opts = {}) {
-      if (captureBusy && !opts.batch) { showToast('📸 촬영이 진행 중입니다. 잠시만 기다려 주세요.'); return null; }
+      if (captureBusy && !opts.batch) { showToast('촬영이 진행 중입니다. 잠시만 기다려 주세요.'); return null; }
       if (!opts.batch) captureBusy = true;
       const idx = customIndex ?? currentSlideIdx;
       const fileName = `cut_${String(idx + 1).padStart(3, '0')}`;
@@ -4838,8 +4838,8 @@
         const dataUrl = await renderStageToPngDataUrl();
         const r = await saveCutPng(dataUrl, fileName, folder);
         if (!opts.silent) {
-          showToast(r.saved ? `📸 저장 완료: exports/${folder}/${fileName}.png`
-            : `📸 ${fileName}.png 다운로드 (로컬 서버가 꺼져 있어 브라우저 다운로드로 저장했습니다)`);
+          showToast(r.saved ? `저장 완료: exports/${folder}/${fileName}.png`
+            : `${fileName}.png 다운로드 (로컬 서버가 꺼져 있어 브라우저 다운로드로 저장했습니다)`);
         }
         return r;
       } catch (e) {
@@ -4851,7 +4851,7 @@
     }
 
     async function exportAllSlidesPNG() {
-      if (captureBusy) { showToast('📸 촬영이 진행 중입니다.'); return; }
+      if (captureBusy) { showToast('촬영이 진행 중입니다.'); return; }
       const raw = prompt('exports/ 안에 만들 폴더 이름 (같은 이름이면 덮어씁니다)', captureSettings.exportFolderName || 'ep01');
       if (raw === null) return;
       const folder = sanitizeExportFolderName(raw);
@@ -4869,7 +4869,7 @@
       try {
         for (let i = 0; i < total; i++) {
           setCaptureProgress(`${i + 1}/${total}`);
-          showToast(`🎞️ 일괄 촬영 중... (${i + 1} / ${total})`);
+          showToast(`일괄 촬영 중... (${i + 1} / ${total})`);
           goToSlide(i, false);
           await waitFrame();
           await waitFrame();
@@ -4887,7 +4887,7 @@
         setCaptureProgress(null);
       }
       playTriggerSound('click');
-      showToast(savedToDisk ? `✅ 총 ${done}컷 출력 완료! (exports/${folder})` : `✅ 총 ${done}컷 다운로드 완료 (로컬 서버 없이 브라우저 다운로드)`);
+      showToast(savedToDisk ? `총 ${done}컷 출력 완료! (exports/${folder})` : `총 ${done}컷 다운로드 완료 (로컬 서버 없이 브라우저 다운로드)`);
     }
 
     // ---- top-bar shooting toolbar ----
@@ -4943,7 +4943,7 @@
       saveCaptureSettings();
       playTriggerSound('click');
       renderDioramaStage();
-      showToast(captureSettings.showGuide16x9 ? '📐 16:9 유튜브 프레임 가이드 ON (촬영되는 영역 = 노란 점선 안)' : '📐 16:9 가이드 OFF');
+      showToast(captureSettings.showGuide16x9 ? '16:9 유튜브 프레임 가이드 ON (촬영되는 영역 = 노란 점선 안)' : '16:9 가이드 OFF');
     }
 
     function toggleCaptureNameplates() {
@@ -4951,7 +4951,7 @@
       saveCaptureSettings();
       playTriggerSound('click');
       renderDioramaStage();
-      showToast(captureSettings.includeNameplates ? '🏷️ 클린 뷰·PNG 촬영에 이름표 포함' : '🏷️ 클린 뷰·PNG 촬영에서 이름표 숨김');
+      showToast(captureSettings.includeNameplates ? '클린 뷰·PNG 촬영에 이름표 포함' : '클린 뷰·PNG 촬영에서 이름표 숨김');
     }
 
     // ---- selection quick HUD (bottom centre, just above the script bar) ----
@@ -5113,7 +5113,7 @@
         s.bBodyFacing = ax < 0 ? 270 : 90;
       }
       commitStageChanges();
-      showToast(`⚖️ ${s.bName || '말 B'}을(를) ${s.aName || '말 A'}의 좌우 대칭 위치(x ${target.x.toFixed(2)}m)로 옮기고 서로 마주 보게 했습니다. (Ctrl+Z로 되돌리기)`);
+      showToast(`${s.bName || '말 B'}을(를) ${s.aName || '말 A'}의 좌우 대칭 위치(x ${target.x.toFixed(2)}m)로 옮기고 서로 마주 보게 했습니다. (Ctrl+Z로 되돌리기)`);
     }
 
     // ---- Character pack (.json): every library character in one file ----
@@ -5134,7 +5134,7 @@
       a.download = `tooFarStage_characterPack_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`📦 캐릭터 ${pawns.length}명을 캐릭터팩(.json)으로 저장했습니다.`);
+      showToast(`캐릭터 ${pawns.length}명을 캐릭터팩(.json)으로 저장했습니다.`);
     }
 
     function importPawnCharacterPack(e) {
@@ -5175,8 +5175,8 @@
           playTriggerSound('click');
           commitStageChanges();
           showToast(equipped.length
-            ? `📂 캐릭터 ${count}명을 보관함에 불러와 바로 장착했습니다 (${equipped.join(', ')}).`
-            : `📂 캐릭터 ${count}명을 보관함에 불러왔습니다. 썸네일을 눌러 말에 장착하세요.`);
+            ? `캐릭터 ${count}명을 보관함에 불러와 바로 장착했습니다 (${equipped.join(', ')}).`
+            : `캐릭터 ${count}명을 보관함에 불러왔습니다. 썸네일을 눌러 말에 장착하세요.`);
         } catch (err) {
           showToast('올바른 캐릭터팩 JSON 파일이 아닙니다.');
         }
@@ -5459,7 +5459,7 @@
       }
       if (n) {
         savePropLibraryNow();
-        if (announce) showToast(`🏷️ 새로 들어온 소품·배경 ${n}개를 누끼·스티커 테두리 처리해 저장했습니다.`);
+        if (announce) showToast(`새로 들어온 소품·배경 ${n}개를 누끼·스티커 테두리 처리해 저장했습니다.`);
       }
       return n;
     }
@@ -5467,7 +5467,7 @@
     async function ingestDecorImageFile(kind, file) {
       if (!file || !/^image\//.test(file.type)) { showToast('이미지 파일(PNG/JPG/WebP)만 업로드할 수 있습니다.'); return; }
       try {
-        showToast(kind === 'backdrop' ? '🖼️ 배경막 처리 중 (1280px JPEG · 벽면 톤 추출)...' : '🏷️ 소품 처리 중 (배경·그림자 제거 + 자동 크롭)...');
+        showToast(kind === 'backdrop' ? '배경막 처리 중 (1280px JPEG · 벽면 톤 추출)...' : '소품 처리 중 (배경·그림자 제거 + 자동 크롭)...');
         const img = await loadImageFromFile(file);
         const res = kind === 'backdrop' ? await processBackdropImage(img) : await processCustomPropImage(img);
         const id = (kind === 'backdrop' ? 'bd-' : 'pa-') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -5482,10 +5482,10 @@
         if (kind === 'backdrop') {
           stageState.backdrop.assetId = id;
           commitStageChanges();
-          showToast(`🖼️ [${entry.name}] 배경막을 보관함에 저장하고 뒷벽에 걸었습니다.`);
+          showToast(`[${entry.name}] 배경막을 보관함에 저장하고 뒷벽에 걸었습니다.`);
         } else {
           addCustomPropInstance(id, true);
-          showToast(`🏷️ [${entry.name}] 소품을 보관함에 저장하고 무대에 올렸습니다. 드래그·방향키로 옮기세요.`);
+          showToast(`[${entry.name}] 소품을 보관함에 저장하고 무대에 올렸습니다. 드래그·방향키로 옮기세요.`);
         }
       } catch (e) {
         showToast('이미지를 불러오지 못했습니다.');
@@ -5529,7 +5529,7 @@
       slides.forEach(sl => { if (sl.state) sl.state.backdrop = JSON.parse(JSON.stringify(src)); });
       playTriggerSound('click');
       syncCurrentSlideState();
-      showToast(`📑 배경막·바닥 테마를 전체 ${slides.length}장에 적용했습니다.`);
+      showToast(`배경막·바닥 테마를 전체 ${slides.length}장에 적용했습니다.`);
     }
 
     function deletePropLibraryAsset(id) {
@@ -5548,7 +5548,7 @@
       clean(stageState);
       if (editorState.selectedActorId && !isSelectableIdPresent(stageState, editorState.selectedActorId)) editorState.selectedActorId = null;
       commitStageChanges();
-      showToast(`🗑️ [${a.name}] ${what}을(를) 보관함에서 삭제했습니다.`);
+      showToast(`[${a.name}] ${what}을(를) 보관함에서 삭제했습니다.`);
     }
 
     // ---- Custom prop instances ----
@@ -5565,7 +5565,7 @@
       editorState.selectedActorId = cp.id;
       if (!silent) playTriggerSound('click');
       commitStageChanges();
-      if (!silent) showToast(`🏷️ [${cp.name}]을(를) 무대에 올렸습니다. 드래그·방향키로 옮기고 , . 로 판넬 각도를 돌리세요.`);
+      if (!silent) showToast(`[${cp.name}]을(를) 무대에 올렸습니다. 드래그·방향키로 옮기고 , . 로 판넬 각도를 돌리세요.`);
     }
 
     function updateCustomPropField(id, field, value, isFinal = true) {
@@ -5605,7 +5605,7 @@
       if (editorState.selectedActorId === id) editorState.selectedActorId = null;
       playTriggerSound('click');
       commitStageChanges();
-      showToast(`🗑️ [${cp.name}]을(를) 무대에서 치웠습니다. (Ctrl+Z로 되돌리기)`);
+      showToast(`[${cp.name}]을(를) 무대에서 치웠습니다. (Ctrl+Z로 되돌리기)`);
     }
 
     function selectCustomPropFromCard(id, e) {
@@ -5627,7 +5627,7 @@
       a.download = `tooFarStage_propPack_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`📦 소품·배경 ${n}개를 팩(.json)으로 저장했습니다.`);
+      showToast(`소품·배경 ${n}개를 팩(.json)으로 저장했습니다.`);
     }
 
     function importPropBackdropPack(e) {
@@ -5643,7 +5643,7 @@
           playTriggerSound('click');
           renderDecorPanel(true);
           renderDioramaStage();
-          showToast(`📂 소품·배경 ${n}개를 보관함에 불러왔습니다.`);
+          showToast(`소품·배경 ${n}개를 보관함에 불러왔습니다.`);
         } catch (err) {
           showToast('올바른 소품·배경팩 JSON 파일이 아닙니다.');
         }
@@ -5672,7 +5672,7 @@
         </div>
 
         <div class="p-3 rounded-2xl bg-[#fdf6ec] border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]" ondragover="handlePawnCardDragOver(event)" ondrop="handleDecorDrop('backdrop', event)">
-          <div class="font-black text-stone-900 text-xs">🖼️ 배경막 · 바닥</div>
+          <div class="font-black text-stone-900 text-xs" title="보관함 배경막은 기본 배경 그림보다 위에 보여요">🖼️ 배경막 보관함 · 바닥</div>
           <div class="flex flex-wrap items-center gap-1">
             <button onclick="document.getElementById('file-backdrop').click()" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-amber-100">📁 배경막 업로드</button>
             <button onclick="setBackdropAsset(null)" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold text-rose-700">✕ 배경 해제</button>
