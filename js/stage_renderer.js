@@ -2997,6 +2997,26 @@
         });
       }
 
+      // Practical lights (stand lamp · lantern · wall neon) are light sources on stage too: whatever they light casts
+      // a floor shadow away from them. Reach and strength follow their pawn self-shading (computePawnLightingProfile).
+      if (!isWhiteMode) {
+        const practicals = [];
+        if (s.practicalLampOn) practicals.push({ x: s.lampX ?? -2.2, z: s.lampZ ?? -0.15, y: 1.45, reach: 2.2, gain: 0.85 });
+        if (s.practicalLanternOn) practicals.push({ x: s.lanternX ?? (s.ax + 0.35), z: s.lanternZ ?? (s.az + 0.05), y: 0.35, reach: 1.9, gain: 0.9 });
+        if (s.practicalNeonOn) practicals.push({ x: s.neonX ?? 0, z: -0.92, y: 2.0, reach: 2.6, gain: 0.7 });
+        practicals.forEach(p => {
+          allSceneObjs.forEach(obj => {
+            const dist = Math.hypot(obj.x - p.x, (obj.z - p.z) * dims.halfD);
+            if (dist < 0.2 || dist >= p.reach) return;          // the thing holding the light / outside its glow
+            // a bare bulb is a point source: crisp silhouette (coverage 1), darker the closer the object stands
+            const strength = Math.min(0.75, 0.9 * Math.sqrt(1 - dist / p.reach) * p.gain);
+            if (strength <= 0.05) return;
+            dirShadowsHTML += buildProjectedFloorSilhouetteShadowSVG(obj, stageToScreen(obj.x, obj.z), { type: 'practical' },
+              strength, { lx: p.x, ly: p.y, lz: p.z }, { coverage: 1, maxReach: Math.max(0.6, p.reach - dist + 0.3) });
+          });
+        });
+      }
+
       document.getElementById('layer-3d-proscenium-walls').innerHTML = build3DProsceniumSideWallsSVG(isWhiteMode, darkRatio, leftSideWallShadowsHTML, rightSideWallShadowsHTML);
       document.getElementById('layer-3d-backdrop').innerHTML = build3DBackdropWallSVG(s, darkRatio, backWallShadowsHTML);
 

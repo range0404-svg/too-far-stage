@@ -672,19 +672,21 @@
       const rayHx = ox - lx;
       const rayHz = ozWorld - lzWorld;
       const horizDist = Math.hypot(rayHx, rayHz);
+      // Low lights (eye-level side light, practicals) throw a shadow that is metres long. Ending it a little past
+      // the stage (not ~13 m away) lets its fade (#shadowSilhouetteGrad) show on the floor instead of a flat dark bar.
+      // (a practical's glow ends sooner: it passes hit.maxReach so its shadows stay inside the lit circle)
+      const maxReach = hit?.maxReach ?? Math.max(2.2, Math.max(halfW, halfD) * 1.1);
 
       const calcFloorOffset = (yHeight) => {
         if (yHeight <= 0.001) return { dx: 0, dz: 0 };
         if (ly > yHeight + 0.06) {
           const ratio = yHeight / (ly - yHeight);
-          const maxReach = Math.max(halfW, halfD) * 2.4;
           const clampedRatio = Math.min(maxReach / Math.max(0.25, horizDist), ratio);
           return { dx: rayHx * clampedRatio, dz: rayHz * clampedRatio };
         }
         const dirX = horizDist > 0.01 ? rayHx / horizDist : 0;
         const dirZ = horizDist > 0.01 ? rayHz / horizDist : -1;
-        const farReach = Math.max(halfW, halfD) * 2.4;
-        return { dx: dirX * farReach, dz: dirZ * farReach };
+        return { dx: dirX * maxReach, dz: dirZ * maxReach };
       };
 
       const baseOff = calcFloorOffset(objBaseY);
