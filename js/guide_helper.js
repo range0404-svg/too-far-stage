@@ -437,12 +437,34 @@
         }
       }, true);
 
+      // ---- jargon tooltips: a tool-panel button or label naming a term (고보, 셔터, 프레넬 …) explains it on hover ----
+      const TERM_KEYS = TERMS.map(([t, d]) => ({
+        keys: t.split(/[()·,]/).map(x => x.trim()).filter(x => x.length >= 2),
+        text: `${t}: ${d}`,
+      }));
+      function addTermTips(root) {
+        root.querySelectorAll('button:not([title]), label:not([title])').forEach(b => {
+          const txt = b.textContent || '';
+          const hit = TERM_KEYS.find(t => t.keys.some(k => txt.includes(k)));
+          if (hit) b.title = hit.text;
+        });
+      }
+      function watchTermTips() {
+        const deck = document.getElementById('ui-right-deck');
+        if (!deck) return;
+        addTermTips(deck);
+        let pending = null;   // panels re-render often; label new buttons once things settle
+        new MutationObserver(() => { clearTimeout(pending); pending = setTimeout(() => addTermTips(deck), 250); })
+          .observe(deck, { childList: true, subtree: true });
+      }
+
       window.openGuideHelper = openGuideHelper;
       window.closeGuideHelper = closeGuideHelper;
       window.startGuideTour = startGuideTour;
 
       window.addEventListener('load', () => {
         initFolds();
+        watchTermTips();
         // first visit on this device → the tour, once the deck is on screen
         if (lsGet(TOUR_DONE_KEY) === '1') return;
         setTimeout(() => { if (!tour && !panelOpen() && typeof slides !== 'undefined' && slides.length) startGuideTour(); }, 1500);

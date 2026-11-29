@@ -347,6 +347,139 @@
       <!-- SUB-VIEW A: 🎛️ CHANNEL & GROUP CONSOLE MANAGER                        -->
       <!-- ===================================================================== -->
       <div id="lights-subview-manager" class="p-3 overflow-y-auto flex-1 space-y-2.5">
+        <!-- Console Channel & Group Manager -->
+        <div class="p-2.5 rounded-2xl bg-[#f7f3e8] border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
+          <!-- Top Console Toolbar -->
+          <div class="flex items-center justify-between gap-1 flex-wrap">
+            <span class="font-black text-stone-900 text-[11.5px]">🎛️ 조명 목록</span>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button onclick="addNewFixture()" class="paper-btn px-2 py-1 rounded-lg bg-amber-300 font-black text-[10px]">
+                조명기
+              </button>
+              <button onclick="createNewConsoleGroup()" class="paper-btn px-2 py-1 rounded-lg bg-emerald-200 font-black text-[10px]">
+                ➕ 그룹
+              </button>
+              <button onclick="blackoutAllFixtures()" class="paper-btn px-2 py-1 rounded-lg bg-stone-800 text-white font-black text-[10px]" title="모든 채널 일괄 소등">
+                🌑 BO
+              </button>
+              <button onclick="toggleSmartCleanupMenu()" id="btn-smart-cleanup" class="paper-btn px-2 py-1 rounded-lg bg-rose-100 text-rose-950 font-black text-[10px]">
+                일괄정리 ▾
+              </button>
+            </div>
+          </div>
+
+          <!-- Smart Cleanup Dropdown Panel -->
+          <div id="smart-cleanup-menu" class="hidden p-2 rounded-xl bg-rose-50 border-2 border-stone-900 space-y-1.5 text-[10.5px]">
+            <div class="font-black text-rose-950 flex items-center justify-between">
+              <span>🧹 스마트 일괄 삭제 · 정리</span>
+              <button onclick="toggleSmartCleanupMenu()" class="text-stone-600 font-black px-1">✕</button>
+            </div>
+            <div class="grid grid-cols-1 gap-1">
+              <button onclick="deleteAllAreaFixtures()" class="paper-btn py-1.5 px-2.5 rounded-lg bg-white hover:bg-rose-100 text-left font-black flex items-center justify-between">
+                <span>📐 에어리어 조명만 일괄 삭제</span>
+                <span id="lbl-cleanup-area-cnt" class="font-mono-tech text-[9.5px] text-sky-900 bg-sky-100 px-1.5 rounded">0ch</span>
+              </button>
+              <button onclick="deleteAllOffFixtures()" class="paper-btn py-1.5 px-2.5 rounded-lg bg-white hover:bg-rose-100 text-left font-black flex items-center justify-between">
+                <span>🌑 소등(OFF / Mute) 채널 일괄 삭제</span>
+                <span id="lbl-cleanup-off-cnt" class="font-mono-tech text-[9.5px] text-stone-700 bg-stone-200 px-1.5 rounded">0ch</span>
+              </button>
+              <button onclick="resetAllFixturesToOne()" class="paper-btn py-1.5 px-2.5 rounded-lg bg-rose-200 hover:bg-rose-300 text-left font-black text-rose-950 flex items-center justify-between">
+                <span>🗑️ 전체 채널 초기화 (1채널만 남김)</span>
+                <span class="font-mono-tech text-[9.5px]">Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search, View Mode & Filter Strip -->
+          <div class="p-2 rounded-xl bg-white border border-stone-400 space-y-1.5">
+            <div class="flex items-center gap-1">
+              <div class="relative flex-1">
+                <input id="input-channel-search" type="text" oninput="onChannelSearchInput(this.value)" placeholder="🔍 채널명 · 바텐(B1, FOH, SL) 검색"
+                  class="w-full pl-2 pr-6 py-1 rounded-lg bg-stone-50 border border-stone-700 text-[10.5px] font-bold text-stone-900" />
+                <button onclick="clearChannelSearch()" id="btn-clear-search" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-stone-500 hover:text-stone-900">✕</button>
+              </div>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button onclick="setChannelViewMode('list')" id="view-btn-list" class="view-mode-btn active paper-btn px-2 py-1 rounded-lg text-[10px] font-black" title="상세 리스트 뷰">리스트</button>
+                <button onclick="setChannelViewMode('grid')" id="view-btn-grid" class="view-mode-btn paper-btn px-2 py-1 rounded-lg text-[10px] font-black bg-white" title="6열 콘솔 타일 뷰">🔢 타일</button>
+              </div>
+            </div>
+
+            <!-- Status / Type Filter Pills -->
+            <div class="flex items-center gap-1 flex-wrap text-[9.5px]">
+              <button onclick="setChannelFilterType('all')" id="filter-pill-all" class="filter-pill active paper-btn px-2 py-0.5 rounded-md font-black">전체</button>
+              <button onclick="setChannelFilterType('on')" id="filter-pill-on" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">💡 점등(ON)</button>
+              <button onclick="setChannelFilterType('conv')" id="filter-pill-conv" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">🔦 일반기</button>
+              <button onclick="setChannelFilterType('moving')" id="filter-pill-moving" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">🤖 무빙기</button>
+              <button onclick="setChannelFilterType('area')" id="filter-pill-area" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">에어리어</button>
+            </div>
+
+            <!-- Select All / Deselect Strip -->
+            <div class="pt-1 border-t border-stone-200 flex items-center justify-between text-[10px]">
+              <label class="flex items-center gap-1.5 font-black text-stone-800 cursor-pointer">
+                <input id="chk-select-all-filtered" type="checkbox" onchange="toggleSelectAllFiltered(this.checked)" class="w-3.5 h-3.5 accent-amber-500 rounded" />
+                <span id="lbl-select-all-filtered">현재 목록 전체선택 (0개)</span>
+              </label>
+              <span class="text-[9px] text-stone-500 font-bold">Shift+클릭 범위선택 · 더블클릭 상세</span>
+            </div>
+          </div>
+
+          <!-- Floating Batch Action Bar + Bulk Inspector (v11.0 Phase 2) -->
+          <div id="batch-action-bar" class="hidden p-2.5 rounded-xl bg-amber-300 border-2 border-stone-900 space-y-1.5 shadow-[2px_2px_0px_#231f20]">
+            <div class="flex items-center justify-between gap-1">
+              <span id="lbl-batch-selected-count" class="font-black text-[11px] text-stone-950">✅ 0개 채널 선택됨</span>
+              <div class="flex items-center gap-1">
+                <button onclick="batchDeleteSelectedFixtures()" class="paper-btn px-2.5 py-1 rounded-lg bg-rose-500 text-white font-black text-[10.5px]">
+                  선택 일괄 삭제
+                </button>
+                <button onclick="clearFixtureSelection()" class="paper-btn px-1.5 py-1 rounded-lg bg-white font-black text-[10px]">
+                  해제
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap text-[10px]">
+              <button onclick="batchSetPowerSelected(true)" class="paper-btn px-2 py-0.5 rounded bg-emerald-200 font-black">💡 ON</button>
+              <button onclick="batchSetPowerSelected(false)" class="paper-btn px-2 py-0.5 rounded bg-stone-200 font-black">🌑 OFF</button>
+              <select id="select-batch-move-group" onchange="batchMoveSelectedToGroup(this.value); this.value='';"
+                class="px-1.5 py-0.5 rounded border-2 border-stone-900 bg-white font-black text-[10px] text-stone-900">
+              </select>
+              <button onclick="batchSetDimmerSelected(100)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-mono-tech font-bold">100%</button>
+              <button onclick="batchSetDimmerSelected(70)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-mono-tech font-bold">70%</button>
+              <button onclick="batchPasteLookToSelected()" id="btn-batch-paste-look" class="hidden paper-btn px-2 py-0.5 rounded bg-purple-200 font-black">룩붙여넣기</button>
+            </div>
+            <!-- Bulk Attribute Controls (Beam Spread, Gel Color, FX) -->
+            <div class="pt-1 border-t border-amber-500/60 flex items-center gap-1 flex-wrap text-[9.5px]">
+              <span class="font-black text-stone-900">일괄속성:</span>
+              <button onclick="batchAdjustSpreadSelected(-0.3)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-black" title="선택 채널 빔 크기 축소">⭕ -0.3m</button>
+              <button onclick="batchAdjustSpreadSelected(0.3)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-black" title="선택 채널 빔 크기 확대">⭕ +0.3m</button>
+              <input type="color" value="#fde68a" onchange="batchSetColorSelected(this.value)" title="선택 채널 색상 일괄 변경" class="w-5 h-5 rounded border border-stone-900 cursor-pointer bg-white" />
+              <button onclick="batchSetColorSelected('#fde68a', 'R02 앰버 (3200K)')" class="px-1.5 py-0.5 rounded bg-[#fde68a] border border-stone-900 font-black">R02</button>
+              <button onclick="batchSetColorSelected('#bae6fd', 'L201 풀CTB (7500K)')" class="px-1.5 py-0.5 rounded bg-[#bae6fd] border border-stone-900 font-black">L201</button>
+              <select onchange="if(this.value){ batchSetFxSelected(this.value); this.value=''; }"
+                class="px-1.5 py-0.5 rounded border border-stone-900 bg-white font-black text-[9.5px]">
+                <option value="">💓 일괄FX...</option>
+                <option value="none">⏹️ 고정</option>
+                <option value="pump">💓 펌핑</option>
+                <option value="color_pump">🎨 색교차</option>
+                <option value="strobe">⚡ 스트로보</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Group Folders & Channel List / 6-Col Tile Grid -->
+          <div id="fixture-chips-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Quick Look Library Strip (v11.0 Phase 2) -->
+        <div class="p-2 rounded-2xl bg-purple-50/90 border-2 border-stone-800 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-[10.5px] text-purple-950">🎨 조명 상태 저장·불러오기</span>
+            <button onclick="saveCurrentAsQuickLook()" class="paper-btn px-2 py-0.5 rounded-lg bg-purple-200 font-black text-[9.5px]">
+              현재 룩 저장
+            </button>
+          </div>
+          <div id="quick-looks-container" class="flex items-center gap-1 flex-wrap text-[9.5px]"></div>
+        </div>
+
         <!-- Collapsible Stage Mode / Haze / Horizon Bar -->
         <div class="rounded-2xl bg-amber-100 border-2 border-stone-900 overflow-hidden shadow-[2px_2px_0px_#231f20]">
           <div class="px-2.5 py-1.5 flex items-center justify-between gap-1 bg-amber-200/80 border-b border-stone-800">
@@ -416,7 +549,7 @@
               <button onclick="setAreaGridMode('3x3')" id="btn-grid-3x3" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-white">3×3</button>
               <button onclick="setAreaGridMode('4x3')" id="btn-grid-4x3" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-amber-300">4×3</button>
               <button onclick="patchUsedAreasOnly()" id="btn-patch-used-areas" class="paper-btn px-2 py-0.5 rounded bg-amber-300 text-stone-900 font-black text-[9.5px]" title="배우와 소품이 실제로 사용하는 구역만 자동 감지해 에어리어 패치">
-                🎭 쓰는구역만 패치
+                쓰는구역만 패치
               </button>
               <button onclick="generateAllAreasPlot()" id="btn-gen-all-areas" class="paper-btn px-1.5 py-0.5 rounded bg-white text-stone-800 font-black text-[9px]" title="무대 전구역(27/36ch) 일괄 패치">
                 전구역
@@ -429,7 +562,7 @@
               <div class="flex items-center justify-between gap-1">
                 <span class="text-[10px] font-black text-sky-950">⭕ 구역 조명 크기</span>
                 <div class="flex items-center gap-1 text-[9px]">
-                  <button onclick="setAreaSizePreset(0.75)" id="area-preset-0.75" class="area-preset-btn paper-btn px-1.5 py-0.5 rounded font-black bg-white" title="좁고 독립된 핀 풀(Pool)">🎯 타이트</button>
+                  <button onclick="setAreaSizePreset(0.75)" id="area-preset-0.75" class="area-preset-btn paper-btn px-1.5 py-0.5 rounded font-black bg-white" title="좁고 독립된 핀 풀(Pool)">타이트</button>
                   <button onclick="setAreaSizePreset(1.0)" id="area-preset-1" class="area-preset-btn active paper-btn px-1.5 py-0.5 rounded font-black" title="구역 규격에 딱 맞는 표준 크기">📐 표준</button>
                   <button onclick="setAreaSizePreset(1.25)" id="area-preset-1.25" class="area-preset-btn paper-btn px-1.5 py-0.5 rounded font-black bg-white" title="인접 구역과 부드럽게 겹치는 워시">🌊 오버랩</button>
                 </div>
@@ -448,11 +581,11 @@
                   <span>🔄 자동추적</span>
                 </label>
                 <button onclick="toggleAreaPickMode()" id="btn-toggle-area-pick" class="paper-btn px-1.5 py-0.5 rounded bg-white font-black text-[9.5px]" title="여러 구역을 체크해서 원하는 공간만 골라 패치">
-                  ☑️ 골라담기
+                  골라담기
                 </button>
               </div>
               <div class="flex items-center gap-1 text-[9px]">
-                <button onclick="lightActorAreasOnly()" class="paper-btn px-1.5 py-0.5 rounded bg-amber-200 font-black" title="배우가 서 있는 구역만 점등">👤 배우구역만</button>
+                <button onclick="lightActorAreasOnly()" class="paper-btn px-1.5 py-0.5 rounded bg-amber-200 font-black" title="배우가 서 있는 구역만 점등">배우구역만</button>
                 <button onclick="setAllAreaFixturesPower(true)" class="paper-btn px-1.5 py-0.5 rounded bg-emerald-200 font-black">💡ON</button>
                 <button onclick="setAllAreaFixturesPower(false)" class="paper-btn px-1.5 py-0.5 rounded bg-stone-200 font-black">🌑OFF</button>
                 <button onclick="deleteAllAreaFixtures()" class="paper-btn px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 font-black" title="패치된 에어리어 조명만 비우기">🗑️비우기</button>
@@ -463,7 +596,7 @@
             <div id="area-pick-action-strip" class="hidden px-2 py-1.5 rounded-xl bg-purple-100 border border-purple-500 flex items-center justify-between gap-1 text-[9.5px]">
               <span id="lbl-picked-area-count" class="font-black text-purple-950">☑️ 0개 구역 선택됨</span>
               <div class="flex items-center gap-1">
-                <button onclick="patchPickedAreasOnly()" class="paper-btn px-2 py-0.5 rounded bg-purple-300 font-black text-stone-950">✨ 선택 구역만 패치</button>
+                <button onclick="patchPickedAreasOnly()" class="paper-btn px-2 py-0.5 rounded bg-purple-300 font-black text-stone-950">선택 구역만 패치</button>
                 <button onclick="clearPickedAreaZones()" class="paper-btn px-1.5 py-0.5 rounded bg-white font-bold">해제</button>
               </div>
             </div>
@@ -473,139 +606,6 @@
               ※ [🎭 쓰는구역만 패치] 또는 원하는 구역만 클릭하면 해당 연기 공간만 빛이 따집니다.
             </div>
           </div>
-        </div>
-
-        <!-- Quick Look Library Strip (v11.0 Phase 2) -->
-        <div class="p-2 rounded-2xl bg-purple-50/90 border-2 border-stone-800 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="font-black text-[10.5px] text-purple-950">🎨 조명 상태 저장·불러오기</span>
-            <button onclick="saveCurrentAsQuickLook()" class="paper-btn px-2 py-0.5 rounded-lg bg-purple-200 font-black text-[9.5px]">
-              ➕ 현재 룩 저장
-            </button>
-          </div>
-          <div id="quick-looks-container" class="flex items-center gap-1 flex-wrap text-[9.5px]"></div>
-        </div>
-
-        <!-- Console Channel & Group Manager -->
-        <div class="p-2.5 rounded-2xl bg-[#f7f3e8] border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
-          <!-- Top Console Toolbar -->
-          <div class="flex items-center justify-between gap-1 flex-wrap">
-            <span class="font-black text-stone-900 text-[11.5px]">🎛️ 조명 목록</span>
-            <div class="flex items-center gap-1 flex-wrap">
-              <button onclick="addNewFixture()" class="paper-btn px-2 py-1 rounded-lg bg-amber-300 font-black text-[10px]">
-                ➕ 조명기
-              </button>
-              <button onclick="createNewConsoleGroup()" class="paper-btn px-2 py-1 rounded-lg bg-emerald-200 font-black text-[10px]">
-                ➕ 그룹
-              </button>
-              <button onclick="blackoutAllFixtures()" class="paper-btn px-2 py-1 rounded-lg bg-stone-800 text-white font-black text-[10px]" title="모든 채널 일괄 소등">
-                🌑 BO
-              </button>
-              <button onclick="toggleSmartCleanupMenu()" id="btn-smart-cleanup" class="paper-btn px-2 py-1 rounded-lg bg-rose-100 text-rose-950 font-black text-[10px]">
-                🧹 일괄정리 ▾
-              </button>
-            </div>
-          </div>
-
-          <!-- Smart Cleanup Dropdown Panel -->
-          <div id="smart-cleanup-menu" class="hidden p-2 rounded-xl bg-rose-50 border-2 border-stone-900 space-y-1.5 text-[10.5px]">
-            <div class="font-black text-rose-950 flex items-center justify-between">
-              <span>🧹 스마트 일괄 삭제 · 정리</span>
-              <button onclick="toggleSmartCleanupMenu()" class="text-stone-600 font-black px-1">✕</button>
-            </div>
-            <div class="grid grid-cols-1 gap-1">
-              <button onclick="deleteAllAreaFixtures()" class="paper-btn py-1.5 px-2.5 rounded-lg bg-white hover:bg-rose-100 text-left font-black flex items-center justify-between">
-                <span>📐 에어리어 조명만 일괄 삭제</span>
-                <span id="lbl-cleanup-area-cnt" class="font-mono-tech text-[9.5px] text-sky-900 bg-sky-100 px-1.5 rounded">0ch</span>
-              </button>
-              <button onclick="deleteAllOffFixtures()" class="paper-btn py-1.5 px-2.5 rounded-lg bg-white hover:bg-rose-100 text-left font-black flex items-center justify-between">
-                <span>🌑 소등(OFF / Mute) 채널 일괄 삭제</span>
-                <span id="lbl-cleanup-off-cnt" class="font-mono-tech text-[9.5px] text-stone-700 bg-stone-200 px-1.5 rounded">0ch</span>
-              </button>
-              <button onclick="resetAllFixturesToOne()" class="paper-btn py-1.5 px-2.5 rounded-lg bg-rose-200 hover:bg-rose-300 text-left font-black text-rose-950 flex items-center justify-between">
-                <span>🗑️ 전체 채널 초기화 (1채널만 남김)</span>
-                <span class="font-mono-tech text-[9.5px]">Reset</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Search, View Mode & Filter Strip -->
-          <div class="p-2 rounded-xl bg-white border border-stone-400 space-y-1.5">
-            <div class="flex items-center gap-1">
-              <div class="relative flex-1">
-                <input id="input-channel-search" type="text" oninput="onChannelSearchInput(this.value)" placeholder="🔍 채널명 · 바텐(B1, FOH, SL) 검색"
-                  class="w-full pl-2 pr-6 py-1 rounded-lg bg-stone-50 border border-stone-700 text-[10.5px] font-bold text-stone-900" />
-                <button onclick="clearChannelSearch()" id="btn-clear-search" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-stone-500 hover:text-stone-900">✕</button>
-              </div>
-              <div class="flex items-center gap-0.5 shrink-0">
-                <button onclick="setChannelViewMode('list')" id="view-btn-list" class="view-mode-btn active paper-btn px-2 py-1 rounded-lg text-[10px] font-black" title="상세 리스트 뷰">📋 리스트</button>
-                <button onclick="setChannelViewMode('grid')" id="view-btn-grid" class="view-mode-btn paper-btn px-2 py-1 rounded-lg text-[10px] font-black bg-white" title="6열 콘솔 타일 뷰">🔢 타일</button>
-              </div>
-            </div>
-
-            <!-- Status / Type Filter Pills -->
-            <div class="flex items-center gap-1 flex-wrap text-[9.5px]">
-              <button onclick="setChannelFilterType('all')" id="filter-pill-all" class="filter-pill active paper-btn px-2 py-0.5 rounded-md font-black">전체</button>
-              <button onclick="setChannelFilterType('on')" id="filter-pill-on" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">💡 점등(ON)</button>
-              <button onclick="setChannelFilterType('conv')" id="filter-pill-conv" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">🔦 일반기</button>
-              <button onclick="setChannelFilterType('moving')" id="filter-pill-moving" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">🤖 무빙기</button>
-              <button onclick="setChannelFilterType('area')" id="filter-pill-area" class="filter-pill paper-btn px-2 py-0.5 rounded-md font-bold bg-white">📐 에어리어</button>
-            </div>
-
-            <!-- Select All / Deselect Strip -->
-            <div class="pt-1 border-t border-stone-200 flex items-center justify-between text-[10px]">
-              <label class="flex items-center gap-1.5 font-black text-stone-800 cursor-pointer">
-                <input id="chk-select-all-filtered" type="checkbox" onchange="toggleSelectAllFiltered(this.checked)" class="w-3.5 h-3.5 accent-amber-500 rounded" />
-                <span id="lbl-select-all-filtered">현재 목록 전체선택 (0개)</span>
-              </label>
-              <span class="text-[9px] text-stone-500 font-bold">Shift+클릭 범위선택 · 더블클릭 상세</span>
-            </div>
-          </div>
-
-          <!-- Floating Batch Action Bar + Bulk Inspector (v11.0 Phase 2) -->
-          <div id="batch-action-bar" class="hidden p-2.5 rounded-xl bg-amber-300 border-2 border-stone-900 space-y-1.5 shadow-[2px_2px_0px_#231f20]">
-            <div class="flex items-center justify-between gap-1">
-              <span id="lbl-batch-selected-count" class="font-black text-[11px] text-stone-950">✅ 0개 채널 선택됨</span>
-              <div class="flex items-center gap-1">
-                <button onclick="batchDeleteSelectedFixtures()" class="paper-btn px-2.5 py-1 rounded-lg bg-rose-500 text-white font-black text-[10.5px]">
-                  🗑️ 선택 일괄 삭제
-                </button>
-                <button onclick="clearFixtureSelection()" class="paper-btn px-1.5 py-1 rounded-lg bg-white font-black text-[10px]">
-                  해제
-                </button>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 flex-wrap text-[10px]">
-              <button onclick="batchSetPowerSelected(true)" class="paper-btn px-2 py-0.5 rounded bg-emerald-200 font-black">💡 ON</button>
-              <button onclick="batchSetPowerSelected(false)" class="paper-btn px-2 py-0.5 rounded bg-stone-200 font-black">🌑 OFF</button>
-              <select id="select-batch-move-group" onchange="batchMoveSelectedToGroup(this.value); this.value='';"
-                class="px-1.5 py-0.5 rounded border-2 border-stone-900 bg-white font-black text-[10px] text-stone-900">
-              </select>
-              <button onclick="batchSetDimmerSelected(100)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-mono-tech font-bold">100%</button>
-              <button onclick="batchSetDimmerSelected(70)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-mono-tech font-bold">70%</button>
-              <button onclick="batchPasteLookToSelected()" id="btn-batch-paste-look" class="hidden paper-btn px-2 py-0.5 rounded bg-purple-200 font-black">🎨 룩붙여넣기</button>
-            </div>
-            <!-- Bulk Attribute Controls (Beam Spread, Gel Color, FX) -->
-            <div class="pt-1 border-t border-amber-500/60 flex items-center gap-1 flex-wrap text-[9.5px]">
-              <span class="font-black text-stone-900">일괄속성:</span>
-              <button onclick="batchAdjustSpreadSelected(-0.3)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-black" title="선택 채널 빔 크기 축소">⭕ -0.3m</button>
-              <button onclick="batchAdjustSpreadSelected(0.3)" class="paper-btn px-1.5 py-0.5 rounded bg-white font-black" title="선택 채널 빔 크기 확대">⭕ +0.3m</button>
-              <input type="color" value="#fde68a" onchange="batchSetColorSelected(this.value)" title="선택 채널 색상 일괄 변경" class="w-5 h-5 rounded border border-stone-900 cursor-pointer bg-white" />
-              <button onclick="batchSetColorSelected('#fde68a', 'R02 앰버 (3200K)')" class="px-1.5 py-0.5 rounded bg-[#fde68a] border border-stone-900 font-black">R02</button>
-              <button onclick="batchSetColorSelected('#bae6fd', 'L201 풀CTB (7500K)')" class="px-1.5 py-0.5 rounded bg-[#bae6fd] border border-stone-900 font-black">L201</button>
-              <select onchange="if(this.value){ batchSetFxSelected(this.value); this.value=''; }"
-                class="px-1.5 py-0.5 rounded border border-stone-900 bg-white font-black text-[9.5px]">
-                <option value="">💓 일괄FX...</option>
-                <option value="none">⏹️ 고정</option>
-                <option value="pump">💓 펌핑</option>
-                <option value="color_pump">🎨 색교차</option>
-                <option value="strobe">⚡ 스트로보</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Group Folders & Channel List / 6-Col Tile Grid -->
-          <div id="fixture-chips-list" class="space-y-2"></div>
         </div>
       </div>
 
@@ -624,9 +624,9 @@
           </div>
           <div class="grid grid-cols-4 gap-1 text-[9.5px]">
             <button onclick="duplicateSelectedFixture(false)" class="paper-btn py-1 rounded bg-white font-black" title="현재 조명기 그대로 복제">📋 복제</button>
-            <button onclick="duplicateSelectedFixture(true)" class="paper-btn py-1 rounded bg-sky-100 font-black" title="무대 좌우 반대편 바텐에 대칭 복제">🪞 대칭복제</button>
-            <button onclick="copySelectedFixtureLook()" class="paper-btn py-1 rounded bg-purple-100 font-black" title="색상·밝기·고보·FX 속성 복사">🎨 룩복사</button>
-            <button onclick="pasteLookToSelectedFixture()" id="btn-inspector-paste-look" class="paper-btn py-1 rounded bg-white font-black opacity-50" title="복사한 조명 속성 붙여넣기">📥 붙여넣기</button>
+            <button onclick="duplicateSelectedFixture(true)" class="paper-btn py-1 rounded bg-sky-100 font-black" title="무대 좌우 반대편 바텐에 대칭 복제">대칭복제</button>
+            <button onclick="copySelectedFixtureLook()" class="paper-btn py-1 rounded bg-purple-100 font-black" title="색상·밝기·고보·FX 속성 복사">룩복사</button>
+            <button onclick="pasteLookToSelectedFixture()" id="btn-inspector-paste-look" class="paper-btn py-1 rounded bg-white font-black opacity-50" title="복사한 조명 속성 붙여넣기">붙여넣기</button>
           </div>
         </div>
 
@@ -650,11 +650,51 @@
               class="paper-btn px-2 py-1 rounded-lg bg-rose-100 text-rose-900 font-black text-[10.5px] shrink-0">🗑️</button>
           </div>
 
-          <!-- Step A: Fixture Type (3 Conventional + 3 Moving) -->
+        <!-- Step E: Standard Rosco/Lee Gel Swatches & Dimmer Intensity -->
+          <div class="space-y-1.5 pt-0.5">
+            <div class="flex items-center justify-between text-[10px] font-black text-stone-700">
+              <span>🎨 색 (젤 필터)</span>
+              <span id="lbl-gel-code" class="font-mono-tech text-stone-600">R02 앰버 (3200K)</span>
+            </div>
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1 flex-wrap">
+                <input id="color-fix-gel" type="color" value="#fde68a" onchange="updateSelectedFixtureFromUI()" class="w-6 h-6 rounded border-2 border-stone-900 cursor-pointer bg-white" />
+                <button onclick="setFixtureColor('#fde68a', 'R02 앰버 (3200K)')" class="px-1.5 py-0.5 rounded bg-[#fde68a] border border-stone-800 text-[9px] font-black" title="따뜻한 텅스텐 웜키">R02</button>
+                <button onclick="setFixtureColor('#ffffff', 'O/W 순백 (5600K)')" class="px-1.5 py-0.5 rounded bg-[#ffffff] border border-stone-800 text-[9px] font-black" title="순백색 오픈 화이트">O/W</button>
+                <button onclick="setFixtureColor('#bae6fd', 'L201 풀CTB (7500K)')" class="px-1.5 py-0.5 rounded bg-[#bae6fd] border border-stone-800 text-[9px] font-black" title="차가운 달빛 쿨필">L201</button>
+                <button onclick="setFixtureColor('#3b82f6', 'L119 다크블루')" class="px-1.5 py-0.5 rounded bg-[#3b82f6] text-white border border-stone-800 text-[9px] font-black" title="심야·고독 블루">L119</button>
+                <button onclick="setFixtureColor('#fb7185', 'R26 라이트레드')" class="px-1.5 py-0.5 rounded bg-[#fb7185] text-white border border-stone-800 text-[9px] font-black" title="분노·위협 레드">R26</button>
+                <button onclick="setFixtureColor('#c084fc', 'R58 라벤더')" class="px-1.5 py-0.5 rounded bg-[#c084fc] text-white border border-stone-800 text-[9px] font-black" title="몽환·환상 라벤더">R58</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10.5px] font-bold text-stone-700 shrink-0">밝기</span>
+              <input id="slider-fix-intensity" type="range" min="10" max="100" step="5" value="95" oninput="updateSelectedFixtureFromUI()" />
+              <span id="val-fix-intensity" class="font-mono-tech font-bold text-stone-900 text-[10.5px] w-8 text-right">95%</span>
+            </div>
+          </div>
+
+        <!-- Step C: Target Selection -->
+          <div>
+            <div class="text-[10.5px] font-black text-stone-700 mb-1">🎯 비추는 대상 · 빛 크기</div>
+            <div class="grid grid-cols-4 gap-1">
+              <button onclick="setFixtureTarget('A')" id="target-btn-A" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">🔴 말A</button>
+              <button onclick="setFixtureTarget('B')" id="target-btn-B" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">🔵 말B</button>
+              <button onclick="setFixtureTarget('center')" id="target-btn-center" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">🎯 중앙</button>
+              <button onclick="setFixtureTarget('free')" id="target-btn-free" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">✋ 자유</button>
+            </div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="text-[10.5px] font-black text-stone-700 shrink-0">⭕ 빛 크기</span>
+              <input id="slider-fix-spread" type="range" min="0.8" max="5.4" step="0.1" value="2.4" oninput="updateSelectedFixtureFromUI()" />
+              <span id="val-fix-spread" class="font-mono-tech font-bold text-amber-900 text-[10.5px] w-10 text-right">2.4m</span>
+            </div>
+          </div>
+
+        <!-- Step A: Fixture Type (3 Conventional + 3 Moving) -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[10.5px] font-black text-stone-700">① 조명 종류</span>
-              <button onclick="switchLightSubTab('advanced')" class="text-[9.5px] font-black text-indigo-800 hover:underline">🚀 팔로우·LED바·심화 ➔</button>
+              <span class="text-[10.5px] font-black text-stone-700">🔦 조명 종류</span>
+              <button onclick="switchLightSubTab('advanced')" class="text-[9.5px] font-black text-indigo-800 hover:underline">팔로우·LED바·심화 ➔</button>
             </div>
             <div class="grid grid-cols-3 gap-1">
               <button onclick="setFixtureType('ellipsoidal')" id="type-btn-ellipsoidal" class="type-btn paper-btn py-1.5 px-1 rounded-xl text-center">
@@ -686,7 +726,122 @@
             </div>
           </div>
 
-          <!-- PAR Can Oval Rotation Panel -->
+        <!-- Step B: Batten & Side Boom Coordinate Plot + Extensible Rigging Builder -->
+          <div class="p-2.5 rounded-xl bg-emerald-50/90 border-2 border-stone-800 space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-black text-stone-900">📍 조명 거는 자리</span>
+              <div class="flex items-center gap-1">
+                <button onclick="toggleRiggingBuilder()" id="btn-toggle-rig-builder" class="paper-btn px-2 py-0.5 rounded bg-emerald-300 text-stone-900 font-black text-[10px]">
+                  걸 자리 추가
+                </button>
+                <span id="val-fix-coord" class="px-1.5 py-0.5 rounded bg-amber-300 border border-stone-900 font-mono-tech font-black text-[10.5px]">📍 B1-L2</span>
+              </div>
+            </div>
+
+            <!-- Extensible Rigging Builder Drawer -->
+            <div id="rigging-builder-panel" class="hidden p-2.5 rounded-xl bg-white border-2 border-stone-900 space-y-2.5 text-[10px]">
+              <div class="flex items-center justify-between border-b border-stone-200 pb-1">
+                <span class="font-black text-emerald-950">🏗️ 조명 걸 자리 추가 (고급)</span>
+                <button onclick="resetCustomRigging()" class="text-rose-700 font-black hover:underline">기본배관 초기화</button>
+              </div>
+
+              <label class="flex items-center gap-1.5 p-1.5 rounded-lg bg-sky-50 border border-sky-300 font-black text-sky-950 cursor-pointer">
+                <input id="chk-auto-recalc-areas" type="checkbox" checked class="accent-sky-600" />
+                <span>✨ 바텐 변경 시 에어리어 자동 재배치</span>
+              </label>
+
+              <!-- 1. Add Overhead Batten -->
+              <div class="p-2 rounded-lg bg-emerald-50/80 border border-emerald-400 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900">1) 상부 바텐 파이프 추가</span>
+                  <button onclick="equalizeOverheadBattens()" class="paper-btn px-1.5 py-0.5 rounded bg-white text-[9.5px] font-black" title="모든 상부 바텐을 앞뒤 등간격으로 정렬">
+                    등간격 맞춤
+                  </button>
+                </div>
+                <div class="grid grid-cols-12 gap-1">
+                  <input id="new-batten-name" type="text" placeholder="예: B7" class="col-span-3 px-1.5 py-1 rounded border border-stone-800 font-mono-tech font-bold bg-white" />
+                  <select id="new-batten-placement" onchange="onNewBattenPlacementChange()" class="col-span-6 px-1 py-1 rounded border border-stone-800 font-bold bg-white"></select>
+                  <button onclick="addCustomOverheadBatten()" class="col-span-3 paper-btn py-1 rounded bg-emerald-300 font-black">➕ 추가</button>
+                </div>
+                <div id="new-batten-manual-row" class="hidden grid grid-cols-2 gap-1.5 pt-0.5">
+                  <label class="flex items-center justify-between bg-white px-1.5 py-0.5 rounded border border-stone-400">
+                    <span>깊이(뒤-1 ~ 앞+1)</span>
+                    <input id="new-batten-z" type="number" step="0.1" min="-0.92" max="0.92" value="0.30" class="w-12 text-right font-mono-tech font-bold" />
+                  </label>
+                  <label class="flex items-center justify-between bg-white px-1.5 py-0.5 rounded border border-stone-400">
+                    <span>높이(m)</span>
+                    <input id="new-batten-y" type="number" step="0.1" min="1.5" max="4.8" value="3.45" class="w-12 text-right font-mono-tech font-bold" />
+                  </label>
+                </div>
+                <div id="custom-batten-tags" class="flex flex-wrap gap-1"></div>
+              </div>
+
+              <!-- 2. Add Horizontal Column -->
+              <div class="p-2 rounded-lg bg-amber-50/80 border border-amber-400 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900">2) 바텐 가로 좌표 포인트 추가</span>
+                  <button onclick="equalizeBattenColumns()" class="paper-btn px-1.5 py-0.5 rounded bg-white text-[9.5px] font-black" title="모든 가로 좌표를 좌우 등간격으로 정렬">
+                    등간격 맞춤
+                  </button>
+                </div>
+                <div class="grid grid-cols-12 gap-1">
+                  <input id="new-col-name" type="text" placeholder="예: L5" class="col-span-3 px-1.5 py-1 rounded border border-stone-800 font-mono-tech font-bold bg-white" />
+                  <select id="new-col-placement" onchange="onNewColPlacementChange()" class="col-span-6 px-1 py-1 rounded border border-stone-800 font-bold bg-white"></select>
+                  <button onclick="addCustomBattenCol()" class="col-span-3 paper-btn py-1 rounded bg-amber-300 font-black">➕ 추가</button>
+                </div>
+                <div id="new-col-manual-row" class="hidden flex items-center justify-between bg-white px-2 py-0.5 rounded border border-stone-400">
+                  <span>가로 위치 X (m)</span>
+                  <input id="new-col-x" type="number" step="0.2" min="-7.5" max="7.5" value="2.8" class="w-16 text-right font-mono-tech font-bold" />
+                </div>
+                <div id="custom-col-tags" class="flex flex-wrap gap-1"></div>
+              </div>
+
+              <!-- 3. Add Side Boom Wing -->
+              <div class="p-2 rounded-lg bg-sky-50/80 border border-sky-400 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900">3) 좌·우 사이드 붐대 날개 추가</span>
+                  <button onclick="equalizeSideWings()" class="paper-btn px-1.5 py-0.5 rounded bg-white text-[9.5px] font-black" title="모든 사이드 날개를 앞뒤 등간격으로 정렬">
+                    등간격 맞춤
+                  </button>
+                </div>
+                <div class="grid grid-cols-12 gap-1">
+                  <input id="new-wing-name" type="text" placeholder="예: 5" class="col-span-3 px-1.5 py-1 rounded border border-stone-800 font-mono-tech font-bold bg-white" />
+                  <select id="new-wing-placement" onchange="onNewWingPlacementChange()" class="col-span-6 px-1 py-1 rounded border border-stone-800 font-bold bg-white"></select>
+                  <button onclick="addCustomSideWing()" class="col-span-3 paper-btn py-1 rounded bg-sky-300 font-black">➕ 추가</button>
+                </div>
+                <div id="new-wing-manual-row" class="hidden flex items-center justify-between bg-white px-2 py-0.5 rounded border border-stone-400">
+                  <span>날개 깊이 (뒤-1 ~ 앞+1)</span>
+                  <input id="new-wing-z" type="number" step="0.1" min="-0.92" max="0.92" value="0.0" class="w-14 text-right font-mono-tech font-bold" />
+                </div>
+                <div id="custom-wing-tags" class="flex flex-wrap gap-1"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[9.5px] text-stone-600 font-bold flex justify-between px-1 mb-0.5">
+                <span>◀ 상부 바텐 좌(L)</span>
+                <span>중앙(C)</span>
+                <span>우(R) ▶</span>
+              </div>
+              <div id="batten-coord-grid" class="space-y-1 max-h-44 overflow-y-auto pr-0.5"></div>
+            </div>
+            <div class="pt-1.5 border-t border-emerald-300 space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] text-stone-800 font-black">◀ 사이드 붐대 (SL / SR)</span>
+                <div class="flex items-center gap-1">
+                  <button onclick="snapFixtureToPureEyeLevelSide()" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-amber-200" title="현재 타겟 인물과 같은 가로선상(정측면 90°) 아이레벨 위치로 바로 설치">
+                    배우 동일선(정측면)
+                  </button>
+                  <button onclick="toggleSideBoomWidth()" id="btn-side-width" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-white">
+                    날개폭: 외측
+                  </button>
+                </div>
+              </div>
+              <div id="side-boom-coord-grid" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+          </div>
+
+        <!-- PAR Can Oval Rotation Panel -->
           <div id="par-rotation-panel" data-fold="par" class="hidden p-2.5 rounded-xl bg-amber-100/80 border-2 border-stone-900 space-y-1.5">
             <div data-fold-head class="flex items-center justify-between">
               <span class="text-[11px] font-black text-stone-900">🔆 파캔 빛 모양 돌리기</span>
@@ -695,7 +850,7 @@
             <input id="slider-par-rot" type="range" min="-90" max="90" step="15" value="0" oninput="updateSelectedFixtureFromUI()" />
           </div>
 
-          <!-- 4-Blade Framing Shutter & Fresnel/PAR Barn Doors Panel -->
+        <!-- 4-Blade Framing Shutter & Fresnel/PAR Barn Doors Panel -->
           <div id="ellipsoidal-shutter-panel" data-fold="shutter" class="hidden p-2.5 rounded-xl bg-amber-100/80 border-2 border-stone-900 space-y-2">
             <div data-fold-head class="flex items-center justify-between">
               <span id="lbl-shutter-panel-title" class="text-[11px] font-black text-stone-900">✂️ 4날 프레이밍 셔터 커팅</span>
@@ -730,7 +885,7 @@
             </div>
           </div>
 
-          <!-- Gobo, Focus & Prism Panel -->
+        <!-- Gobo, Focus & Prism Panel -->
           <div id="moving-optics-panel" data-fold="optics" class="hidden p-2.5 rounded-xl bg-purple-100/80 border-2 border-stone-900 space-y-2">
             <div data-fold-head class="flex items-center justify-between">
               <span id="lbl-optics-panel-title" class="text-[11px] font-black text-purple-950">🔮 고보(Gobo) · 포커스 · 프리즘</span>
@@ -763,138 +918,7 @@
             </div>
           </div>
 
-          <!-- Step B: Batten & Side Boom Coordinate Plot + Extensible Rigging Builder -->
-          <div class="p-2.5 rounded-xl bg-emerald-50/90 border-2 border-stone-800 space-y-2">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-black text-stone-900">📍 조명 거는 자리</span>
-              <div class="flex items-center gap-1">
-                <button onclick="toggleRiggingBuilder()" id="btn-toggle-rig-builder" class="paper-btn px-2 py-0.5 rounded bg-emerald-300 text-stone-900 font-black text-[10px]">
-                  ➕ 걸 자리 추가
-                </button>
-                <span id="val-fix-coord" class="px-1.5 py-0.5 rounded bg-amber-300 border border-stone-900 font-mono-tech font-black text-[10.5px]">📍 B1-L2</span>
-              </div>
-            </div>
-
-            <!-- Extensible Rigging Builder Drawer -->
-            <div id="rigging-builder-panel" class="hidden p-2.5 rounded-xl bg-white border-2 border-stone-900 space-y-2.5 text-[10px]">
-              <div class="flex items-center justify-between border-b border-stone-200 pb-1">
-                <span class="font-black text-emerald-950">🏗️ 조명 걸 자리 추가 (고급)</span>
-                <button onclick="resetCustomRigging()" class="text-rose-700 font-black hover:underline">기본배관 초기화</button>
-              </div>
-
-              <label class="flex items-center gap-1.5 p-1.5 rounded-lg bg-sky-50 border border-sky-300 font-black text-sky-950 cursor-pointer">
-                <input id="chk-auto-recalc-areas" type="checkbox" checked class="accent-sky-600" />
-                <span>✨ 바텐 변경 시 에어리어 자동 재배치</span>
-              </label>
-
-              <!-- 1. Add Overhead Batten -->
-              <div class="p-2 rounded-lg bg-emerald-50/80 border border-emerald-400 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-black text-stone-900">1) 상부 바텐 파이프 추가</span>
-                  <button onclick="equalizeOverheadBattens()" class="paper-btn px-1.5 py-0.5 rounded bg-white text-[9.5px] font-black" title="모든 상부 바텐을 앞뒤 등간격으로 정렬">
-                    ⚖️ 등간격 맞춤
-                  </button>
-                </div>
-                <div class="grid grid-cols-12 gap-1">
-                  <input id="new-batten-name" type="text" placeholder="예: B7" class="col-span-3 px-1.5 py-1 rounded border border-stone-800 font-mono-tech font-bold bg-white" />
-                  <select id="new-batten-placement" onchange="onNewBattenPlacementChange()" class="col-span-6 px-1 py-1 rounded border border-stone-800 font-bold bg-white"></select>
-                  <button onclick="addCustomOverheadBatten()" class="col-span-3 paper-btn py-1 rounded bg-emerald-300 font-black">➕ 추가</button>
-                </div>
-                <div id="new-batten-manual-row" class="hidden grid grid-cols-2 gap-1.5 pt-0.5">
-                  <label class="flex items-center justify-between bg-white px-1.5 py-0.5 rounded border border-stone-400">
-                    <span>깊이(뒤-1 ~ 앞+1)</span>
-                    <input id="new-batten-z" type="number" step="0.1" min="-0.92" max="0.92" value="0.30" class="w-12 text-right font-mono-tech font-bold" />
-                  </label>
-                  <label class="flex items-center justify-between bg-white px-1.5 py-0.5 rounded border border-stone-400">
-                    <span>높이(m)</span>
-                    <input id="new-batten-y" type="number" step="0.1" min="1.5" max="4.8" value="3.45" class="w-12 text-right font-mono-tech font-bold" />
-                  </label>
-                </div>
-                <div id="custom-batten-tags" class="flex flex-wrap gap-1"></div>
-              </div>
-
-              <!-- 2. Add Horizontal Column -->
-              <div class="p-2 rounded-lg bg-amber-50/80 border border-amber-400 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-black text-stone-900">2) 바텐 가로 좌표 포인트 추가</span>
-                  <button onclick="equalizeBattenColumns()" class="paper-btn px-1.5 py-0.5 rounded bg-white text-[9.5px] font-black" title="모든 가로 좌표를 좌우 등간격으로 정렬">
-                    ⚖️ 등간격 맞춤
-                  </button>
-                </div>
-                <div class="grid grid-cols-12 gap-1">
-                  <input id="new-col-name" type="text" placeholder="예: L5" class="col-span-3 px-1.5 py-1 rounded border border-stone-800 font-mono-tech font-bold bg-white" />
-                  <select id="new-col-placement" onchange="onNewColPlacementChange()" class="col-span-6 px-1 py-1 rounded border border-stone-800 font-bold bg-white"></select>
-                  <button onclick="addCustomBattenCol()" class="col-span-3 paper-btn py-1 rounded bg-amber-300 font-black">➕ 추가</button>
-                </div>
-                <div id="new-col-manual-row" class="hidden flex items-center justify-between bg-white px-2 py-0.5 rounded border border-stone-400">
-                  <span>가로 위치 X (m)</span>
-                  <input id="new-col-x" type="number" step="0.2" min="-7.5" max="7.5" value="2.8" class="w-16 text-right font-mono-tech font-bold" />
-                </div>
-                <div id="custom-col-tags" class="flex flex-wrap gap-1"></div>
-              </div>
-
-              <!-- 3. Add Side Boom Wing -->
-              <div class="p-2 rounded-lg bg-sky-50/80 border border-sky-400 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-black text-stone-900">3) 좌·우 사이드 붐대 날개 추가</span>
-                  <button onclick="equalizeSideWings()" class="paper-btn px-1.5 py-0.5 rounded bg-white text-[9.5px] font-black" title="모든 사이드 날개를 앞뒤 등간격으로 정렬">
-                    ⚖️ 등간격 맞춤
-                  </button>
-                </div>
-                <div class="grid grid-cols-12 gap-1">
-                  <input id="new-wing-name" type="text" placeholder="예: 5" class="col-span-3 px-1.5 py-1 rounded border border-stone-800 font-mono-tech font-bold bg-white" />
-                  <select id="new-wing-placement" onchange="onNewWingPlacementChange()" class="col-span-6 px-1 py-1 rounded border border-stone-800 font-bold bg-white"></select>
-                  <button onclick="addCustomSideWing()" class="col-span-3 paper-btn py-1 rounded bg-sky-300 font-black">➕ 추가</button>
-                </div>
-                <div id="new-wing-manual-row" class="hidden flex items-center justify-between bg-white px-2 py-0.5 rounded border border-stone-400">
-                  <span>날개 깊이 (뒤-1 ~ 앞+1)</span>
-                  <input id="new-wing-z" type="number" step="0.1" min="-0.92" max="0.92" value="0.0" class="w-14 text-right font-mono-tech font-bold" />
-                </div>
-                <div id="custom-wing-tags" class="flex flex-wrap gap-1"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="text-[9.5px] text-stone-600 font-bold flex justify-between px-1 mb-0.5">
-                <span>◀ 상부 바텐 좌(L)</span>
-                <span>중앙(C)</span>
-                <span>우(R) ▶</span>
-              </div>
-              <div id="batten-coord-grid" class="space-y-1 max-h-44 overflow-y-auto pr-0.5"></div>
-            </div>
-            <div class="pt-1.5 border-t border-emerald-300 space-y-1.5">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] text-stone-800 font-black">◀ 사이드 붐대 (SL / SR)</span>
-                <div class="flex items-center gap-1">
-                  <button onclick="snapFixtureToPureEyeLevelSide()" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-amber-200" title="현재 타겟 인물과 같은 가로선상(정측면 90°) 아이레벨 위치로 바로 설치">
-                    🎯 배우 동일선(정측면)
-                  </button>
-                  <button onclick="toggleSideBoomWidth()" id="btn-side-width" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-white">
-                    ↔ 날개폭: 외측
-                  </button>
-                </div>
-              </div>
-              <div id="side-boom-coord-grid" class="grid grid-cols-2 gap-1.5"></div>
-            </div>
-          </div>
-
-          <!-- Step C: Target Selection -->
-          <div>
-            <div class="text-[10.5px] font-black text-stone-700 mb-1">② 조준 타겟 & 빔 지름(빛 크기)</div>
-            <div class="grid grid-cols-4 gap-1">
-              <button onclick="setFixtureTarget('A')" id="target-btn-A" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">🔴 말A</button>
-              <button onclick="setFixtureTarget('B')" id="target-btn-B" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">🔵 말B</button>
-              <button onclick="setFixtureTarget('center')" id="target-btn-center" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">🎯 중앙</button>
-              <button onclick="setFixtureTarget('free')" id="target-btn-free" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">✋ 자유</button>
-            </div>
-            <div class="flex items-center gap-2 mt-1.5">
-              <span class="text-[10.5px] font-black text-stone-700 shrink-0">⭕ 빛 크기</span>
-              <input id="slider-fix-spread" type="range" min="0.8" max="5.4" step="0.1" value="2.4" oninput="updateSelectedFixtureFromUI()" />
-              <span id="val-fix-spread" class="font-mono-tech font-bold text-amber-900 text-[10.5px] w-10 text-right">2.4m</span>
-            </div>
-          </div>
-
-          <!-- Step D: Live Animation FX -->
+        <!-- Step D: Live Animation FX -->
           <div data-fold="fx" class="p-2.5 rounded-xl bg-rose-50/90 border-2 border-stone-900 space-y-2">
             <div data-fold-head class="flex items-center justify-between">
               <span id="lbl-fx-header" class="text-[11px] font-black text-rose-950">💓 움직이는 효과 (FX)</span>
@@ -956,30 +980,6 @@
                 <button onclick="setFixturePhase(90)" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px]">90° 파도</button>
                 <button onclick="setFixturePhase(180)" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] bg-amber-100">180° 교차반전</button>
               </div>
-            </div>
-          </div>
-
-          <!-- Step E: Standard Rosco/Lee Gel Swatches & Dimmer Intensity -->
-          <div class="space-y-1.5 pt-0.5">
-            <div class="flex items-center justify-between text-[10px] font-black text-stone-700">
-              <span>🎨 색 (젤 필터)</span>
-              <span id="lbl-gel-code" class="font-mono-tech text-stone-600">R02 앰버 (3200K)</span>
-            </div>
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1 flex-wrap">
-                <input id="color-fix-gel" type="color" value="#fde68a" onchange="updateSelectedFixtureFromUI()" class="w-6 h-6 rounded border-2 border-stone-900 cursor-pointer bg-white" />
-                <button onclick="setFixtureColor('#fde68a', 'R02 앰버 (3200K)')" class="px-1.5 py-0.5 rounded bg-[#fde68a] border border-stone-800 text-[9px] font-black" title="따뜻한 텅스텐 웜키">R02</button>
-                <button onclick="setFixtureColor('#ffffff', 'O/W 순백 (5600K)')" class="px-1.5 py-0.5 rounded bg-[#ffffff] border border-stone-800 text-[9px] font-black" title="순백색 오픈 화이트">O/W</button>
-                <button onclick="setFixtureColor('#bae6fd', 'L201 풀CTB (7500K)')" class="px-1.5 py-0.5 rounded bg-[#bae6fd] border border-stone-800 text-[9px] font-black" title="차가운 달빛 쿨필">L201</button>
-                <button onclick="setFixtureColor('#3b82f6', 'L119 다크블루')" class="px-1.5 py-0.5 rounded bg-[#3b82f6] text-white border border-stone-800 text-[9px] font-black" title="심야·고독 블루">L119</button>
-                <button onclick="setFixtureColor('#fb7185', 'R26 라이트레드')" class="px-1.5 py-0.5 rounded bg-[#fb7185] text-white border border-stone-800 text-[9px] font-black" title="분노·위협 레드">R26</button>
-                <button onclick="setFixtureColor('#c084fc', 'R58 라벤더')" class="px-1.5 py-0.5 rounded bg-[#c084fc] text-white border border-stone-800 text-[9px] font-black" title="몽환·환상 라벤더">R58</button>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10.5px] font-bold text-stone-700 shrink-0">밝기</span>
-              <input id="slider-fix-intensity" type="range" min="10" max="100" step="5" value="95" oninput="updateSelectedFixtureFromUI()" />
-              <span id="val-fix-intensity" class="font-mono-tech font-bold text-stone-900 text-[10.5px] w-8 text-right">95%</span>
             </div>
           </div>
         </div>
@@ -1170,7 +1170,7 @@
           <div class="flex items-center justify-between gap-1">
             <div class="text-[10.5px] text-stone-700 font-bold truncate">🖼️ 외형 <span id="lbl-pawn-asset-a" class="px-1 rounded bg-white border border-stone-800 text-stone-900 font-black">기본 나무말</span></div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="document.getElementById('file-pawn-asset-a').click()" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-amber-100">📁 외형 업로드</button>
+              <button onclick="document.getElementById('file-pawn-asset-a').click()" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-amber-100">외형 업로드</button>
               <button onclick="clearPawnAsset('A')" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold text-rose-700">✕ 기본말</button>
             </div>
             <input id="file-pawn-asset-a" type="file" accept="image/*" class="hidden" onchange="handlePawnAssetUpload('A', event)" />
@@ -1191,7 +1191,7 @@
               <input id="slider-pawn-scale-a" type="range" min="60" max="160" step="5" value="100" oninput="updatePawnAssetFromUI('A')" />
             </div>
             <div id="pawn-face-aim-a"></div>
-            <button onclick="applyPawnLookToAllSlides('A')" class="paper-btn w-full py-1 rounded-lg text-[10.5px] font-extrabold">📑 전장표 적용 (외형·배역명·크기·표정 위치)</button>
+            <button onclick="applyPawnLookToAllSlides('A')" class="paper-btn w-full py-1 rounded-lg text-[10.5px] font-extrabold">전장표 적용 (외형·배역명·크기·표정 위치)</button>
           </div>
         </div>
       </div>
@@ -1244,7 +1244,7 @@
           <div class="flex items-center justify-between gap-1">
             <div class="text-[10.5px] text-stone-700 font-bold truncate">🖼️ 외형 <span id="lbl-pawn-asset-b" class="px-1 rounded bg-white border border-stone-800 text-stone-900 font-black">기본 나무말</span></div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="document.getElementById('file-pawn-asset-b').click()" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-amber-100">📁 외형 업로드</button>
+              <button onclick="document.getElementById('file-pawn-asset-b').click()" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-amber-100">외형 업로드</button>
               <button onclick="clearPawnAsset('B')" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold text-rose-700">✕ 기본말</button>
             </div>
             <input id="file-pawn-asset-b" type="file" accept="image/*" class="hidden" onchange="handlePawnAssetUpload('B', event)" />
@@ -1265,7 +1265,7 @@
               <input id="slider-pawn-scale-b" type="range" min="60" max="160" step="5" value="100" oninput="updatePawnAssetFromUI('B')" />
             </div>
             <div id="pawn-face-aim-b"></div>
-            <button onclick="applyPawnLookToAllSlides('B')" class="paper-btn w-full py-1 rounded-lg text-[10.5px] font-extrabold">📑 전장표 적용 (외형·배역명·크기·표정 위치)</button>
+            <button onclick="applyPawnLookToAllSlides('B')" class="paper-btn w-full py-1 rounded-lg text-[10.5px] font-extrabold">전장표 적용 (외형·배역명·크기·표정 위치)</button>
           </div>
         </div>
       </div>
@@ -1274,7 +1274,7 @@
       <div class="p-3 rounded-2xl bg-[#f7f3e8] border-2 border-stone-800 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="font-black text-stone-800 text-xs">👥 인물 더 세우기 <span id="lbl-extra-pawn-count" class="px-1 rounded bg-white border border-stone-800 font-black">0명</span></div>
-          <button onclick="addExtraPawn()" class="paper-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-200 shrink-0">➕ 무대 인물 추가</button>
+          <button onclick="addExtraPawn()" class="paper-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-200 shrink-0">무대 인물 추가</button>
         </div>
         <div id="extra-pawns-list" class="space-y-2"></div>
         <div class="flex items-center justify-between pt-0.5 text-xs font-bold text-stone-700">
@@ -1294,7 +1294,96 @@
     <!-- TAB 3: 🏛️ 무대 가로폭·깊이 규격 & 실물 조명(Practical) & 대도구 소품      -->
     <!-- ======================================================================= -->
     <div id="tab-props" class="p-3.5 overflow-y-auto flex-1 space-y-3 text-xs hidden">
-      <!-- Stage Dimensions & Theatre Scale Builder -->
+      <!-- Stage Props -->
+      <div class="p-3 rounded-2xl bg-[#f7f3e8] border-2 border-stone-800 space-y-2">
+        <div class="font-black text-stone-900 text-xs">🪑 기본 소품 놓기 (끌어서 이동)</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-stone-800">🚪 여닫이 문틀</span>
+            <input id="chk-prop-door" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
+          </label>
+          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-stone-800">🪵 나무 테이블</span>
+            <input id="chk-prop-table" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
+          </label>
+          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-stone-800">🪑 나무 의자 A</span>
+            <input id="chk-prop-chairA" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
+          </label>
+          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-stone-800">🪑 나무 의자 B</span>
+            <input id="chk-prop-chairB" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
+          </label>
+          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer col-span-2">
+            <span class="font-bold text-stone-800">🧱 공간 분할 가벽</span>
+            <input id="chk-prop-wall" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
+          </label>
+        </div>
+        <div>
+          <div class="flex justify-between text-[10.5px] text-stone-700 font-bold mb-0.5">
+            <span>🚪 문 열림 각도</span>
+            <span id="val-door-open" class="font-mono-tech font-bold text-amber-900">45°</span>
+          </div>
+          <input id="slider-door-open" type="range" min="0" max="100" step="5" value="45" oninput="updateFromUI()" />
+        </div>
+      </div>
+
+        <!-- Practical Lights -->
+      <div class="p-3 rounded-2xl bg-amber-100/90 border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-amber-950 text-xs">🏮 무대 위 실물 조명</span>
+          <span class="text-[9.5px] font-bold text-amber-900">암전 속 자체 발광 광원</span>
+        </div>
+        <div class="grid grid-cols-1 gap-1.5">
+          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="font-black text-stone-900">🪔 스탠드 램프 (Stand Lamp)</div>
+              <div class="text-[9.5px] text-stone-600 font-bold">드래그 이동 · 주변 반경 1.6m 따뜻한 호박빛 투사</div>
+            </div>
+            <input id="chk-prac-lamp" type="checkbox" onchange="updatePracticalLightsFromUI()" class="w-4 h-4 accent-amber-600 rounded" />
+          </label>
+          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="font-black text-stone-900">🏮 휴대용 랜턴 / 손전등</div>
+              <div class="text-[9.5px] text-stone-600 font-bold">드래그 이동 · 말A 손에 쥐어주거나 바닥에 배치</div>
+            </div>
+            <input id="chk-prac-lantern" type="checkbox" onchange="updatePracticalLightsFromUI()" class="w-4 h-4 accent-amber-600 rounded" />
+          </label>
+          <div class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer flex-1">
+              <input id="chk-prac-neon" type="checkbox" onchange="updatePracticalLightsFromUI()" class="w-4 h-4 accent-rose-600 rounded" />
+              <div>
+                <div class="font-black text-stone-900">🚨 뒷벽 네온사인 / 벽등</div>
+                <div class="text-[9.5px] text-stone-600 font-bold">뒷막 수평 네온 발광 및 뒷무대 컬러 확산</div>
+              </div>
+            </label>
+            <input id="color-prac-neon" type="color" value="#f43f5e" onchange="updatePracticalLightsFromUI()" class="w-6 h-6 rounded border border-stone-900 cursor-pointer bg-white" title="네온 색상" />
+          </div>
+        </div>
+      </div>
+
+        <!-- Backdrop Presets -->
+      <div class="p-3 rounded-2xl bg-amber-50/70 border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]">
+        <div class="font-black text-stone-900 text-xs flex justify-between items-center">
+          <span>🎨 뒷배경 막</span>
+          <button onclick="document.getElementById('file-bg-upload').click()" class="paper-btn px-2.5 py-1 rounded-lg bg-amber-300 font-black text-[10.5px]">
+            내 그림 넣기
+          </button>
+          <input id="file-bg-upload" type="file" accept="image/*" class="hidden" onchange="handleBackdropUpload(event)" />
+        </div>
+        <button onclick="setBackdropPreset('whiteCanvas')" id="bg-btn-whiteCanvas" class="bg-preset-btn active paper-btn w-full py-1.5 px-3 rounded-xl text-left font-black flex items-center justify-between text-[11px]">
+          <span>📄 흰색 기본 도화지 바탕</span>
+          <span class="px-1.5 py-0.5 rounded bg-stone-900 text-white text-[9.5px]">추천</span>
+        </button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="setBackdropPreset('trumanSky')" id="bg-btn-trumanSky" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">☁️ 트루먼 바다·계단</button>
+          <button onclick="setBackdropPreset('noirAlley')" id="bg-btn-noirAlley" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🏙️ 밤골목 수채화</button>
+          <button onclick="setBackdropPreset('crimsonCurtain')" id="bg-btn-crimsonCurtain" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🕯️ 붉은 극장 커튼</button>
+          <button onclick="setBackdropPreset('mistForest')" id="bg-btn-mistForest" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🌲 안개 낀 자작나무</button>
+        </div>
+      </div>
+
+        <!-- Stage Dimensions & Theatre Scale Builder -->
       <div class="p-3 rounded-2xl bg-emerald-50/90 border-2 border-stone-900 space-y-2.5 shadow-[2px_2px_0px_#231f20]">
         <div class="flex items-center justify-between">
           <span class="font-black text-emerald-950 text-xs">🏛️ 무대 크기</span>
@@ -1329,95 +1418,6 @@
             </div>
             <input id="slider-stage-depth" type="range" min="4.2" max="12.0" step="0.3" value="6.6" oninput="onStageDimensionsSliderChange()" />
           </div>
-        </div>
-      </div>
-
-      <!-- Practical Lights -->
-      <div class="p-3 rounded-2xl bg-amber-100/90 border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
-        <div class="flex items-center justify-between">
-          <span class="font-black text-amber-950 text-xs">🏮 무대 위 실물 조명</span>
-          <span class="text-[9.5px] font-bold text-amber-900">암전 속 자체 발광 광원</span>
-        </div>
-        <div class="grid grid-cols-1 gap-1.5">
-          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
-            <div>
-              <div class="font-black text-stone-900">🪔 스탠드 램프 (Stand Lamp)</div>
-              <div class="text-[9.5px] text-stone-600 font-bold">드래그 이동 · 주변 반경 1.6m 따뜻한 호박빛 투사</div>
-            </div>
-            <input id="chk-prac-lamp" type="checkbox" onchange="updatePracticalLightsFromUI()" class="w-4 h-4 accent-amber-600 rounded" />
-          </label>
-          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
-            <div>
-              <div class="font-black text-stone-900">🏮 휴대용 랜턴 / 손전등</div>
-              <div class="text-[9.5px] text-stone-600 font-bold">드래그 이동 · 말A 손에 쥐어주거나 바닥에 배치</div>
-            </div>
-            <input id="chk-prac-lantern" type="checkbox" onchange="updatePracticalLightsFromUI()" class="w-4 h-4 accent-amber-600 rounded" />
-          </label>
-          <div class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between gap-2">
-            <label class="flex items-center gap-2 cursor-pointer flex-1">
-              <input id="chk-prac-neon" type="checkbox" onchange="updatePracticalLightsFromUI()" class="w-4 h-4 accent-rose-600 rounded" />
-              <div>
-                <div class="font-black text-stone-900">🚨 뒷벽 네온사인 / 벽등</div>
-                <div class="text-[9.5px] text-stone-600 font-bold">뒷막 수평 네온 발광 및 뒷무대 컬러 확산</div>
-              </div>
-            </label>
-            <input id="color-prac-neon" type="color" value="#f43f5e" onchange="updatePracticalLightsFromUI()" class="w-6 h-6 rounded border border-stone-900 cursor-pointer bg-white" title="네온 색상" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Backdrop Presets -->
-      <div class="p-3 rounded-2xl bg-amber-50/70 border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]">
-        <div class="font-black text-stone-900 text-xs flex justify-between items-center">
-          <span>🎨 뒷배경 막</span>
-          <button onclick="document.getElementById('file-bg-upload').click()" class="paper-btn px-2.5 py-1 rounded-lg bg-amber-300 font-black text-[10.5px]">
-            📁 내 그림 넣기
-          </button>
-          <input id="file-bg-upload" type="file" accept="image/*" class="hidden" onchange="handleBackdropUpload(event)" />
-        </div>
-        <button onclick="setBackdropPreset('whiteCanvas')" id="bg-btn-whiteCanvas" class="bg-preset-btn active paper-btn w-full py-1.5 px-3 rounded-xl text-left font-black flex items-center justify-between text-[11px]">
-          <span>📄 흰색 기본 도화지 바탕</span>
-          <span class="px-1.5 py-0.5 rounded bg-stone-900 text-white text-[9.5px]">추천</span>
-        </button>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="setBackdropPreset('trumanSky')" id="bg-btn-trumanSky" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">☁️ 트루먼 바다·계단</button>
-          <button onclick="setBackdropPreset('noirAlley')" id="bg-btn-noirAlley" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🏙️ 밤골목 수채화</button>
-          <button onclick="setBackdropPreset('crimsonCurtain')" id="bg-btn-crimsonCurtain" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🕯️ 붉은 극장 커튼</button>
-          <button onclick="setBackdropPreset('mistForest')" id="bg-btn-mistForest" class="bg-preset-btn paper-btn py-1.5 px-2 rounded-xl text-left font-bold">🌲 안개 낀 자작나무</button>
-        </div>
-      </div>
-
-      <!-- Stage Props -->
-      <div class="p-3 rounded-2xl bg-[#f7f3e8] border-2 border-stone-800 space-y-2">
-        <div class="font-black text-stone-900 text-xs">🪑 기본 소품 놓기 (끌어서 이동)</div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
-            <span class="font-bold text-stone-800">🚪 여닫이 문틀</span>
-            <input id="chk-prop-door" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
-          </label>
-          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
-            <span class="font-bold text-stone-800">🪵 나무 테이블</span>
-            <input id="chk-prop-table" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
-          </label>
-          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
-            <span class="font-bold text-stone-800">🪑 나무 의자 A</span>
-            <input id="chk-prop-chairA" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
-          </label>
-          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
-            <span class="font-bold text-stone-800">🪑 나무 의자 B</span>
-            <input id="chk-prop-chairB" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
-          </label>
-          <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer col-span-2">
-            <span class="font-bold text-stone-800">🧱 공간 분할 가벽</span>
-            <input id="chk-prop-wall" type="checkbox" onchange="updateFromUI()" class="w-4 h-4 accent-amber-500 rounded" />
-          </label>
-        </div>
-        <div>
-          <div class="flex justify-between text-[10.5px] text-stone-700 font-bold mb-0.5">
-            <span>🚪 문 열림 각도</span>
-            <span id="val-door-open" class="font-mono-tech font-bold text-amber-900">45°</span>
-          </div>
-          <input id="slider-door-open" type="range" min="0" max="100" step="5" value="45" oninput="updateFromUI()" />
         </div>
       </div>
     </div>
@@ -1466,7 +1466,7 @@
           <button onclick="resetToDefaultDeck()" class="text-[10.5px] text-rose-700 hover:underline font-black" title="지금 장표를 모두 지우고 기본 교보재 10장으로">기본 장표로 되돌리기</button>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="addNewSlide()" class="paper-btn py-1 rounded-xl bg-emerald-200 font-black">➕ 새 장표</button>
+          <button onclick="addNewSlide()" class="paper-btn py-1 rounded-xl bg-emerald-200 font-black">새 장표</button>
           <button onclick="duplicateCurrentSlide()" class="paper-btn py-1 rounded-xl bg-white font-black">📋 복제</button>
           <button onclick="deleteCurrentSlide()" class="paper-btn py-1 rounded-xl bg-rose-200 font-black">🗑️ 삭제</button>
         </div>
