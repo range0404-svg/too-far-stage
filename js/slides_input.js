@@ -965,7 +965,7 @@
 
     async function saveProjectToFolder() {
       if (!window.USE_LOCAL_FS) {
-        showToast('🔌 로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더에 저장됩니다. (지금은 💾 큐시트 저장(.json)을 이용해 주세요)');
+        showToast('🔌 로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더에 저장됩니다. (지금은 장표 탭의 [파일로 저장]을 써 주세요)');
         return;
       }
       const raw = prompt('projects/ 폴더에 저장할 프로젝트 이름', LOCAL_FS.projectName || '내 프로젝트');
@@ -987,7 +987,7 @@
 
     async function openProjectFromFolder() {
       if (!window.USE_LOCAL_FS) {
-        showToast('🔌 로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더를 바로 열 수 있습니다. (지금은 📂 큐시트 불러오기를 이용해 주세요)');
+        showToast('🔌 로컬 서버가 꺼져 있습니다. 너먼연_실행.bat으로 열면 projects/ 폴더를 바로 열 수 있습니다. (지금은 장표 탭의 [파일 열기]를 써 주세요)');
         return;
       }
       const list = await fsFetchJson('/api/projects', {}, 10000);

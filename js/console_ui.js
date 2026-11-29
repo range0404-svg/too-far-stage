@@ -591,7 +591,7 @@
       const count = recalculateExistingAreasToCurrentRigging(true);
       commitStageChanges();
       const label = mult === 0.75 ? '🎯 타이트(0.75x)' : mult === 1.25 ? '🌊 오버랩(1.25x)' : '📐 표준(1.0x)';
-      showToast(`⭕ 에어리어 원 크기: ${label}${count > 0 ? ` · ${count}채널 실시간 적용` : ''}`);
+      showToast(`⭕ 구역 조명 크기: ${label}${count > 0 ? ` · ${count}채널 실시간 적용` : ''}`);
     }
 
     function onAreaSpreadSliderChange(val) {
@@ -4207,7 +4207,7 @@
               ${FACE_RIG_SLIDERS_MAIN.map(d => faceRigSliderHTML(who, dom, d)).join('')}
             </div>
             <details class="rounded-lg">
-              <summary class="cursor-pointer text-[10px] font-black text-stone-700 select-none">🛠️ 세부 조각 (눈 간격·입 높이·고개 회전·선·림·잉크)</summary>
+              <summary class="cursor-pointer text-[10px] font-black text-stone-700 select-none">🛠️ 얼굴 선 다듬기 (눈 간격·입 높이·고개·선 굵기)</summary>
               <div class="grid grid-cols-2 gap-x-2 gap-y-1 pt-1">
                 ${FACE_RIG_SLIDERS_DETAIL.map(d => faceRigSliderHTML(who, dom, d)).join('')}
               </div>
@@ -5027,7 +5027,7 @@
         det.open = pawnLookOpenDoms.has(dom);
         const summary = document.createElement('summary');
         summary.className = 'cursor-pointer select-none px-2 py-1 text-[10.5px] font-black text-stone-800 flex items-center justify-between gap-1';
-        const paint = () => { summary.innerHTML = `<span>⚙️ 외형·시트·얼굴 상세 설정</span><span class="text-amber-800">${det.open ? '[접기 ▴]' : '[펼치기 ▾]'}</span>`; };
+        const paint = () => { summary.innerHTML = `<span>⚙️ 그림·얼굴 세부 설정</span><span class="text-amber-800">${det.open ? '[접기 ▴]' : '[펼치기 ▾]'}</span>`; };
         paint();
         det.appendChild(summary);
         det.addEventListener('toggle', () => {
@@ -5672,7 +5672,7 @@
         </div>
 
         <div class="p-3 rounded-2xl bg-[#fdf6ec] border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]" ondragover="handlePawnCardDragOver(event)" ondrop="handleDecorDrop('backdrop', event)">
-          <div class="font-black text-stone-900 text-xs">🖼️ 수채화 무대 배경막 & 바닥 테마</div>
+          <div class="font-black text-stone-900 text-xs">🖼️ 배경막 · 바닥</div>
           <div class="flex flex-wrap items-center gap-1">
             <button onclick="document.getElementById('file-backdrop').click()" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-amber-100">📁 배경막 업로드</button>
             <button onclick="setBackdropAsset(null)" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold text-rose-700">✕ 배경 해제</button>
@@ -5701,7 +5701,7 @@
 
         <div class="p-3 rounded-2xl bg-[#f3f7ee] border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]" ondragover="handlePawnCardDragOver(event)" ondrop="handleDecorDrop('prop', event)">
           <div class="flex items-center justify-between gap-1">
-            <div class="font-black text-stone-900 text-xs">🧱 3D 스티커 판넬 소품 <span id="lbl-custom-prop-count" class="px-1 rounded bg-white border border-stone-800 font-black">0개</span></div>
+            <div class="font-black text-stone-900 text-xs">🧱 내 그림 소품 <span id="lbl-custom-prop-count" class="px-1 rounded bg-white border border-stone-800 font-black">0개</span></div>
             <button onclick="document.getElementById('file-custom-prop').click()" class="paper-btn px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-amber-100 shrink-0">📁 소품 이미지 업로드</button>
             <input id="file-custom-prop" type="file" accept="image/*" class="hidden" onchange="handleDecorUpload('prop', event)" />
           </div>

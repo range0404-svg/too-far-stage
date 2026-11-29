@@ -198,7 +198,7 @@
           { title: '대사·메모를 쓰고 싶어요', tab: 'slides', target: '#input-script', k: '대사 지문 메모 대본 형광펜',
             tip: '여기에 쓴 대사가 아래 장표 바에 크게 보여요. *별표*로 감싼 말은 형광펜이 칠해져요.' },
           { title: '저장은 어떻게 하나요?', tab: 'slides', target: 'button[onclick="saveProjectToFolder()"]|button[onclick="exportCueSheetJSON()"]', k: '저장 불러오기 백업 파일 json 프로젝트',
-            tip: '바꾸는 즉시 자동 저장돼요. PC 실행기로 열었다면 projects 폴더에, 폰은 이 기기 안에 저장돼요. 파일로 백업하려면 큐시트 저장(.json).' },
+            tip: '바꾸는 즉시 자동 저장돼요. PC 실행기로 열었다면 projects 폴더에, 폰은 이 기기 안에 저장돼요. 파일로 백업하려면 [파일로 저장].' },
           { title: '사진(PNG)으로 뽑고 싶어요', target: '#cap-btn-shot', k: '사진 PNG 촬영 캡처 출력 이미지',
             tip: '[컷 찍기]는 지금 장면을, [전체]는 모든 장표를 PNG로 저장해요. P / Shift+P 키도 돼요.' },
           { title: '발표할 때 도구를 숨기고 싶어요', target: '#cap-btn-clean', k: '클린뷰 발표 숨기기 전체화면',

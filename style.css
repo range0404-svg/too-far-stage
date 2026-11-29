@@ -461,3 +461,24 @@
       #guide-spot { transition: none; }
       #guide-spot.pulse { animation: none; }
     }
+
+    /* ---- Tool panel readability (v14.1): 3 text sizes, one panel colour; colour only for state ---- */
+    #ui-right-deck .text-\[8\.5px\],
+    #ui-right-deck .text-\[9px\],
+    #ui-right-deck .text-\[9\.5px\] { font-size: 11px; line-height: 1.35; }
+    #ui-right-deck .text-\[10px\],
+    #ui-right-deck .text-\[10\.5px\],
+    #ui-right-deck .text-\[11px\],
+    #ui-right-deck .text-\[11\.5px\] { font-size: 12px; line-height: 1.4; }
+    #ui-right-deck span.font-black.text-\[11px\],
+    #ui-right-deck div.font-black.text-\[11px\] { font-size: 13px; }
+    #ui-right-deck div.border-2:is(.rounded-xl, .rounded-2xl):is(
+      [class~="bg-rose-50"], [class~="bg-rose-50/90"], [class~="bg-amber-100"], [class~="bg-amber-100/80"], [class~="bg-amber-100/90"],
+      [class~="bg-amber-50/60"], [class~="bg-amber-50/70"], [class~="bg-amber-50/95"], [class~="bg-purple-50/90"], [class~="bg-purple-100/80"],
+      [class~="bg-emerald-50/90"], [class~="bg-emerald-50/95"], [class~="bg-sky-50/90"], [class~="bg-sky-50/95"], [class~="bg-indigo-50/90"]
+    ) { background-color: var(--card-bg); }
+    #ui-right-deck div.border-b:is([class~="bg-amber-200/80"], [class~="bg-sky-200/70"]) { background-color: #f3ede1; }
+    /* 4 narrow submaster cards (73px on a phone): keep their original compact sizes so the buttons stay on one row */
+    #ui-right-deck #submasters-grid .text-\[8\.5px\] { font-size: 8.5px; }
+    #ui-right-deck #submasters-grid .text-\[9px\] { font-size: 9px; }
+    #ui-right-deck #submasters-grid .text-\[9\.5px\] { font-size: 9.5px; }

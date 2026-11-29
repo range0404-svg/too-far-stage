@@ -352,7 +352,7 @@
           <div class="px-2.5 py-1.5 flex items-center justify-between gap-1 bg-amber-200/80 border-b border-stone-800">
             <button onclick="toggleStageEnvCollapse()" class="flex items-center gap-1 font-black text-[11px] text-stone-900 text-left">
               <span id="lbl-env-collapse-arrow">▼</span>
-              <span>🎬 무대 바탕 · 연무 · 호리존트</span>
+              <span>🎬 무대 분위기 (바탕·연무·뒷막)</span>
             </button>
             <div class="flex items-center gap-1">
               <button onclick="setStageLightingMode('white')" id="mode-pill-white" class="mode-pill paper-btn py-0.5 px-2 rounded-lg font-black text-[10px]">☀️ 흰색</button>
@@ -410,7 +410,7 @@
           <div class="px-2.5 py-1.5 bg-sky-200/70 border-b border-stone-800 flex items-center justify-between gap-1 flex-wrap">
             <button onclick="toggleAutoAreaCollapse()" class="font-black text-[11px] text-sky-950 flex items-center gap-1">
               <span id="lbl-area-collapse-arrow">▼</span>
-              <span>📐 오토 에어리어</span>
+              <span>📐 구역 조명 자동 배치</span>
             </button>
             <div class="flex items-center gap-1">
               <button onclick="setAreaGridMode('3x3')" id="btn-grid-3x3" class="paper-btn px-1.5 py-0.5 rounded text-[9.5px] font-black bg-white">3×3</button>
@@ -427,7 +427,7 @@
             <!-- Area Beam Circle Size (Pool Diameter) Presets & Live Slider -->
             <div class="p-2 rounded-xl bg-white border border-sky-400 space-y-1.5">
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-black text-sky-950">⭕ 에어리어 원 크기 조절</span>
+                <span class="text-[10px] font-black text-sky-950">⭕ 구역 조명 크기</span>
                 <div class="flex items-center gap-1 text-[9px]">
                   <button onclick="setAreaSizePreset(0.75)" id="area-preset-0.75" class="area-preset-btn paper-btn px-1.5 py-0.5 rounded font-black bg-white" title="좁고 독립된 핀 풀(Pool)">🎯 타이트</button>
                   <button onclick="setAreaSizePreset(1.0)" id="area-preset-1" class="area-preset-btn active paper-btn px-1.5 py-0.5 rounded font-black" title="구역 규격에 딱 맞는 표준 크기">📐 표준</button>
@@ -478,7 +478,7 @@
         <!-- Quick Look Library Strip (v11.0 Phase 2) -->
         <div class="p-2 rounded-2xl bg-purple-50/90 border-2 border-stone-800 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="font-black text-[10.5px] text-purple-950">🎨 원클릭 룩 팔레트 (Quick Looks)</span>
+            <span class="font-black text-[10.5px] text-purple-950">🎨 조명 상태 저장·불러오기</span>
             <button onclick="saveCurrentAsQuickLook()" class="paper-btn px-2 py-0.5 rounded-lg bg-purple-200 font-black text-[9.5px]">
               ➕ 현재 룩 저장
             </button>
@@ -490,7 +490,7 @@
         <div class="p-2.5 rounded-2xl bg-[#f7f3e8] border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
           <!-- Top Console Toolbar -->
           <div class="flex items-center justify-between gap-1 flex-wrap">
-            <span class="font-black text-stone-900 text-[11.5px]">🎛️ 채널 · 그룹 콘솔</span>
+            <span class="font-black text-stone-900 text-[11.5px]">🎛️ 조명 목록</span>
             <div class="flex items-center gap-1 flex-wrap">
               <button onclick="addNewFixture()" class="paper-btn px-2 py-1 rounded-lg bg-amber-300 font-black text-[10px]">
                 ➕ 조명기
@@ -653,7 +653,7 @@
           <!-- Step A: Fixture Type (3 Conventional + 3 Moving) -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[10.5px] font-black text-stone-700">① 기종 선택 (일반기 · 무빙기)</span>
+              <span class="text-[10.5px] font-black text-stone-700">① 조명 종류</span>
               <button onclick="switchLightSubTab('advanced')" class="text-[9.5px] font-black text-indigo-800 hover:underline">🚀 팔로우·LED바·심화 ➔</button>
             </div>
             <div class="grid grid-cols-3 gap-1">
@@ -766,10 +766,10 @@
           <!-- Step B: Batten & Side Boom Coordinate Plot + Extensible Rigging Builder -->
           <div class="p-2.5 rounded-xl bg-emerald-50/90 border-2 border-stone-800 space-y-2">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-black text-stone-900">📍 바텐 · 사이드 붐대 좌표</span>
+              <span class="text-[11px] font-black text-stone-900">📍 조명 거는 자리</span>
               <div class="flex items-center gap-1">
                 <button onclick="toggleRiggingBuilder()" id="btn-toggle-rig-builder" class="paper-btn px-2 py-0.5 rounded bg-emerald-300 text-stone-900 font-black text-[10px]">
-                  ➕ 바텐·좌표 추가
+                  ➕ 걸 자리 추가
                 </button>
                 <span id="val-fix-coord" class="px-1.5 py-0.5 rounded bg-amber-300 border border-stone-900 font-mono-tech font-black text-[10.5px]">📍 B1-L2</span>
               </div>
@@ -888,7 +888,7 @@
               <button onclick="setFixtureTarget('free')" id="target-btn-free" class="target-btn paper-btn py-1 rounded-lg font-extrabold text-[10.5px]">✋ 자유</button>
             </div>
             <div class="flex items-center gap-2 mt-1.5">
-              <span class="text-[10.5px] font-black text-stone-700 shrink-0">⭕ 빔 지름</span>
+              <span class="text-[10.5px] font-black text-stone-700 shrink-0">⭕ 빛 크기</span>
               <input id="slider-fix-spread" type="range" min="0.8" max="5.4" step="0.1" value="2.4" oninput="updateSelectedFixtureFromUI()" />
               <span id="val-fix-spread" class="font-mono-tech font-bold text-amber-900 text-[10.5px] w-10 text-right">2.4m</span>
             </div>
@@ -962,7 +962,7 @@
           <!-- Step E: Standard Rosco/Lee Gel Swatches & Dimmer Intensity -->
           <div class="space-y-1.5 pt-0.5">
             <div class="flex items-center justify-between text-[10px] font-black text-stone-700">
-              <span>🎨 표준 젤 필터 (Rosco / Lee)</span>
+              <span>🎨 색 (젤 필터)</span>
               <span id="lbl-gel-code" class="font-mono-tech text-stone-600">R02 앰버 (3200K)</span>
             </div>
             <div class="flex items-center justify-between gap-1.5">
@@ -977,7 +977,7 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="text-[10.5px] font-bold text-stone-700 shrink-0">디머 밝기</span>
+              <span class="text-[10.5px] font-bold text-stone-700 shrink-0">밝기</span>
               <input id="slider-fix-intensity" type="range" min="10" max="100" step="5" value="95" oninput="updateSelectedFixtureFromUI()" />
               <span id="val-fix-intensity" class="font-mono-tech font-bold text-stone-900 text-[10.5px] w-8 text-right">95%</span>
             </div>
@@ -992,7 +992,7 @@
         <!-- 1. 2D Light Plot, Lux Heatmap & Magic Sheet -->
         <div class="p-2.5 rounded-2xl bg-emerald-50/95 border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
           <div class="flex items-center justify-between">
-            <span class="font-black text-[11px] text-emerald-950">📐 2D 조명 플롯 · 조도 히트맵 · 매직시트</span>
+            <span class="font-black text-[11px] text-emerald-950">📐 배치도 · 밝기 지도 · 인쇄표</span>
             <span class="px-1.5 py-0.5 rounded bg-emerald-200 border border-stone-800 font-mono-tech text-[9px] font-black">도면·검증</span>
           </div>
           <div class="grid grid-cols-3 gap-1 text-[10px]">
@@ -1008,7 +1008,7 @@
         <!-- 2. Submasters 4-Slot Fader Strip -->
         <div class="p-2.5 rounded-2xl bg-indigo-50/90 border-2 border-stone-900 space-y-1.5 shadow-[2px_2px_0px_#231f20]">
           <div class="flex items-center justify-between">
-            <span class="font-black text-[11px] text-indigo-950">🎚️ 서브마스터 콘솔 (Submasters 1~4)</span>
+            <span class="font-black text-[11px] text-indigo-950">🎚️ 묶음 페이더 (서브마스터)</span>
             <span class="text-[9px] font-bold text-indigo-800">씬 기억 후 실시간 믹싱</span>
           </div>
           <div id="submasters-grid" class="grid grid-cols-4 gap-1.5"></div>
@@ -1017,7 +1017,7 @@
         <!-- 3. Group Sequencer (Group Chase) -->
         <div class="p-2.5 rounded-2xl bg-purple-50/90 border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
           <div class="flex items-center justify-between">
-            <span class="font-black text-[11px] text-purple-950">🎹 그룹 시퀀서 (Group Chase & 파도타기)</span>
+            <span class="font-black text-[11px] text-purple-950">🎹 순서대로 깜빡이기 (체이스)</span>
             <span class="text-[9px] font-bold text-purple-800">그룹별 자동 체이스</span>
           </div>
           <div id="advanced-group-chase-list" class="space-y-1.5"></div>
@@ -1026,7 +1026,7 @@
         <!-- 4. Special Fixtures (Follow Spot & 6-Cell LED Bar) & Optical Frost Filter -->
         <div class="p-2.5 rounded-2xl bg-amber-50/95 border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
           <div class="flex items-center justify-between">
-            <span class="font-black text-[11px] text-amber-950">🌟 특수 기종 (팔로우 스팟 · 6셀 LED바) & 필터</span>
+            <span class="font-black text-[11px] text-amber-950">🌟 특수 조명 (팔로우 스팟 · LED 바)</span>
             <span id="lbl-adv-selected-ch" class="font-mono-tech text-[9.5px] font-black text-stone-700">Ch.1</span>
           </div>
           <div class="grid grid-cols-2 gap-1.5">
@@ -1086,7 +1086,7 @@
         <!-- 5. Practical Lights (Self-Illuminating Stage Props) -->
         <div class="p-2.5 rounded-2xl bg-rose-50/90 border-2 border-stone-900 space-y-1.5 shadow-[2px_2px_0px_#231f20]">
           <div class="flex items-center justify-between">
-            <span class="font-black text-[11px] text-rose-950">🏮 무대 실물 조명 (Practical Lights)</span>
+            <span class="font-black text-[11px] text-rose-950">🏮 무대 위 실물 조명</span>
             <span class="text-[9px] font-bold text-rose-900">무대 위 드래그 이동</span>
           </div>
           <div class="grid grid-cols-1 gap-1 text-[10px]">
@@ -1273,7 +1273,7 @@
       <!-- Extra Stage Pawns (unlimited, stageState.extraPawns) -->
       <div class="p-3 rounded-2xl bg-[#f7f3e8] border-2 border-stone-800 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <div class="font-black text-stone-800 text-xs">👥 주변 인물 추가 & 원근 효과 <span id="lbl-extra-pawn-count" class="px-1 rounded bg-white border border-stone-800 font-black">0명</span></div>
+          <div class="font-black text-stone-800 text-xs">👥 인물 더 세우기 <span id="lbl-extra-pawn-count" class="px-1 rounded bg-white border border-stone-800 font-black">0명</span></div>
           <button onclick="addExtraPawn()" class="paper-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-200 shrink-0">➕ 무대 인물 추가</button>
         </div>
         <div id="extra-pawns-list" class="space-y-2"></div>
@@ -1297,7 +1297,7 @@
       <!-- Stage Dimensions & Theatre Scale Builder -->
       <div class="p-3 rounded-2xl bg-emerald-50/90 border-2 border-stone-900 space-y-2.5 shadow-[2px_2px_0px_#231f20]">
         <div class="flex items-center justify-between">
-          <span class="font-black text-emerald-950 text-xs">🏛️ 프로시니엄 무대 규격 (가로폭 × 깊이)</span>
+          <span class="font-black text-emerald-950 text-xs">🏛️ 무대 크기</span>
           <span id="val-stage-area-badge" class="px-1.5 py-0.5 rounded bg-emerald-300 border border-stone-900 font-mono-tech font-black text-[10px]">구역당 2.7×2.2m</span>
         </div>
         <div class="grid grid-cols-3 gap-1.5 text-[10px]">
@@ -1335,7 +1335,7 @@
       <!-- Practical Lights -->
       <div class="p-3 rounded-2xl bg-amber-100/90 border-2 border-stone-900 space-y-2 shadow-[2px_2px_0px_#231f20]">
         <div class="flex items-center justify-between">
-          <span class="font-black text-amber-950 text-xs">🏮 무대 실물 조명 (Practical Lights)</span>
+          <span class="font-black text-amber-950 text-xs">🏮 무대 위 실물 조명</span>
           <span class="text-[9.5px] font-bold text-amber-900">암전 속 자체 발광 광원</span>
         </div>
         <div class="grid grid-cols-1 gap-1.5">
@@ -1369,7 +1369,7 @@
       <!-- Backdrop Presets -->
       <div class="p-3 rounded-2xl bg-amber-50/70 border-2 border-stone-800 space-y-2 shadow-[2px_2px_0px_#231f20]">
         <div class="font-black text-stone-900 text-xs flex justify-between items-center">
-          <span>🎨 무대 뒷배경 막 선택</span>
+          <span>🎨 뒷배경 막</span>
           <button onclick="document.getElementById('file-bg-upload').click()" class="paper-btn px-2.5 py-1 rounded-lg bg-amber-300 font-black text-[10.5px]">
             📁 내 그림 넣기
           </button>
@@ -1389,7 +1389,7 @@
 
       <!-- Stage Props -->
       <div class="p-3 rounded-2xl bg-[#f7f3e8] border-2 border-stone-800 space-y-2">
-        <div class="font-black text-stone-900 text-xs">🪑 무대 소품 꺼내기 (마우스로 이동)</div>
+        <div class="font-black text-stone-900 text-xs">🪑 기본 소품 놓기 (끌어서 이동)</div>
         <div class="grid grid-cols-2 gap-1.5">
           <label class="p-2 rounded-xl bg-white border-2 border-stone-800 flex items-center justify-between cursor-pointer">
             <span class="font-bold text-stone-800">🚪 여닫이 문틀</span>
@@ -1427,7 +1427,7 @@
     <!-- ======================================================================= -->
     <div id="tab-slides" class="p-3.5 overflow-y-auto flex-1 space-y-3 text-xs hidden">
       <div class="p-3 rounded-2xl bg-amber-50/70 border-2 border-stone-800 space-y-2">
-        <div class="font-black text-stone-900">📝 하단 1줄 대사 · 연출 노트 & 페이드 큐</div>
+        <div class="font-black text-stone-900">📝 대사 · 메모 · 전환 시간</div>
         <div class="grid grid-cols-12 gap-1.5">
           <div class="col-span-8">
             <label class="text-[10.5px] text-stone-700 font-bold">슬라이드 제목</label>
@@ -1462,8 +1462,8 @@
 
       <div class="p-3 rounded-2xl bg-[#f7f3e8] border-2 border-stone-800 space-y-2">
         <div class="flex justify-between items-center">
-          <span class="font-black text-stone-900">🎬 PPT 슬라이드 목록 (<span id="deck-total-label">총 10장</span>)</span>
-          <button onclick="resetToDefaultDeck()" class="text-[10.5px] text-rose-700 hover:underline font-black">🔄 교보재 초기화</button>
+          <span class="font-black text-stone-900">🎬 장표 목록 (<span id="deck-total-label">총 10장</span>)</span>
+          <button onclick="resetToDefaultDeck()" class="text-[10.5px] text-rose-700 hover:underline font-black" title="지금 장표를 모두 지우고 기본 교보재 10장으로">기본 장표로 되돌리기</button>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
           <button onclick="addNewSlide()" class="paper-btn py-1 rounded-xl bg-emerald-200 font-black">➕ 새 장표</button>
@@ -1471,11 +1471,11 @@
           <button onclick="deleteCurrentSlide()" class="paper-btn py-1 rounded-xl bg-rose-200 font-black">🗑️ 삭제</button>
         </div>
         <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-          <button onclick="exportCueSheetJSON()" class="paper-btn py-1 rounded-xl bg-sky-100 font-black text-[11px]">💾 큐시트 저장(.json)</button>
-          <button onclick="document.getElementById('file-json-import').click()" class="paper-btn py-1 rounded-xl bg-white font-black text-[11px]">📂 큐시트 불러오기</button>
+          <button onclick="exportCueSheetJSON()" class="paper-btn py-1 rounded-xl bg-sky-100 font-black text-[11px]" title="모든 장표와 인물·소품을 .json 파일 하나로 내려받기">파일로 저장</button>
+          <button onclick="document.getElementById('file-json-import').click()" class="paper-btn py-1 rounded-xl bg-white font-black text-[11px]" title="저장해 둔 .json 파일 열기">파일 열기</button>
           <input id="file-json-import" type="file" accept=".json" class="hidden" onchange="importCueSheetJSON(event)" />
-          <button onclick="saveProjectToFolder()" class="paper-btn py-1 rounded-xl bg-emerald-100 font-black text-[11px]" title="projects/ 폴더에 이름을 붙여 저장 (너먼연_실행.bat으로 연 경우)">💾 프로젝트 폴더 저장</button>
-          <button onclick="openProjectFromFolder()" class="paper-btn py-1 rounded-xl bg-white font-black text-[11px]" title="projects/ 폴더의 프로젝트·자동저장 열기">📂 프로젝트 폴더 열기</button>
+          <button onclick="saveProjectToFolder()" class="paper-btn py-1 rounded-xl bg-emerald-100 font-black text-[11px]" title="projects/ 폴더에 이름을 붙여 저장 (너먼연_실행.bat으로 연 경우)">폴더에 저장</button>
+          <button onclick="openProjectFromFolder()" class="paper-btn py-1 rounded-xl bg-white font-black text-[11px]" title="projects/ 폴더의 프로젝트·자동저장 열기">폴더에서 열기</button>
         </div>
         <div id="slide-list-container" class="space-y-1 max-h-36 overflow-y-auto pr-1"></div>
       </div>
