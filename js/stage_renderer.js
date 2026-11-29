@@ -1475,17 +1475,17 @@
         return `
           <tr class="border-b border-stone-300 ${fix.on && !fix.muted ? 'bg-white' : 'bg-stone-100 text-stone-400'}">
             <td class="py-1.5 px-2 font-mono-tech font-black text-center">${idx + 1}</td>
-            <td class="py-1.5 px-2 font-black">${fix.name || `Ch.${idx + 1}`}</td>
+            <td class="py-1.5 px-2 font-black">${escHtml(fix.name || `Ch.${idx + 1}`)}</td>
             <td class="py-1.5 px-2 font-bold">${typeNames[fix.type] || fix.type}</td>
             <td class="py-1.5 px-2 font-mono-tech font-black text-emerald-900">${coord}</td>
             <td class="py-1.5 px-2">
               <span class="inline-flex items-center gap-1 font-mono-tech font-bold">
                 <span class="w-3 h-3 rounded-full border border-stone-900 inline-block" style="background:${fix.color || '#fde68a'}"></span>
-                ${fix.gelLabel || fix.color || 'R02'}
+                ${escHtml(fix.gelLabel || fix.color || 'R02')}
               </span>
             </td>
             <td class="py-1.5 px-2 font-mono-tech font-black text-right">${fix.on && !fix.muted ? `${fix.intensity ?? 90}%` : 'OFF'}</td>
-            <td class="py-1.5 px-2 font-bold">${grp ? grp.name.split('.')[0] : '-'}</td>
+            <td class="py-1.5 px-2 font-bold">${grp ? escHtml(grp.name.split('.')[0]) : '-'}</td>
             <td class="py-1.5 px-2 text-[10px] font-bold text-stone-700">${fix.areaCode ? `구역 ${fix.areaCode}` : targ.label} ${extra.length ? `(${extra.join(', ')})` : ''}</td>
           </tr>
         `;
@@ -2765,7 +2765,7 @@
 
           fixtureUnitsHTML += `
             <g class="draggable-fixture" data-fix-idx="${idx}" transform="translate(${iconSrcX.toFixed(1)}, ${iconSrcY.toFixed(1)}) scale(${fScale.toFixed(2)})" opacity="${isActive ? '1' : '0.45'}">
-              <title>클릭: 상세 설정 열기 · 드래그: 바텐 좌표 이동 (${fix.name || `Ch.${idx + 1}`} · ${src.coordCode})</title>
+              <title>클릭: 상세 설정 열기 · 드래그: 바텐 좌표 이동 (${escHtml(fix.name || `Ch.${idx + 1}`)} · ${src.coordCode})</title>
               <circle cx="0" cy="4" r="30" fill="transparent" />
               ${src.mountType === 'batten' ? `<rect x="-6" y="-16" width="12" height="10" rx="2" fill="#78716c" stroke="#231f20" stroke-width="1.8" />` : ''}
               ${src.mountType === 'side' ? `<rect x="${src.worldX < 0 ? '-18' : '4'}" y="-4" width="14" height="8" rx="2" fill="#78716c" stroke="#231f20" stroke-width="1.8" />` : ''}
@@ -2790,7 +2790,7 @@
                 `}
               </g>
               ${isCaptureCleanView() ? '' : `<rect x="-46" y="-29" width="92" height="16" rx="4" fill="${isSelectedFix ? '#fde047' : '#fffdf9'}" stroke="#231f20" stroke-width="1.6" />
-              <text x="0" y="-18" fill="#18181b" font-size="8.6" font-weight="900" text-anchor="middle">${(fix.name || `Ch.${idx + 1}`).slice(0, 11)}</text>`}
+              <text x="0" y="-18" fill="#18181b" font-size="8.6" font-weight="900" text-anchor="middle">${escHtml((fix.name || `Ch.${idx + 1}`).slice(0, 11))}</text>`}
             </g>
           `;
 
@@ -2990,7 +2990,7 @@
                 stroke="${col}" stroke-width="${isSelected ? '2.4' : '1.4'}" stroke-dasharray="7 6" opacity="${isSelected ? '0.85' : '0.42'}" />
               <g transform="translate(${midX.toFixed(1)}, ${midY.toFixed(1)})">
                 <rect x="-64" y="-11" width="128" height="19" rx="6" fill="#18181b" stroke="${col}" stroke-width="1.5" opacity="0.88" />
-                <text x="0" y="2" fill="${col}" font-size="9.5" font-weight="900" text-anchor="middle">${fix.name || `Ch.${idx + 1}`} [${src.coordCode}]</text>
+                <text x="0" y="2" fill="${col}" font-size="9.5" font-weight="900" text-anchor="middle">${escHtml(fix.name || `Ch.${idx + 1}`)} [${src.coordCode}]</text>
               </g>
             `;
           }
@@ -3518,7 +3518,7 @@
           if (activeList.length === 0) {
             miniSummary.innerHTML = `🌑 켜진 조명이 없습니다.`;
           } else {
-            const preview = activeList.slice(0, 3).map((f, i) => `<b>${(f.name || `Ch.${i + 1}`).slice(0, 8)}</b>`).join(' · ');
+            const preview = activeList.slice(0, 3).map((f, i) => `<b>${escHtml((f.name || `Ch.${i + 1}`).slice(0, 8))}</b>`).join(' · ');
             const extra = activeList.length > 3 ? ` 외 ${activeList.length - 3}대` : '';
             miniSummary.innerHTML = `💡 활성 ${activeList.length}대: ${preview}${extra}`;
           }

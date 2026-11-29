@@ -20,6 +20,7 @@ Copy-Item "versions\v1_정리완료_2026-11-23\*" -Destination . -Recurse -Force
 - 폰 저장소를 IndexedDB로 (약 5MB 한도 → 기기 여유 공간만큼, 기존 저장 내용은 자동 이관). PC 로컬 서버 모드는 그대로
 - 홈 화면 앱(PWA): `manifest.json`·`sw.js`·`icons/` — 크롬 "앱 설치" / Safari "홈 화면에 추가"로 전체화면 실행, 한 번 연 뒤엔 오프라인 캐시
 - 폰 주소: https://range0404-svg.github.io/too-far-stage/ (GitHub 공개 저장소 range0404-svg/too-far-stage)
+- 보강(2026-11-29): 사용자 텍스트 이스케이프 `escHtml()`(불러온 프로젝트의 장표 제목 등으로 코드 실행되던 문제 차단), 장표 삭제·교보재 초기화 확인창, 매직시트 바깥 클릭 닫기, 알림 느낌표 정리, `HANDOFF.md`
 - 수정 파일: `server/local_server.ps1`, `js/slides_input.js`, `js/state_rigging.js`, `style.css`, `index.html`(메타·버튼 2개), `CLAUDE.md`
 
 ## v12 — 조명·인물 복사/붙여넣기 · 2026-11-26 · `versions/v12_조명인물복붙_2026-11-26`

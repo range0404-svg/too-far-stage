@@ -444,6 +444,11 @@
       }, 2200);
     }
 
+    // Text the user typed or a loaded project carried (names, titles) → safe inside HTML / SVG markup and attributes
+    function escHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
     function formatHighlightedScript(text, style = 'yellow') {
       const safe = (text || '')
         .replace(/&/g, '&amp;')
@@ -1150,7 +1155,7 @@
         LOCAL_FS.bootDeck = lsDeck;
       }
 
-      if (migratedAssets || migratedDeck) showToast('✅ 기존 캐릭터·장표를 내 PC 폴더(assets/, projects/)로 안전하게 이관했습니다!');
+      if (migratedAssets || migratedDeck) showToast('✅ 기존 캐릭터·장표를 내 PC 폴더(assets/, projects/)로 안전하게 이관했습니다.');
       return true;
     }
 
@@ -1489,11 +1494,11 @@
       const allLooks = [...BUILTIN_QUICK_LOOKS, ...customLooks];
       container.innerHTML = allLooks.map(lk => {
         if (lk.builtin) {
-          return `<button onclick="applyQuickLook('${lk.id}')" class="paper-btn px-2 py-0.5 rounded-lg bg-white font-black">${lk.name}</button>`;
+          return `<button onclick="applyQuickLook('${lk.id}')" class="paper-btn px-2 py-0.5 rounded-lg bg-white font-black">${escHtml(lk.name)}</button>`;
         }
         return `
           <span class="inline-flex items-center rounded-lg border-2 border-stone-800 bg-purple-100 overflow-hidden shadow-[1.5px_1.5px_0px_#231f20]">
-            <button onclick="applyQuickLook('${lk.id}')" class="px-2 py-0.5 font-black text-purple-950 hover:bg-purple-200">${lk.name}</button>
+            <button onclick="applyQuickLook('${lk.id}')" class="px-2 py-0.5 font-black text-purple-950 hover:bg-purple-200">${escHtml(lk.name)}</button>
             <button onclick="deleteCustomQuickLook('${lk.id}')" class="px-1 py-0.5 text-rose-700 font-black hover:bg-rose-200" title="저장된 룩 삭제">✕</button>
           </span>
         `;
@@ -1519,7 +1524,7 @@
       customLooks.push(lookObj);
       saveCustomQuickLooks(customLooks);
       renderQuickLooksStrip();
-      showToast(`⭐ 현재 조명 세팅이 [${lookObj.name}]에 저장되었습니다!`);
+      showToast(`⭐ 현재 조명 세팅이 [${lookObj.name}]에 저장되었습니다.`);
     }
 
     function deleteCustomQuickLook(id) {

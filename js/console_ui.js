@@ -10,7 +10,7 @@
         return `
           <div class="p-1.5 rounded-xl bg-white border border-stone-800 space-y-1 text-center">
             <div class="flex items-center justify-between gap-0.5">
-              <span class="font-black text-[9.5px] text-indigo-950">${sub.name}</span>
+              <span class="font-black text-[9.5px] text-indigo-950">${escHtml(sub.name)}</span>
               <span class="font-mono-tech font-bold text-[9px] text-stone-700">${sub.level || 0}%</span>
             </div>
             <input type="range" min="0" max="100" step="5" value="${sub.level || 0}" oninput="onSubmasterFaderChange(${sIdx}, this.value)" />
@@ -39,7 +39,7 @@
       sub.level = 100;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`💾 [${sub.name}]에 활성 ${Object.keys(map).length}채널 룩을 기억시켰습니다!`);
+      showToast(`💾 [${sub.name}]에 활성 ${Object.keys(map).length}채널 룩을 기억시켰습니다.`);
     }
 
     function onSubmasterFaderChange(sIdx, val) {
@@ -91,7 +91,7 @@
         return `
           <div class="p-2 rounded-xl bg-white border border-stone-800 space-y-1">
             <div class="flex items-center justify-between gap-1">
-              <span class="font-black text-[10px] text-stone-900 truncate">${grp.name} (${memberCount}ch)</span>
+              <span class="font-black text-[10px] text-stone-900 truncate">${escHtml(grp.name)} (${memberCount}ch)</span>
               <select onchange="setGroupChaseMode('${grp.id}', this.value)"
                 class="px-1.5 py-0.5 rounded border border-stone-800 font-black text-[9.5px] ${cMode !== 'none' ? 'bg-indigo-600 text-white' : 'bg-stone-100 text-stone-900'}">
                 <option value="none" ${cMode === 'none' ? 'selected' : ''}>⏹️ 정지</option>
@@ -463,7 +463,7 @@
       });
       if (fx !== 'none' && cnt > 0 && (stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`💓 선택된 ${cnt}개 채널에 FX [${FX_LABELS[fx] || fx}] 일괄 적용!`);
+      showToast(`💓 선택된 ${cnt}개 채널에 FX [${FX_LABELS[fx] || fx}] 일괄 적용.`);
     }
 
     function mirrorCoordHorizontally(coordStr) {
@@ -501,7 +501,7 @@
       stageState.lights.push(clone);
       selectedLightIdx = stageState.lights.length - 1;
       commitStageChanges();
-      showToast(mirrorLR ? `🪞 좌우 대칭 바텐 [${clone.coord}]에 복제되었습니다!` : `📋 [${clone.name}] 복제 완료!`);
+      showToast(mirrorLR ? `🪞 좌우 대칭 바텐 [${clone.coord}]에 복제되었습니다.` : `📋 [${clone.name}] 복제 완료.`);
     }
 
     function copySelectedFixtureLook() {
@@ -557,7 +557,7 @@
       playTriggerSound('click');
       applyCopiedLookToFixture(dst);
       commitStageChanges();
-      showToast(`📥 [${dst.name}]에 복사한 조명 룩을 적용했습니다!`);
+      showToast(`📥 [${dst.name}]에 복사한 조명 룩을 적용했습니다.`);
     }
 
     function batchPasteLookToSelected() {
@@ -571,7 +571,7 @@
         }
       });
       commitStageChanges();
-      showToast(`🎨 선택된 ${cnt}개 채널에 복사한 조명 룩을 일괄 적용했습니다!`);
+      showToast(`🎨 선택된 ${cnt}개 채널에 복사한 조명 룩을 일괄 적용했습니다.`);
     }
 
     function setAreaGridMode(mode) {
@@ -1103,7 +1103,7 @@
       soloLightId = null;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`📐 [${zone.label} · ${zone.code}] 구역만 추가 패치 및 점등 완료!`);
+      showToast(`📐 [${zone.label} · ${zone.code}] 구역만 추가 패치 및 점등 완료.`);
     }
 
     function generateAllAreasPlot() {
@@ -1129,7 +1129,7 @@
       commitStageChanges();
       const dims = getStageHalfDims(stageState);
       const modeLabel = getActiveAreaGridMode(stageState).toUpperCase();
-      showToast(`✨ ${dims.width}×${dims.depth}m ${modeLabel}(${zones.length * 3}ch) 패치 완료 · 배우 구역(${[...occupied].join(', ')}) 자동 점등!`);
+      showToast(`✨ ${dims.width}×${dims.depth}m ${modeLabel}(${zones.length * 3}ch) 패치 완료 · 배우 구역(${[...occupied].join(', ')}) 자동 점등.`);
     }
 
     function recalculateExistingAreasToCurrentRigging(silent = false) {
@@ -1155,7 +1155,7 @@
 
       if (updatedCount > 0 && !silent) {
         commitStageChanges();
-        showToast(`📐 무대·배관 비율에 맞춰 에어리어 ${updatedCount}채널이 자동 연동되었습니다!`);
+        showToast(`📐 무대·배관 비율에 맞춰 에어리어 ${updatedCount}채널이 자동 연동되었습니다.`);
       }
       return updatedCount;
     }
@@ -1377,7 +1377,7 @@
       playTriggerSound('click');
       commitStageChanges();
       renderRiggingBuilderUI();
-      showToast(`➕ 좌·우 사이드 날개 [SL${key}/SR${key}] 추가 완료!`);
+      showToast(`➕ 좌·우 사이드 날개 [SL${key}/SR${key}] 추가 완료.`);
     }
 
     function removeCustomSideWing(key) {
@@ -1481,7 +1481,7 @@
       fix.muted = false;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`🎯 [${targ.label}] 동일선 정측면 아이레벨 [${code}] 설치 완료!`);
+      showToast(`🎯 [${targ.label}] 동일선 정측면 아이레벨 [${code}] 설치 완료.`);
     }
 
     function renderBattenCoordinateGrid(fix) {
@@ -1511,7 +1511,7 @@
         }).join('');
         return `
           <div class="grid gap-0.5 items-center" style="grid-template-columns: 3.6rem repeat(${colCount}, minmax(0, 1fr));">
-            <span class="text-[9px] font-black text-stone-700 truncate">${row.label}</span>
+            <span class="text-[9px] font-black text-stone-700 truncate">${escHtml(row.label)}</span>
             ${colsHTML}
           </div>
         `;
@@ -1563,7 +1563,7 @@
       const curFix = stageState.lights[selectedLightIdx];
       if (grpSelect && curFix) {
         grpSelect.innerHTML = `<option value="">미분류</option>` + groups.map(g =>
-          `<option value="${g.id}" ${curFix.groupId === g.id ? 'selected' : ''}>${g.name}</option>`
+          `<option value="${g.id}" ${curFix.groupId === g.id ? 'selected' : ''}>${escHtml(g.name)}</option>`
         ).join('');
       }
 
@@ -1571,14 +1571,14 @@
       if (jumpSel) {
         jumpSel.innerHTML = stageState.lights.map((f, idx) => {
           const coord = f.coord || computeFixture3DStageSource(f, stageState).coordCode;
-          return `<option value="${idx}" ${idx === selectedLightIdx ? 'selected' : ''}>${f.name || `Ch.${idx + 1}`} [${coord}] · ${f.on ? `${f.intensity ?? 90}%` : 'OFF'}</option>`;
+          return `<option value="${idx}" ${idx === selectedLightIdx ? 'selected' : ''}>${escHtml(f.name || `Ch.${idx + 1}`)} [${coord}] · ${f.on ? `${f.intensity ?? 90}%` : 'OFF'}</option>`;
         }).join('');
       }
 
       const batchMoveSel = document.getElementById('select-batch-move-group');
       if (batchMoveSel) {
         batchMoveSel.innerHTML = `<option value="">📁 그룹이동...</option><option value="__UNGROUPED__">📂 미분류로</option>` +
-          groups.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+          groups.map(g => `<option value="${g.id}">${escHtml(g.name)}</option>`).join('');
       }
 
       const filteredItems = getFilteredFixturesList();
@@ -1615,7 +1615,7 @@
               <input type="checkbox" ${isChecked ? 'checked' : ''} onclick="toggleFixtureSelection('${fix.id}', ${idx}, event)"
                 class="w-3.5 h-3.5 accent-amber-600 rounded shrink-0 cursor-pointer" title="체크하여 일괄 삭제·편집 (Shift+클릭 범위선택)" />
               <span class="w-3 h-3 rounded-full border border-stone-900 shrink-0" style="background:${swatchBg}"></span>
-              <span class="font-black text-[10.5px] truncate">${fix.name || `Ch.${idx + 1}`}</span>
+              <span class="font-black text-[10.5px] truncate">${escHtml(fix.name || `Ch.${idx + 1}`)}</span>
               <span class="px-1 py-0.2 rounded bg-emerald-100 border border-stone-700 text-[9px] font-mono-tech font-bold text-stone-800 shrink-0">${coordLabel}</span>
               <span class="font-mono-tech text-[9px] font-bold text-stone-600 shrink-0">${fix.on ? `${fix.intensity ?? 90}%` : 'OFF'}</span>
             </div>
@@ -1645,14 +1645,14 @@
 
         return `
           <div onclick="selectFixture(${idx})" ondblclick="openFixtureInspector(${idx})"
-            title="${fix.name || `Ch.${idx + 1}`} [${coordLabel}] · 더블클릭 상세설정"
+            title="${escHtml(fix.name || `Ch.${idx + 1}`)} [${coordLabel}] · 더블클릭 상세설정"
             class="rounded-lg border-2 ${isSel ? 'border-amber-500 ring-2 ring-amber-400' : isChecked ? 'border-rose-600 bg-amber-100' : 'border-stone-800 bg-white'} overflow-hidden cursor-pointer flex flex-col justify-between p-1 text-center transition ${isOff ? 'opacity-50' : ''}">
             <div class="flex items-center justify-between gap-0.5">
               <input type="checkbox" ${isChecked ? 'checked' : ''} onclick="toggleFixtureSelection('${fix.id}', ${idx}, event)"
                 class="w-3 h-3 accent-amber-600 cursor-pointer" />
               <span class="w-2.5 h-2.5 rounded-full border border-stone-900" style="background:${fix.color || '#fde68a'}"></span>
             </div>
-            <div class="font-mono-tech font-black text-[9.5px] text-stone-950 leading-tight mt-0.5 truncate">${shortName}</div>
+            <div class="font-mono-tech font-black text-[9.5px] text-stone-950 leading-tight mt-0.5 truncate">${escHtml(shortName)}</div>
             <div class="text-[8px] font-bold text-stone-600 truncate leading-tight">${subTag}</div>
             <div class="mt-0.5 px-0.5 rounded bg-stone-900 text-white font-mono-tech font-bold text-[8.5px]">${fix.on ? `${fix.intensity ?? 90}%` : 'OFF'}</div>
           </div>
@@ -1692,7 +1692,7 @@
                   <button onclick="toggleGroupCollapse('${grp.id}')" class="px-1 py-0.5 rounded bg-white/80 border border-stone-700 text-[9px] font-black shrink-0" title="그룹 접기/펼치기">
                     ${isCollapsed ? '▶' : '▼'}
                   </button>
-                  <input type="text" value="${grp.name.replace(/"/g, '&quot;')}" onchange="renameConsoleGroupById('${grp.id}', this.value)"
+                  <input type="text" value="${escHtml(grp.name)}" onchange="renameConsoleGroupById('${grp.id}', this.value)"
                     title="그룹 이름 클릭해서 수정"
                     class="w-full px-1.5 py-0.5 rounded bg-white/90 hover:bg-white border border-stone-700 font-black text-[10px] text-stone-900 truncate" />
                   <span class="px-1.5 py-0.5 rounded bg-stone-900 text-white font-mono-tech text-[9px] font-bold shrink-0">${members.length}ch</span>
@@ -2175,7 +2175,7 @@
       selectedLightIdx = stageState.lights.length - 1;
       if ((stageState.ambient ?? 100) >= 80) stageState.ambient = 14;
       commitStageChanges();
-      showToast(`➕ [Ch.${nextNum} 일반기] 추가 완료!`);
+      showToast(`➕ [Ch.${nextNum} 일반기] 추가 완료.`);
     }
 
     function removeFixture(idx) {

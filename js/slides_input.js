@@ -845,13 +845,13 @@
         const active = idx === currentSlideIdx;
         const btn = document.createElement('button');
         btn.className = `slide-pill paper-btn px-2 py-0.5 rounded-xl text-[11px] font-extrabold shrink-0 ${active ? 'active' : ''}`;
-        btn.innerHTML = `#${idx + 1} <span class="font-bold text-[10px] hidden md:inline">${sl.title}</span>`;
+        btn.innerHTML = `#${idx + 1} <span class="font-bold text-[10px] hidden md:inline">${escHtml(sl.title)}</span>`;
         btn.onclick = () => goToSlide(idx, true);
         pills.appendChild(btn);
 
         const row = document.createElement('div');
         row.className = `p-1.5 rounded-xl border-2 border-stone-800 cursor-pointer text-[11px] flex justify-between items-center ${active ? 'bg-amber-300 text-stone-900 font-black shadow-[2px_2px_0px_#231f20]' : 'bg-white text-stone-700 font-bold'}`;
-        row.innerHTML = `<span class="truncate">#${idx + 1} · ${sl.title}</span><span class="font-mono-tech text-[9.5px] shrink-0">${(Number(sl.fadeTime) || 0).toFixed(1)}s</span>`;
+        row.innerHTML = `<span class="truncate">#${idx + 1} · ${escHtml(sl.title)}</span><span class="font-mono-tech text-[9.5px] shrink-0">${(Number(sl.fadeTime) || 0).toFixed(1)}s</span>`;
         row.onclick = () => goToSlide(idx, true);
         list.appendChild(row);
       });
@@ -901,11 +901,14 @@
 
     function deleteCurrentSlide() {
       if (slides.length <= 1) return;
+      const title = slides[currentSlideIdx]?.title || '';
+      if (!confirm(`${currentSlideIdx + 1}번 장표 [${title}]를 지울까요?\n지운 장표는 되돌릴 수 없습니다.`)) return;
       slides.splice(currentSlideIdx, 1);
       goToSlide(Math.max(0, currentSlideIdx - 1), true);
     }
 
     function resetToDefaultDeck() {
+      if (!confirm(`장표 ${slides.length}장을 모두 지우고 기본 교보재 10장으로 바꿀까요?\n지금 장표는 되돌릴 수 없습니다. 필요하면 먼저 JSON으로 내보내 두세요.`)) return;
       slides = getDefaultSlides();
       goToSlide(0, true);
       showToast('10대 심화 조명·매직시트·체이스 교보재 장표로 초기화되었습니다.');
@@ -1144,7 +1147,7 @@
       copy.id = 'slide-' + Date.now();
       slides.splice(currentSlideIdx + 1, 0, copy);
       goToSlide(currentSlideIdx + 1, false);
-      showToast('📋 현재 장표를 다음 컷으로 복제했습니다!');
+      showToast('📋 현재 장표를 다음 컷으로 복제했습니다.');
     }
 
     // ---- Basic editing shortcuts: copy / cut / paste / delete / save / open ----------------
