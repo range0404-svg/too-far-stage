@@ -1,16 +1,16 @@
 // sw.js — installed-app shell cache (registered only off localhost; the PC local server never uses it)
 //   app files (same origin): network first → cache fallback, so a GitHub push shows up on the next open
-//   Tailwind CDN / Google Fonts: cache first, refreshed in the background
+//   Google Fonts: cache first, refreshed in the background (Tailwind is a local file: css/tailwind.css)
 //   /api/* and anything else: browser default (never cached)
 //   Saved decks / pawns live in IndexedDB, not in this cache — bumping CACHE never deletes them.
-const CACHE = 'toofar-v14.5';
+const CACHE = 'toofar-v15';
 const SHELL = [
-  './', './index.html', './style.css', './manifest.json',
+  './', './index.html', './style.css', './css/tailwind.css', './manifest.json',
   './js/state_rigging.js', './js/optics_physics.js', './js/stage_renderer.js', './js/console_ui.js', './js/slides_input.js', './js/guide_helper.js',
   './js/vendor/three.min.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
 ];
-const CDN_HOSTS = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
