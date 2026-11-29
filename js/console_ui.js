@@ -16,8 +16,8 @@
             <input type="range" min="0" max="100" step="5" value="${sub.level || 0}" oninput="onSubmasterFaderChange(${sIdx}, this.value)" />
             <div class="grid grid-cols-2 gap-0.5 text-[8.5px]">
               <button onclick="recordSubmaster(${sIdx})" class="paper-btn py-0.5 rounded font-black ${recCount > 0 ? 'bg-amber-200' : 'bg-stone-100'}" title="현재 켜진 조명 밝기를 이 서브마스터에 기억">💾기억</button>
-              <button onmousedown="setSubmasterFlash(${sIdx}, true)" onmouseup="setSubmasterFlash(${sIdx}, false)" onmouseleave="setSubmasterFlash(${sIdx}, false)"
-                class="paper-btn py-0.5 rounded font-black bg-indigo-100 active:bg-amber-300" title="누르는 동안 100% 플래시 점등">⚡Flash</button>
+              <button onpointerdown="setSubmasterFlash(${sIdx}, true); try { this.setPointerCapture(event.pointerId); } catch (e) {}" onpointerup="setSubmasterFlash(${sIdx}, false)" onpointercancel="setSubmasterFlash(${sIdx}, false)" onlostpointercapture="setSubmasterFlash(${sIdx}, false)" oncontextmenu="return false"
+                class="paper-btn py-0.5 rounded font-black bg-indigo-100 active:bg-amber-300 touch-none select-none" title="누르는 동안 100% 플래시 점등 (마우스·손가락)">⚡Flash</button>
             </div>
           </div>
         `;
